@@ -1,0 +1,167 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import SEO from '../components/SEO';
+import Method from '../components/Method';
+import Contact from '../components/Contact';
+import Projects, { Project } from '../components/Projects';
+import PartnerCVBox from '../components/PartnerCVBox';
+
+interface GerenciamientoProps {
+  onNavigate: (view: string) => void;
+  onProjectSelect: (project: Project) => void;
+}
+
+const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSelect }) => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  const partners = [
+    {
+      name: "Ing. Ariel Bevilacqua",
+      title: "Ingeniero en Construcciones — UTN Córdoba",
+      role: "Gerenciamiento · Dirección de Obra",
+      contact: "+54 9 11 2286-6129",
+      description: "Más de 25 años de trayectoria en obras de infraestructura y arquitectura de alto impacto. Gerente General, coordinador de proyectos y director de obra en empresas líderes del sector. Referente en el gerenciamiento de obras de envergadura institucional y pública en Argentina y el exterior.",
+      education: [
+        "Project Manager — UADE",
+        "Logística y Gestión Empresaria — UTN / ASDEA",
+        "Jefatura de Obra — Centro de Ingenieros Córdoba"
+      ],
+      authority: '"28 contratos activos simultáneos bajo su conducción como Gerente General" — NIRO CONSTRUYE S.A., 2022–2024',
+      image: "/assets/images/ariel_bevilacqua.jpg"
+    },
+    {
+      name: "Ing. Gabriel Velásquez",
+      title: "Ingeniero Civil — Universidad Nacional del Sur",
+      role: "Consultoría · Gestión Económica · Licitaciones",
+      contact: "+54 9 11 3235-3357",
+      description: "Ingeniero Civil con más de 25 años de experiencia en obras de infraestructura, arquitectura y desarrollo urbano. Especialista en gestión económica de proyectos, estudio de licitaciones de alta complejidad y dirección de equipos interdisciplinarios.",
+      education: [
+        "PDEC — Programa Dirección de Empresas de Construcción, IAE",
+        "Postgrado en Project Management — PMI / IAC",
+        "Postgrado en Dirección de Estructuras de HºAº — FIUBA"
+      ],
+      authority: '"Gerente de Proyecto UTE ESUCO-RIVA en el Centro Cultural Kirchner — 110.000 m² · Obra más importante de la Argentina"',
+      image: "/assets/images/gabriel_velasquez.jpg"
+    }
+  ];
+
+  return (
+    <div className="bg-[#071828] text-white overflow-hidden">
+      <SEO 
+        title="Gerenciamiento y Consultoría | AGMAS" 
+        description="Liderazgo técnico y control total en obras de infraestructura de alta complejidad."
+      />
+
+      {/* HERO SECTION - ESTILO COMPANY */}
+      <section className="relative z-30 pt-44 pb-32 bg-[#071828] overflow-hidden" ref={sectionRef}>
+        <div className="absolute inset-0 z-0 opacity-10 pointer-events-none">
+          <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_70%_20%,_rgba(197,179,88,0.1)_0%,_transparent_50%)]"></div>
+          <div className="absolute inset-0" style={{ 
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px)', 
+            backgroundSize: '60px 60px' 
+          }}></div>
+        </div>
+
+        <div className={`max-w-7xl mx-auto px-6 relative z-10 text-center mb-10 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <div className="h-[2px] w-8 bg-accent"></div>
+            <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AGMAS // Unidad Técnica</span>
+            <div className="h-[2px] w-8 bg-accent"></div>
+          </div>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tighter leading-none uppercase">
+            CONTROL Y <span className="text-accent">TRAZABILIDAD</span>
+          </h1>
+          <p className="text-gray-400 text-xl md:text-2xl font-light max-w-4xl leading-relaxed mx-auto mb-10">
+            Acompañamos obras de alta complejidad con criterio técnico, planificación económica y seguimiento riguroso. De la planificación al cierre, sin márgenes para la improvisación.
+          </p>
+          <div className="flex justify-center gap-6">
+            <button 
+              onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
+              className="px-8 py-4 bg-accent text-[#071828] font-bold text-[10px] uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
+            >
+              Consultar con el equipo
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* MÉTODO SECTION (PRIMERO) */}
+      <section className="bg-[#071828]">
+        <Method isSection={true} onNavigate={onNavigate} />
+      </section>
+
+      {/* PARTNERS SECTION (SOCIOS CON CVS Y FOTOS REALES) */}
+      <section className="py-32 bg-[#081e30] border-y border-white/5 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="mb-20 text-center">
+            <div className="flex items-center justify-center gap-6 mb-8">
+               <div className="h-px w-12 bg-white/10"></div>
+               <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// Liderazgo Técnico</h2>
+               <div className="h-px w-12 bg-white/10"></div>
+            </div>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter uppercase mb-6">ESTRUCTURA <span className="text-accent italic">DIRECTIVA</span></h2>
+            <p className="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">Quiénes dirigen la estrategia de cada proyecto asegurando la lectura integral del mismo.</p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-16">
+            {partners.map((partner, i) => (
+              <PartnerCVBox key={i} partner={partner} index={i} onNavigate={onNavigate} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROYECTOS DESTACADOS (DINÁMICO) */}
+      <section className="bg-[#071828]">
+         <Projects onProjectSelect={onProjectSelect} onViewAll={() => onNavigate('projects-list')} filterCategory="gerenciamiento" />
+      </section>
+
+      {/* FINAL CTA SECTION */}
+      <section id="contacto" className="py-32 bg-[#081e30] relative overflow-hidden border-t border-white/5">
+        <div className="absolute inset-0 opacity-10">
+           <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-accent blur-[150px] rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        </div>
+        
+        <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter uppercase mb-8">
+            ¿Tenés una obra o proyecto para evaluar?
+          </h2>
+          <p className="text-lg md:text-xl text-gray-400 font-light leading-relaxed mb-12">
+            Si necesitás gerenciar, auditar o dirigir una obra, AGMAS puede revisar el caso y proponer una forma de intervención técnicamente respaldada. La primera instancia es sin cargo.
+          </p>
+          
+          <div className="flex flex-col items-center">
+            <button 
+                onClick={() => onNavigate('contact')}
+                className="px-8 py-4 bg-accent text-[#071828] font-bold text-[10px] md:text-xs uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
+            >
+                Ir al formulario de contacto
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  );
+};
+
+export default Gerenciamiento;

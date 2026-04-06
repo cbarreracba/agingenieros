@@ -8,6 +8,7 @@ import Trust from './Trust';
 import Partners from './Partners';
 import Contact from './Contact';
 import SEO from './SEO';
+import BusinessAreas from './BusinessAreas';
 
 interface HomeProps {
   onNavigate: (view: string) => void;
@@ -20,6 +21,9 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onProjectSelect }) => {
       <SEO />
       {/* 1. Hero (Propuesta de valor) */}
       <Hero onNavigate={onNavigate} />
+
+      {/* Áreas de Negocio (Inyectado por el usuario) */}
+      <BusinessAreas onNavigate={onNavigate} />
 
       {/* 2. Quienes Somos resumido */}
       <Company isSection={true} onNavigate={onNavigate} />

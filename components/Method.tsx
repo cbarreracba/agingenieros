@@ -12,28 +12,28 @@ const steps = [
     id: '01', 
     title: 'Diagnóstico inicial',
     icon: 'troubleshoot',
-    desc: 'Se releva el estado de situación del proyecto, se identifican necesidades, condicionantes y riesgos, y se establece un primer marco de lectura para definir prioridades y criterios de intervención.',
+    desc: 'Relevamiento técnico y económico del proyecto. Identificación de riesgos, brechas y oportunidades antes de iniciar cualquier intervención.',
     delay: '0ms'
   },
   { 
     id: '02', 
     title: 'Planificación técnica y económica',
     icon: 'architecture',
-    desc: 'Se ordena el alcance del trabajo, se estructura la lógica de ejecución y se desarrolla el presupuesto de obra base cero como referencia para la gestión económica del proyecto.',
+    desc: 'Desarrollo del plan de ejecución, cronograma de hitos, presupuesto base y estructura de seguimiento. Alineación de expectativas técnicas y financieras desde el primer día.',
     delay: '200ms'
   },
   { 
     id: '03', 
     title: 'Seguimiento y control',
     icon: 'monitoring',
-    desc: 'Se monitorea el avance, se revisan desvíos y se generan Informes de Gestión Económica (IGE) para aportar visibilidad sobre la evolución técnica y financiera de la obra o proyecto.',
+    desc: 'Monitoreo continuo de avance físico y financiero. Informes periódicos con desvíos, alertas tempranas y toma de decisiones con información real.',
     delay: '400ms'
   },
   { 
     id: '04', 
     title: 'Cierre y evaluación',
     icon: 'verified_user',
-    desc: 'Se consolida la información final, se emite el informe de cierre y se analiza el resultado económico del proyecto para obtener conclusiones útiles y trazabilidad del proceso realizado.',
+    desc: 'Verificación de entregables, gestión de documentación final y lecciones aprendidas. Cierre técnico y económico con respaldo comprobable.',
     delay: '600ms'
   },
 ];

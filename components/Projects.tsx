@@ -7,24 +7,37 @@ export type { Project }; // Export type for compatibility
 
 interface ProjectsProps {
   onProjectSelect?: (project: Project) => void;
-  onViewAll?: () => void; // New prop
+  onViewAll?: () => void;
+  filterCategory?: 'home' | 'gerenciamiento' | 'desarrollos' | 'construccion';
 }
 
-const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll }) => {
+const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll, filterCategory = 'home' }) => {
+  const isProjectFeatured = (p: Project) => {
+      if (!p.visible) return false;
+      switch (filterCategory) {
+          case 'gerenciamiento': return p.highlightedGerenciamiento;
+          case 'desarrollos': return p.highlightedDesarrollos;
+          case 'construccion': return p.highlightedConstruccion;
+          case 'home':
+          default:
+              return p.highlighted;
+      }
+  };
+
   const [featuredProjects, setFeaturedProjects] = useState<Project[]>(() => {
       const all = getLocalProjects();
-      const featured = all.filter(p => p.highlighted && p.visible).slice(0, 3);
-      return featured.length > 0 ? featured : initialProjects.filter(p => p.highlighted && p.visible).slice(0, 3);
+      const featured = all.filter(isProjectFeatured).slice(0, 3);
+      return featured.length > 0 ? featured : initialProjects.filter(isProjectFeatured).slice(0, 3);
   });
   
   useEffect(() => {
     getProjects().then(all => {
-        const updated = all.filter(p => p.highlighted && p.visible).slice(0, 3);
+        const updated = all.filter(isProjectFeatured).slice(0, 3);
         if (JSON.stringify(updated) !== JSON.stringify(featuredProjects)) {
             setFeaturedProjects(updated);
         }
     });
-  }, []);
+  }, [filterCategory]);
 
   return (
     <section id="proyectos" className="relative z-30 bg-primary py-24 border-t border-white/5 overflow-hidden">

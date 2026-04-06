@@ -120,18 +120,7 @@ export const AdminEditor: React.FC<AdminEditorProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-[#050e17]/50 p-6 rounded-xl border border-white/5">
-                <div className="space-y-3">
-                  <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-[0.2em]">Destacado (Home)</label>
-                  <label className="flex items-center cursor-pointer">
-                    <div className="relative">
-                      <input type="checkbox" className="sr-only" checked={editingProject.highlighted} onChange={e => setEditingProject({...editingProject, highlighted: e.target.checked})} />
-                      <div className={`block w-10 h-6 rounded-full transition-colors ${editingProject.highlighted ? 'bg-accent' : 'bg-white/10'}`}></div>
-                      <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${editingProject.highlighted ? 'transform translate-x-4' : ''}`}></div>
-                    </div>
-                    <span className="ml-3 text-[10px] font-bold text-gray-400">{editingProject.highlighted ? 'ACTIVO' : 'INACTIVO'}</span>
-                  </label>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#050e17]/50 p-6 rounded-xl border border-white/5">
                 <div className="space-y-3">
                   <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-[0.2em]">Visibilidad Pública</label>
                   <label className="flex items-center cursor-pointer">
@@ -154,6 +143,56 @@ export const AdminEditor: React.FC<AdminEditorProps> = ({
                     <span className="ml-3 text-[10px] font-bold text-gray-400">{editingProject.confidential ? 'YES' : 'NO'}</span>
                   </label>
                 </div>
+              </div>
+
+              <div className="bg-[#050e17]/50 p-6 rounded-xl border border-white/5 space-y-6">
+                 <h4 className="text-[10px] font-bold text-accent uppercase tracking-[0.2em] border-b border-white/5 pb-2">Destacar Proyecto en...</h4>
+                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="space-y-3">
+                      <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-widest">Home</label>
+                      <label className="flex items-center cursor-pointer">
+                        <div className="relative">
+                          <input type="checkbox" className="sr-only" checked={editingProject.highlighted || false} onChange={e => setEditingProject({...editingProject, highlighted: e.target.checked})} />
+                          <div className={`block w-10 h-6 rounded-full transition-colors ${editingProject.highlighted ? 'bg-accent' : 'bg-white/10'}`}></div>
+                          <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${editingProject.highlighted ? 'transform translate-x-4' : ''}`}></div>
+                        </div>
+                        <span className="ml-3 text-[10px] font-bold text-gray-400">{editingProject.highlighted ? 'SÍ' : 'NO'}</span>
+                      </label>
+                    </div>
+                    <div className="space-y-3">
+                      <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-widest">Gerenciamiento</label>
+                      <label className="flex items-center cursor-pointer">
+                        <div className="relative">
+                          <input type="checkbox" className="sr-only" checked={editingProject.highlightedGerenciamiento || false} onChange={e => setEditingProject({...editingProject, highlightedGerenciamiento: e.target.checked})} />
+                          <div className={`block w-10 h-6 rounded-full transition-colors ${editingProject.highlightedGerenciamiento ? 'bg-accent' : 'bg-white/10'}`}></div>
+                          <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${editingProject.highlightedGerenciamiento ? 'transform translate-x-4' : ''}`}></div>
+                        </div>
+                        <span className="ml-3 text-[10px] font-bold text-gray-400">{editingProject.highlightedGerenciamiento ? 'SÍ' : 'NO'}</span>
+                      </label>
+                    </div>
+                    <div className="space-y-3">
+                      <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-widest">Desarrollos</label>
+                      <label className="flex items-center cursor-pointer">
+                        <div className="relative">
+                          <input type="checkbox" className="sr-only" checked={editingProject.highlightedDesarrollos || false} onChange={e => setEditingProject({...editingProject, highlightedDesarrollos: e.target.checked})} />
+                          <div className={`block w-10 h-6 rounded-full transition-colors ${editingProject.highlightedDesarrollos ? 'bg-accent' : 'bg-white/10'}`}></div>
+                          <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${editingProject.highlightedDesarrollos ? 'transform translate-x-4' : ''}`}></div>
+                        </div>
+                        <span className="ml-3 text-[10px] font-bold text-gray-400">{editingProject.highlightedDesarrollos ? 'SÍ' : 'NO'}</span>
+                      </label>
+                    </div>
+                    <div className="space-y-3">
+                      <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-widest">Construcción</label>
+                      <label className="flex items-center cursor-pointer">
+                        <div className="relative">
+                          <input type="checkbox" className="sr-only" checked={editingProject.highlightedConstruccion || false} onChange={e => setEditingProject({...editingProject, highlightedConstruccion: e.target.checked})} />
+                          <div className={`block w-10 h-6 rounded-full transition-colors ${editingProject.highlightedConstruccion ? 'bg-accent' : 'bg-white/10'}`}></div>
+                          <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${editingProject.highlightedConstruccion ? 'transform translate-x-4' : ''}`}></div>
+                        </div>
+                        <span className="ml-3 text-[10px] font-bold text-gray-400">{editingProject.highlightedConstruccion ? 'SÍ' : 'NO'}</span>
+                      </label>
+                    </div>
+                 </div>
               </div>
             </div>
           </section>

@@ -14,6 +14,9 @@ import Admin from './components/Admin';
 import ScrollProgress from './components/ScrollProgress';
 import Preloader from './components/Preloader';
 import { Project, getProjects, getBasePath } from './components/projectData';
+import Gerenciamiento from './pages/Gerenciamiento';
+import Desarrollos from './pages/Desarrollos';
+import Construccion from './pages/Construccion';
 
 // --- OLD PRELOADER REMOVED ---
 
@@ -41,6 +44,9 @@ const App: React.FC = () => {
             case 'method': title = "Método de Trabajo | AG+"; break;
             case 'partners': title = "Socios Fundadores | AG+"; break;
             case 'contact': title = "Contacto | AG+"; break;
+            case 'gerenciamiento': title = "Gerenciamiento y Consultoría | AG+"; break;
+            case 'desarrollos': title = "Desarrollos Inmobiliarios | AG+"; break;
+            case 'construccion': title = "Obras y Construcción | AG+"; break;
         }
     }
     document.title = title;
@@ -76,6 +82,9 @@ const App: React.FC = () => {
       case '/metodo': setCurrentView('method'); break;
       case '/socios': setCurrentView('partners'); break;
       case '/contacto': setCurrentView('contact'); break;
+      case '/gerenciamiento': setCurrentView('gerenciamiento'); break;
+      case '/desarrollos': setCurrentView('desarrollos'); break;
+      case '/construccion': setCurrentView('construccion'); break;
       case '/admin': setCurrentView('admin'); break;
       default: setCurrentView('home'); break;
     }
@@ -180,6 +189,9 @@ const App: React.FC = () => {
       case 'method': return '/metodo';
       case 'partners': return '/socios';
       case 'contact': return '/contacto';
+      case 'gerenciamiento': return '/gerenciamiento';
+      case 'desarrollos': return '/desarrollos';
+      case 'construccion': return '/construccion';
       case 'admin': return '/admin';
       default: return '/';
     }
@@ -254,6 +266,9 @@ const App: React.FC = () => {
                 {currentView === 'partners' && <Partners />}
                 {currentView === 'contact' && <Contact />}
                 {currentView === 'projects-list' && <ProjectsList onProjectSelect={handleProjectSelect} />}
+                {currentView === 'gerenciamiento' && <Gerenciamiento onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} />}
+                {currentView === 'desarrollos' && <Desarrollos onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} />}
+                {currentView === 'construccion' && <Construccion onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} />}
                 {currentView === 'admin' && <Admin />}
               </div>
             )}

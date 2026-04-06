@@ -30,6 +30,9 @@ export interface Project {
     services: string[];
   };
   highlighted: boolean;
+  highlightedGerenciamiento?: boolean;
+  highlightedDesarrollos?: boolean;
+  highlightedConstruccion?: boolean;
   confidential: boolean;
   visible: boolean;
   order?: number;
@@ -87,6 +90,9 @@ export const initialProjects: Project[] = [
       services: ["Gerenciamiento de obra", "Ingeniería de detalle", "Coordinación de gremios"]
     },
     highlighted: true,
+    highlightedGerenciamiento: true,
+    highlightedDesarrollos: true,
+    highlightedConstruccion: true,
     confidential: false,
     visible: true,
     createdAt: new Date().toISOString()
@@ -113,6 +119,9 @@ export const initialProjects: Project[] = [
       services: ["Dirección de obra", "Consultoría técnica", "Preservación patrimonial"]
     },
     highlighted: true,
+    highlightedGerenciamiento: true,
+    highlightedDesarrollos: true,
+    highlightedConstruccion: true,
     confidential: false,
     visible: true,
     createdAt: new Date().toISOString()
@@ -139,6 +148,9 @@ export const initialProjects: Project[] = [
       services: ["Consultoría de ingeniería", "Control de gestión"]
     },
     highlighted: true,
+    highlightedGerenciamiento: true,
+    highlightedDesarrollos: true,
+    highlightedConstruccion: true,
     confidential: false,
     visible: true,
     createdAt: new Date().toISOString()
@@ -165,6 +177,9 @@ export const initialProjects: Project[] = [
       services: ["Consultoría LEED", "Ingeniería de valor"],
     },
     highlighted: true,
+    highlightedGerenciamiento: true,
+    highlightedDesarrollos: true,
+    highlightedConstruccion: true,
     confidential: true,
     visible: true,
     createdAt: new Date().toISOString()
