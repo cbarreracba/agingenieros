@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Project, getOptimizedImage, generateSrcSet } from './projectData';
+import SEO from './SEO';
 import ImageWithSkeleton from './ImageWithSkeleton';
 import FsLightbox from 'fslightbox-react';
 
@@ -49,10 +50,18 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
 
   return (
     <article className="min-h-screen bg-primary relative z-40 animate-fade-in">
+      <SEO 
+        title={project.title}
+        description={project.description}
+        image={project.image}
+        url={`https://agingenieros.com.ar/proyecto/${project.slug}`}
+        type="article"
+      />
       <FsLightbox
         toggler={lightboxToggler}
-        sources={project.gallery.map(img => img.url)}
+        sources={project.gallery.map(img => getOptimizedImage(img.url, 1600))}
         sourceIndex={lightboxIndex}
+        types={project.gallery.map(() => 'image')}
         customAttributes={project.gallery.map(img => ({
           'data-caption': img.caption || ''
         }))}

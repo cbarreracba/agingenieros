@@ -1,9 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 const CustomCursor: React.FC = () => {
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const followerRef = useRef<HTMLDivElement>(null);
+  const cursorX = useMotionValue(-100);
+  const cursorY = useMotionValue(-100);
+  
+  const springConfig = { damping: 25, stiffness: 250, mass: 0.5 };
+  const springX = useSpring(cursorX, springConfig);
+  const springY = useSpring(cursorY, springConfig);
+
   const [isHovering, setIsHovering] = useState(false);
+  const [hoverType, setHoverType] = useState<'default' | 'action' | 'text'>('default');
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -13,32 +20,24 @@ const CustomCursor: React.FC = () => {
     setIsVisible(true);
 
     const moveCursor = (e: MouseEvent) => {
-      // Main dot (instant)
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-      }
-      // Follower circle (delayed effect via CSS transition)
-      if (followerRef.current) {
-         followerRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-      }
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
     };
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      // Detect interactive elements
-      if (
-        target.tagName === 'BUTTON' ||
-        target.tagName === 'A' ||
-        target.closest('button') ||
-        target.closest('a') ||
-        target.classList.contains('cursor-pointer') ||
-        target.tagName === 'INPUT' ||
-        target.tagName === 'TEXTAREA' || 
-        target.tagName === 'SELECT'
-      ) {
+      const interactive = target.closest('button, a, [data-magnetic], input, textarea, .cursor-pointer');
+      
+      if (interactive) {
         setIsHovering(true);
+        if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
+          setHoverType('text');
+        } else {
+          setHoverType('action');
+        }
       } else {
         setIsHovering(false);
+        setHoverType('default');
       }
     };
 
@@ -55,22 +54,51 @@ const CustomCursor: React.FC = () => {
 
   return (
     <>
-      {/* Small precision dot */}
-      <div 
-        ref={cursorRef}
-        className={`fixed top-0 left-0 w-2 h-2 rounded-full pointer-events-none z-[9999] -ml-1 -mt-1 transition-all duration-200 ease-out ${
-          isHovering ? 'bg-transparent border border-accent scale-[2]' : 'bg-accent border-transparent scale-100'
-        }`}
+      {/* Main Dot */}
+      <motion.div 
+        style={{
+          x: cursorX,
+          y: cursorY,
+          translateX: "-50%",
+          translateY: "-50%",
+        }}
+        className="fixed top-0 left-0 w-1.5 h-1.5 bg-accent rounded-full pointer-events-none z-[9999] mix-blend-difference"
       />
       
-      {/* Larger following circle */}
-      <div 
-        ref={followerRef}
-        className={`fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-[9998] -ml-4 -mt-4 transition-all duration-300 ease-out will-change-transform flex items-center justify-center ${
-          isHovering 
-            ? 'scale-[2.5] bg-white/10 border border-white/30 backdrop-blur-sm mix-blend-difference' 
-            : 'scale-100 bg-transparent border border-accent/50 mix-blend-normal'
-        }`}
+      {/* Following Circle HUD */}
+      <motion.div 
+        style={{
+          x: springX,
+          y: springY,
+          translateX: "-50%",
+          translateY: "-50%",
+        }}
+        animate={{
+          scale: hoverType === 'action' ? 2.5 : hoverType === 'text' ? 0.5 : 1,
+          borderWidth: isHovering ? "1px" : "1.5px",
+          borderColor: isHovering ? "rgba(197,179,88,1)" : "rgba(197,179,88,0.4)",
+        }}
+        className="fixed top-0 left-0 w-10 h-10 rounded-full border border-accent/40 pointer-events-none z-[9998] flex items-center justify-center"
+      >
+        {/* HUD Corners effect */}
+        {isHovering && hoverType === 'action' && (
+          <motion.div 
+            initial={{ rotate: 0 }}
+            animate={{ rotate: 90 }}
+            className="absolute inset-0 border-t-2 border-l-2 border-accent w-3 h-3 -top-1 -left-1 rounded-tl-sm"
+          />
+        )}
+      </motion.div>
+
+      {/* Lagging light aura */}
+      <motion.div
+        style={{
+          x: springX,
+          y: springY,
+          translateX: "-50%",
+          translateY: "-50%",
+        }}
+        className="fixed top-0 left-0 w-40 h-40 bg-accent/5 rounded-full blur-3xl pointer-events-none z-[1]"
       />
     </>
   );

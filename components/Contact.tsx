@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import SEO from './SEO';
 import { getBasePath } from './projectData';
 
 interface ContactProps {
@@ -117,6 +118,12 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
       ref={sectionRef} 
       className={`relative z-30 transition-colors duration-1000 ${isSection ? 'py-32' : 'pt-44 pb-32 min-h-screen'} bg-[#050e17] overflow-hidden`}
     >
+      {!isSection && (
+        <SEO 
+          title="Contacto" 
+          description="Coordinemos una reunión. Estamos listos para aportar estructura y método a tu próximo proyecto."
+        />
+      )}
       {/* HUD Background Decor */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
         <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_80%_20%,_rgba(197,179,88,0.08)_0%,_transparent_50%)]"></div>

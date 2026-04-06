@@ -35,23 +35,23 @@ export const AdminProjectList: React.FC<AdminProjectListProps> = ({
                       ref={provided.innerRef}
                       {...provided.draggableProps}
                       onClick={() => setEditingProject(p)}
-                      className={`p-3 mb-2 rounded-lg cursor-pointer transition-all flex items-center gap-3 group ${editingProject?.id === p.id ? 'bg-[#C5B358]/10 border border-[#C5B358]/30' : 'hover:bg-gray-100 border border-transparent'} ${snapshot.isDragging ? 'shadow-lg bg-white' : ''}`}
+                      className={`p-3 mb-2 rounded-lg cursor-pointer transition-all flex items-center gap-3 group ${editingProject?.id === p.id ? 'bg-accent/10 border border-accent/30' : 'hover:bg-white/5 border border-transparent'} ${snapshot.isDragging ? 'shadow-2xl bg-[#132f4c]' : ''}`}
                     >
-                      <div {...provided.dragHandleProps} className="text-gray-400 hover:text-gray-600 cursor-grab active:cursor-grabbing" title="Arrastrar para reordenar">
+                      <div {...provided.dragHandleProps} className="text-gray-600 hover:text-accent cursor-grab active:cursor-grabbing" title="Arrastrar para reordenar">
                         <GripVertical size={16} />
                       </div>
-                      <div className="w-12 h-12 rounded bg-gray-200 overflow-hidden flex-shrink-0">
+                      <div className="w-12 h-12 rounded bg-[#050e17] border border-white/5 overflow-hidden flex-shrink-0">
                         {p.image ? <img src={p.image} alt={p.title} className="w-full h-full object-cover" /> : <ImageIcon className="w-full h-full p-3 text-gray-400" />}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="text-sm font-semibold text-gray-900 truncate" title={p.title}>{p.title}</h3>
-                        <p className="text-xs text-gray-500 truncate" title={p.category}>{p.category}</p>
+                        <h3 className="text-sm font-semibold text-white truncate" title={p.title}>{p.title}</h3>
+                        <p className="text-[10px] text-gray-500 font-mono tracking-wider truncate" title={p.category}>{p.category}</p>
                       </div>
                       <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <button onClick={(e) => { e.stopPropagation(); handleDuplicate(p); }} className="p-1.5 text-gray-400 hover:text-[#C5B358] rounded-md hover:bg-gray-200" title="Duplicar">
+                        <button onClick={(e) => { e.stopPropagation(); handleDuplicate(p); }} className="p-1.5 text-gray-500 hover:text-accent rounded-md hover:bg-white/5" title="Duplicar">
                           <Copy size={16} />
                         </button>
-                        <button onClick={(e) => { e.stopPropagation(); handleDelete(p.id); }} className="p-1.5 text-gray-400 hover:text-red-500 rounded-md hover:bg-gray-200" title="Eliminar">
+                        <button onClick={(e) => { e.stopPropagation(); handleDelete(p.id); }} className="p-1.5 text-gray-500 hover:text-red-500 rounded-md hover:bg-white/5" title="Eliminar">
                           <Trash2 size={16} />
                         </button>
                       </div>

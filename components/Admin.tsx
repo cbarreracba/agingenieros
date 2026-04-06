@@ -3,7 +3,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword } from 'firebase/auth';
 import { auth, storage } from '../firebase';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { Project, getProjects, saveProjectToDB, deleteProjectFromDB, getBasePath, initialProjects } from './projectData';
-import { Edit2, LogOut, CheckCircle, AlertCircle, Plus, Search } from 'lucide-react';
+import { Edit2, LogOut, CheckCircle, AlertCircle, Plus, Search, Star } from 'lucide-react';
 import { AdminSidebar } from './AdminSidebar';
 import { AdminEditor } from './AdminEditor';
 import { AdminLogin } from './AdminLogin';
@@ -255,7 +255,7 @@ const Admin: React.FC = () => {
     showToast('Generando contenido con IA...', 'success');
 
     try {
-      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || process.env.GEMINI_API_KEY;
+      const apiKey = (import.meta as any).env.VITE_GEMINI_API_KEY || (process.env as any).GEMINI_API_KEY;
       if (!apiKey) {
         throw new Error('No se encontró la API Key de Gemini');
       }
@@ -430,7 +430,7 @@ const Admin: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col md:flex-row font-sans text-gray-900">
+    <div className="min-h-screen bg-[#050e17] flex flex-col md:flex-row font-display text-white selection:bg-accent selection:text-primary">
       <AdminSidebar 
         projects={projects}
         searchTerm={searchTerm}
@@ -445,7 +445,14 @@ const Admin: React.FC = () => {
         onDashboardClick={handleBackToDashboard}
       />
 
-      <div className="flex-1 overflow-y-auto bg-gray-50 p-4 md:p-8">
+      <div className="flex-1 overflow-y-auto bg-[#050e17] p-4 md:p-8 relative">
+        {/* Background HUD Decor */}
+        <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
+          <div className="absolute inset-0" style={{ 
+            backgroundImage: 'radial-gradient(rgba(197,179,88,0.1) 1px, transparent 1px)', 
+            backgroundSize: '30px 30px' 
+          }}></div>
+        </div>
         {toast && (
           <div className={`fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-lg shadow-lg text-white ${toast.type === 'success' ? 'bg-emerald-600' : 'bg-red-600'} animate-fade-in`}>
             {toast.type === 'success' ? <CheckCircle size={20} /> : <AlertCircle size={20} />}
@@ -454,13 +461,13 @@ const Admin: React.FC = () => {
         )}
 
         {projectToDelete && (
-          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-            <div className="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full mx-4">
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Eliminar Proyecto</h3>
-              <p className="text-gray-600 mb-6 text-sm">¿Estás seguro de que deseas eliminar este proyecto? Esta acción no se puede deshacer.</p>
+          <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[100]">
+            <div className="bg-[#0a1929] p-8 rounded-2xl shadow-2xl max-w-sm w-full mx-4 border border-white/10 animate-luxury-enter">
+              <h3 className="text-xl font-bold text-white mb-2">Eliminar Proyecto</h3>
+              <p className="text-gray-400 mb-6 text-sm">¿Estás seguro de que deseas eliminar este proyecto? Esta acción no se puede deshacer y se borrará de la base de datos.</p>
               <div className="flex justify-end gap-3">
-                <button onClick={() => setProjectToDelete(null)} className="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg">Cancelar</button>
-                <button onClick={confirmDelete} className="px-4 py-2 text-sm font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg">Eliminar</button>
+                <button onClick={() => setProjectToDelete(null)} className="px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition-colors">Cancelar</button>
+                <button onClick={confirmDelete} className="px-6 py-2 text-sm font-bold text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors shadow-lg shadow-red-600/20">Eliminar</button>
               </div>
             </div>
           </div>
@@ -480,100 +487,101 @@ const Admin: React.FC = () => {
             onCancel={handleBackToDashboard}
           />
         ) : (
-          <div className="max-w-6xl mx-auto space-y-8">
-            <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-bold text-gray-900">Dashboard</h2>
-              <button onClick={handleCreateNew} className="flex items-center gap-2 bg-[#C5B358] text-[#0a1929] px-4 py-2 rounded-lg font-bold hover:bg-yellow-500 transition-colors shadow-sm">
+          <div className="max-w-6xl mx-auto space-y-8 relative z-10">
+            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+              <div>
+                <h2 className="text-3xl font-bold text-white tracking-tight">Panel de Control</h2>
+                <p className="text-xs text-gray-500 font-mono tracking-widest mt-1 uppercase">SISTEMA_GESTIÓN_V2.0</p>
+              </div>
+              <button onClick={handleCreateNew} className="flex items-center gap-2 bg-accent text-primary px-6 py-3 rounded-lg font-bold hover:bg-white transition-all duration-500 shadow-lg shadow-accent/20 active:scale-95">
                 <Plus size={18} /> Nuevo Proyecto
               </button>
             </div>
 
             {/* Stats Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Total Proyectos</p>
-                <p className="text-3xl font-bold text-gray-900">{projects.length}</p>
-              </div>
-              <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Destacados</p>
-                <p className="text-3xl font-bold text-emerald-600">{projects.filter(p => p.highlighted).length}</p>
-              </div>
-              <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Visibles</p>
-                <p className="text-3xl font-bold text-blue-600">{projects.filter(p => p.visible).length}</p>
-              </div>
-              <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-                <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Confidenciales</p>
-                <p className="text-3xl font-bold text-red-600">{projects.filter(p => p.confidential).length}</p>
-              </div>
+              {[
+                { label: 'Total Proyectos', value: projects.length, color: 'text-white' },
+                { label: 'Destacados', value: projects.filter(p => p.highlighted).length, color: 'text-accent' },
+                { label: 'Visibles', value: projects.filter(p => p.visible).length, color: 'text-blue-400' },
+                { label: 'Confidenciales', value: projects.filter(p => p.confidential).length, color: 'text-red-400' }
+              ].map((stat, i) => (
+                <div key={i} className="bg-[#0a1929]/50 backdrop-blur-md p-6 rounded-2xl border border-white/10 shadow-xl group hover:border-accent/30 transition-all duration-500">
+                  <p className="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-2">{stat.label}</p>
+                  <p className={`text-4xl font-bold ${stat.color} tracking-tighter`}>{stat.value}</p>
+                </div>
+              ))}
             </div>
 
             {/* Recent Projects Table/List */}
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-              <div className="px-6 py-4 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
-                <h3 className="font-bold text-gray-900">Proyectos Recientes</h3>
-                <div className="flex items-center gap-2">
+            <div className="bg-[#0a1929]/30 rounded-2xl border border-white/10 shadow-2xl overflow-hidden backdrop-blur-sm">
+              <div className="px-8 py-6 border-b border-white/10 bg-[#050e17]/50 flex items-center justify-between">
+                <h3 className="font-bold text-white tracking-wide">Base de Datos de Proyectos</h3>
+                <div className="flex items-center gap-4">
                    <div className="relative">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={14} />
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-600" size={14} />
                       <input 
                         type="text" 
-                        placeholder="Filtrar..." 
+                        placeholder="Filtrar registros..." 
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-8 pr-3 py-1.5 bg-white border border-gray-300 rounded-md text-xs focus:ring-1 focus:ring-[#C5B358] outline-none"
+                        className="pl-9 pr-4 py-2 bg-[#050e17] border border-white/10 rounded-lg text-xs text-white focus:ring-1 focus:ring-accent outline-none placeholder:text-gray-700 transition-all w-64"
                       />
                    </div>
                 </div>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-gray-50 text-gray-500 uppercase text-[10px] font-bold">
+                  <thead className="bg-[#050e17]/80 text-gray-500 uppercase text-[10px] font-bold tracking-[0.2em]">
                     <tr>
-                      <th className="px-6 py-3">Proyecto</th>
-                      <th className="px-6 py-3">Categoría</th>
-                      <th className="px-6 py-3">Estado</th>
-                      <th className="px-6 py-3">Visibilidad</th>
-                      <th className="px-6 py-3 text-right">Acciones</th>
+                      <th className="px-8 py-4">Proyecto / Unidad</th>
+                      <th className="px-8 py-4">Categoría</th>
+                      <th className="px-8 py-4">Status</th>
+                      <th className="px-8 py-4">Visibilidad</th>
+                      <th className="px-8 py-4 text-right">Comandos</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-white/5">
                     {projects
                       .filter(p => p.title.toLowerCase().includes(searchTerm.toLowerCase()))
                       .slice(0, 10)
                       .map(project => (
-                      <tr key={project.id} className="hover:bg-gray-50 transition-colors group">
-                        <td className="px-6 py-4">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded bg-gray-100 overflow-hidden flex-shrink-0">
-                              <img src={project.image} alt="" className="w-full h-full object-cover" />
+                      <tr key={project.id} className="hover:bg-white/5 transition-colors group">
+                        <td className="px-8 py-5">
+                          <div className="flex items-center gap-4">
+                            <div className="w-12 h-12 rounded-lg bg-[#050e17] border border-white/10 overflow-hidden flex-shrink-0">
+                              <img src={project.image} alt="" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
                             </div>
                             <div>
-                              <p className="font-bold text-gray-900">{project.title}</p>
-                              <p className="text-[10px] text-gray-500">{project.role}</p>
+                              <div className="flex items-center gap-2">
+                                <p className="font-bold text-white group-hover:text-accent transition-colors">{project.title}</p>
+                                {project.highlighted && <Star size={12} className="text-accent fill-accent" />}
+                              </div>
+                              <p className="text-[10px] text-gray-500 font-mono mt-0.5">{project.role}</p>
                             </div>
                           </div>
                         </td>
-                        <td className="px-6 py-4">
-                          <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-[10px] font-bold">{project.category}</span>
+                        <td className="px-8 py-5">
+                          <span className="px-3 py-1 bg-white/5 text-gray-400 border border-white/10 rounded-full text-[10px] font-bold uppercase tracking-wider">{project.category}</span>
                         </td>
-                        <td className="px-6 py-4">
-                          <span className={`px-2 py-1 rounded text-[10px] font-bold ${
-                            project.status === 'Finalizado' ? 'bg-emerald-100 text-emerald-700' : 
-                            project.status === 'En curso' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'
+                        <td className="px-8 py-5">
+                          <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                            project.status === 'Finalizado' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 
+                            project.status === 'En curso' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
                           }`}>{project.status}</span>
                         </td>
-                        <td className="px-6 py-4">
-                          <div className="flex items-center gap-2">
-                             {project.visible ? <CheckCircle size={14} className="text-emerald-500" /> : <AlertCircle size={14} className="text-gray-300" />}
-                             <span className="text-[10px]">{project.visible ? 'Público' : 'Oculto'}</span>
+                        <td className="px-8 py-5">
+                          <div className="flex items-center gap-3">
+                             {project.visible ? <CheckCircle size={14} className="text-accent" /> : <AlertCircle size={14} className="text-gray-600" />}
+                             <span className={`text-[10px] font-bold uppercase tracking-widest ${project.visible ? 'text-accent' : 'text-gray-600'}`}>{project.visible ? 'ONLINE' : 'OFFLINE'}</span>
                           </div>
                         </td>
-                        <td className="px-6 py-4 text-right">
-                          <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <button onClick={() => handleEdit(project)} className="p-1.5 text-gray-400 hover:text-[#C5B358] hover:bg-gray-100 rounded transition-colors" title="Editar">
+                        <td className="px-8 py-5 text-right">
+                          <div className="flex justify-end gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button onClick={() => handleEdit(project)} className="p-2 text-gray-500 hover:text-accent hover:bg-white/5 rounded-lg transition-all" title="Editar">
                               <Edit2 size={16} />
                             </button>
-                            <button onClick={() => handleDuplicate(project)} className="p-1.5 text-gray-400 hover:text-blue-500 hover:bg-gray-100 rounded transition-colors" title="Duplicar">
+                            <button onClick={() => handleDuplicate(project)} className="p-2 text-gray-500 hover:text-blue-400 hover:bg-white/5 rounded-lg transition-all" title="Duplicar">
                               <Plus size={16} />
                             </button>
                           </div>

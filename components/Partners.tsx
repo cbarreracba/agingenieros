@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import SEO from './SEO';
 
 interface PartnersProps {
   isSection?: boolean;
@@ -54,6 +55,12 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate }) =>
       ref={sectionRef} 
       className={`relative z-30 transition-colors duration-1000 ${isSection ? 'py-32' : 'pt-44 pb-32 min-h-screen'} bg-[#050e17] overflow-hidden`}
     >
+      {!isSection && (
+        <SEO 
+          title="Socios Fundadores" 
+          description="Estructura de liderazgo de AG+ Ingenieros Asociados. Conoce a Ariel Bevilacqua y Gabriel Velásquez."
+        />
+      )}
       {/* Background Decor */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_rgba(197,179,88,0.05)_0%,_transparent_70%)]"></div>
@@ -88,12 +95,12 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate }) =>
                 style={{ transitionDelay: `${idx * 300}ms` }}
               >
                 <div className="space-y-12">
-                  {/* Visual Block - 4:5 Aspect Ratio */}
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 group-hover:border-accent/40 transition-all duration-700">
+                  {/* Visual Block - 1:1 Aspect Ratio */}
+                  <div className="relative aspect-square overflow-hidden rounded-2xl border border-white/10 group-hover:border-accent/40 transition-all duration-700">
                     <img 
                       src={partner.image} 
                       alt={partner.name}
-                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-all duration-1000 grayscale group-hover:grayscale-0 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#050e17] via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
                     

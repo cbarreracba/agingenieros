@@ -7,6 +7,7 @@ import Method from './Method';
 import Trust from './Trust';
 import Partners from './Partners';
 import Contact from './Contact';
+import SEO from './SEO';
 
 interface HomeProps {
   onNavigate: (view: string) => void;
@@ -16,6 +17,7 @@ interface HomeProps {
 const Home: React.FC<HomeProps> = ({ onNavigate, onProjectSelect }) => {
   return (
     <>
+      <SEO />
       {/* 1. Hero (Propuesta de valor) */}
       <Hero onNavigate={onNavigate} />
 

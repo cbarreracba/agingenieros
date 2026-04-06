@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import SEO from './SEO';
 
 interface CapabilitiesProps {
   isSection?: boolean;
@@ -95,6 +96,12 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
       ref={sectionRef} 
       className={`relative z-30 transition-colors duration-1000 ${isSection ? 'py-24' : 'pt-44 pb-32 min-h-screen'} bg-[#050e17] overflow-hidden`}
     >
+      {!isSection && (
+        <SEO 
+          title="Nuestras Capacidades" 
+          description="Gerenciamiento de obra, Consultoría técnica y Gestión económica financiera de proyectos de arquitectura e ingeniería."
+        />
+      )}
       {/* Background Decor */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
         <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_20%_30%,_rgba(197,179,88,0.08)_0%,_transparent_50%)]"></div>

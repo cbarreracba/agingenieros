@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Project, getProjects, getOptimizedImage, generateSrcSet, getLocalProjects, initialProjects } from './projectData';
+import SEO from './SEO';
 import ImageWithSkeleton from './ImageWithSkeleton';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -52,7 +53,7 @@ const ProjectCard: React.FC<{ project: Project; index: number; onClick: () => vo
         onClick={onClick}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="group relative h-[450px] bg-surface-dark cursor-pointer overflow-hidden rounded-xl border border-white/10 hover:border-accent/50 hover:shadow-[0_15px_30px_-10px_rgba(197,179,88,0.15)] transition-all duration-500 ease-luxury"
+        className="group relative aspect-square bg-surface-dark cursor-pointer overflow-hidden rounded-xl border border-white/10 hover:border-accent/50 hover:shadow-[0_15px_30px_-10px_rgba(197,179,88,0.15)] transition-all duration-500 ease-luxury"
       >
         {/* Background Image with Parallax */}
         <div 
@@ -155,6 +156,10 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
 
   return (
     <section className="min-h-screen bg-primary pt-32 pb-24 relative z-30">
+      <SEO 
+        title="Proyectos" 
+        description="Explora nuestro portfolio completo de obras de arquitectura e ingeniería. Proyectos corporativos, industriales e infraestructura."
+      />
       <div className="absolute top-0 left-0 w-full h-[50vh] bg-gradient-to-b from-[#0D2136] to-transparent pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">

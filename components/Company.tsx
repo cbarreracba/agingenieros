@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import SEO from './SEO';
 
 interface CompanyProps {
   isSection?: boolean;
@@ -105,6 +106,10 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
   // ==========================
   return (
     <section id="nosotros-full" ref={sectionRef} className="relative z-30 pt-44 pb-32 bg-[#050e17] overflow-hidden">
+      <SEO 
+        title="Quiénes Somos" 
+        description="Conoce la trayectoria de AG+ Ingenieros, nuestra filosofía de trabajo y nuestro enfoque en la excelencia técnica."
+      />
       {/* Tech Background */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
         <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_70%_20%,_rgba(197,179,88,0.1)_0%,_transparent_50%)]"></div>

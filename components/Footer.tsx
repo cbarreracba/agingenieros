@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 
 interface FooterProps {
   onNavigate?: (view: string) => void;
@@ -42,12 +43,15 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 { label: 'Contacto', view: 'contact' }
               ].map((item, idx) => (
                 <li key={idx}>
-                  <button 
+                  <motion.button 
+                    whileHover={{ x: 5, color: '#C5B358' }}
                     onClick={() => handleLinkClick(item.view)} 
-                    className="text-gray-400 hover:text-accent transition-colors text-sm text-left"
+                    data-magnetic
+                    className="text-gray-400 transition-colors text-sm text-left px-2 py-1 flex items-center gap-2 group"
                   >
+                    <span className="w-0 h-[1px] bg-accent group-hover:w-3 transition-all duration-300"></span>
                     {item.label}
-                  </button>
+                  </motion.button>
                 </li>
               ))}
             </ul>

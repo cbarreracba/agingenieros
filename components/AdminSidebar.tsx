@@ -33,11 +33,11 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   };
 
   return (
-    <div className="w-full md:w-80 bg-white border-r border-gray-200 flex flex-col h-screen sticky top-0">
-      <div className="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50">
+    <div className="w-full md:w-80 bg-[#0a1929] border-r border-white/10 flex flex-col h-screen sticky top-0 z-50">
+      <div className="p-6 border-b border-white/10 flex justify-between items-center bg-[#050e17]/50 backdrop-blur-md">
         <div onClick={onDashboardClick} className="cursor-pointer group">
-          <h1 className="text-xl font-bold text-gray-900 group-hover:text-[#C5B358] transition-colors">AG+ Admin</h1>
-          <p className="text-xs text-gray-500">{projects.length} proyectos</p>
+          <h1 className="text-xl font-bold text-white group-hover:text-[#C5B358] transition-colors">AG+ Admin</h1>
+          <p className="text-[10px] text-gray-400 font-mono tracking-wider uppercase">{projects.length} unidades_datos</p>
         </div>
         <div className="flex gap-2">
           <a href="/" className="text-gray-400 hover:text-gray-900 transition-colors" title="Volver al sitio">
@@ -49,15 +49,15 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         </div>
       </div>
       
-      <div className="p-4 border-b border-gray-200">
+      <div className="p-4 border-b border-white/10 bg-[#050e17]/30">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
           <input 
             type="text" 
-            placeholder="Buscar proyectos..." 
+            placeholder="Filtrar base de datos..." 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-gray-100 border-transparent rounded-lg focus:bg-white focus:border-[#C5B358] focus:ring-2 focus:ring-[#C5B358]/20 transition-all text-sm"
+            className="w-full pl-10 pr-4 py-2 bg-[#0a1929] border border-white/10 rounded-lg focus:border-[#C5B358] focus:ring-2 focus:ring-[#C5B358]/20 transition-all text-sm text-white placeholder:text-gray-600 outline-none"
           />
         </div>
       </div>
@@ -73,10 +73,10 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         handleDuplicate={handleDuplicate}
       />
       
-      <div className="p-4 border-t border-gray-200 bg-white">
+      <div className="p-4 border-t border-white/10 bg-[#0a1929]/50">
         <button 
           onClick={handleCreateNew}
-          className="w-full flex items-center justify-center gap-2 bg-[#0a1929] text-white py-2.5 rounded-lg hover:bg-[#132f4c] transition-colors text-sm font-medium"
+          className="w-full flex items-center justify-center gap-2 bg-accent text-primary py-2.5 rounded-lg hover:bg-white transition-all duration-500 text-sm font-bold active:scale-95 shadow-lg shadow-accent/20"
           title="Crear nuevo proyecto"
         >
           <Plus size={18} /> Nuevo Proyecto

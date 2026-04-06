@@ -35,6 +35,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 
+    <!-- Lenis Smooth Scroll CDN -->
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
     <!-- Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -71,6 +74,7 @@
               'reveal': 'reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards',
               'luxury-enter': 'luxuryEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
               'luxury-exit': 'luxuryExit 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards',
+              'spin-slow': 'spin 8s linear infinite',
             },
             keyframes: {
               fadeInUp: {
@@ -164,6 +168,15 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #C5B358;
         }
+
+        /* Hide scrollbar utility */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
         
         /* Tooltip Arrow */
         .tooltip-arrow {
@@ -184,19 +197,33 @@
         .stagger-4 { animation-delay: 400ms; }
         .stagger-5 { animation-delay: 500ms; }
         
+        /* Custom ReactQuill Dark Theme overrides */
+        .admin-quill-dark .ql-toolbar.ql-snow {
+            background: #0a1929;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .admin-quill-dark .ql-container.ql-snow {
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .admin-quill-dark .ql-stroke {
+            stroke: #9ca3af !important;
+        }
+        .admin-quill-dark .ql-fill {
+            fill: #9ca3af !important;
+        }
+        .admin-quill-dark .ql-picker {
+            color: #9ca3af !important;
+        }
+        .admin-quill-dark .ql-editor.ql-blank::before {
+            color: rgba(255, 255, 255, 0.2) !important;
+        }
+        
         html {
             scroll-padding-top: 80px;
         }
         body {
           margin: 0;
           padding: 0;
-          cursor: none; /* Hide default cursor if using custom one, but be careful on mobile */
-        }
-        /* Restore cursor on touch devices */
-        @media (pointer: coarse) {
-            body {
-                cursor: auto;
-            }
         }
     </style>
 
@@ -211,10 +238,16 @@
   }
 }
 </script>
-  <script type="module" crossorigin src="./assets/index-DUjGKpvS.js"></script>
+  <script type="module" crossorigin src="./assets/index-HFCFocRI.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D-Ncpkvi.css">
 </head>
   <body class="bg-background-dark text-white font-display antialiased overflow-x-hidden">
     <div id="root"></div>
+    
+    <!-- HUD Noise Overlay -->
+    <div className="fixed inset-0 z-[9997] pointer-events-none opacity-[0.03] mix-blend-overlay"
+         style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');">
+    </div>
+
   </body>
 </html>

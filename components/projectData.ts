@@ -49,7 +49,7 @@ export const getBasePath = () => {
 export const getOptimizedImage = (url: string, width: number = 1200) => {
   if (!url) return '';
   if (url.includes('googleusercontent.com') && !url.includes('=')) {
-     return `${url}=w${width}-q85`; 
+     return `${url}=w${width}-q85-rw`; 
   }
   return url;
 };
@@ -57,7 +57,8 @@ export const getOptimizedImage = (url: string, width: number = 1200) => {
 export const generateSrcSet = (url: string) => {
    if (!url || !url.includes('googleusercontent.com') || url.includes('=')) return undefined;
    const widths = [640, 750, 828, 1080, 1200, 1920]; 
-   return widths.map(w => `${url}=w${w}-q85 ${w}w`).join(', ');
+   const isWebP = true; // We want to force webp on srcset as well
+   return widths.map(w => `${url}=w${w}-q85-rw ${w}w`).join(', ');
 };
 
 // Datos iniciales de respaldo (Fallback)

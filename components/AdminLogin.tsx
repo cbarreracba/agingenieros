@@ -72,8 +72,16 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ email, setEmail, passwor
   };
 
   return (
-    <div className="min-h-screen bg-[#0a1929] flex items-center justify-center p-4">
-      <div className="bg-[#132f4c] p-8 rounded-2xl shadow-2xl max-w-sm w-full border border-white/10">
+    <div className="min-h-screen bg-[#050e17] flex items-center justify-center p-4 overflow-hidden relative">
+      {/* Background Decor */}
+      <div className="absolute inset-0 z-0 opacity-10 pointer-events-none">
+        <div className="absolute inset-0" style={{ 
+          backgroundImage: 'radial-gradient(rgba(197,179,88,0.1) 1px, transparent 1px)', 
+          backgroundSize: '40px 40px' 
+        }}></div>
+      </div>
+
+      <div className="bg-[#0a1929]/80 backdrop-blur-xl p-10 rounded-2xl shadow-2xl max-w-sm w-full border border-white/10 relative z-10 animate-luxury-enter">
         <div className="flex justify-center mb-6">
           <div className="w-16 h-16 rounded-full border border-[#C5B358]/30 flex items-center justify-center bg-[#0a1929]/50">
             <span className="text-[#C5B358] text-2xl font-bold">AG+</span>
@@ -137,7 +145,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ email, setEmail, passwor
         <button 
           onClick={handleGoogleLogin}
           type="button" 
-          className="w-full bg-white text-gray-900 font-bold py-3 rounded-lg hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 mt-4"
+          className="w-full bg-white/5 text-white border border-white/10 font-bold py-3 rounded-lg hover:bg-white/10 transition-all duration-500 flex items-center justify-center gap-2 mt-4 active:scale-95"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

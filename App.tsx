@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/Header';
 import Home from './components/Home';
 import Company from './components/Company';
@@ -10,7 +11,6 @@ import Footer from './components/Footer';
 import ProjectDetail from './components/ProjectDetail';
 import ProjectsList from './components/ProjectsList';
 import Admin from './components/Admin';
-import CustomCursor from './components/CustomCursor';
 import ScrollProgress from './components/ScrollProgress';
 import Preloader from './components/Preloader';
 import { Project, getProjects, getBasePath } from './components/projectData';
@@ -110,6 +110,33 @@ const App: React.FC = () => {
     };
     window.addEventListener('popstate', handlePopState);
 
+    // --- LENIS SMOOTH SCROLL INIT ---
+    // @ts-ignore
+    if (window.Lenis) {
+      // @ts-ignore
+      const lenis = new window.Lenis({
+        duration: 1.2,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        smoothTouch: false,
+        touchMultiplier: 2,
+        infinite: false,
+      });
+
+      // @ts-ignore
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+      
+      // Update ScrollReveal or scroll hooks if needed
+      // window.lenis = lenis;
+    }
+
     // Cleanup
     return () => {
       window.removeEventListener('load', handleLoad);
@@ -194,47 +221,48 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-background-dark overflow-x-hidden selection:bg-accent selection:text-primary">
-      <CustomCursor />
-      <ScrollProgress />
-      {loading && <Preloader onComplete={() => setLoading(false)} />}
-      
-      <div className={`transition-opacity duration-1000 ease-out ${!loading ? 'opacity-100' : 'opacity-0'}`}>
+    <HelmetProvider>
+      <div className="relative min-h-screen bg-background-dark overflow-x-hidden selection:bg-accent selection:text-primary">
+        <ScrollProgress />
+        {loading && <Preloader onComplete={() => setLoading(false)} />}
         
-        {!selectedProject && currentView !== 'admin' && (
-           <Header currentView={currentView} onNavigate={handleNavigate} />
-        )}
-        
-        {/* 
-            MAIN CONTAINER WITH DYNAMIC ANIMATION CLASSES
-        */}
-        <main 
-            key={selectedProject ? `proj-${selectedProject.id}` : currentView}
-            className={`min-h-screen transform will-change-transform ${isExiting ? 'animate-luxury-exit' : 'animate-luxury-enter'}`}
-        >
-          {selectedProject ? (
-            <ProjectDetail 
-              project={selectedProject} 
-              onBack={handleBackToProjects} 
-              onNavigate={handleNavigate}
-            />
-          ) : (
-            <div>
-              {currentView === 'home' && <Home onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} />}
-              {currentView === 'company' && <Company />}
-              {currentView === 'capabilities' && <Capabilities />}
-              {currentView === 'method' && <Method />}
-              {currentView === 'partners' && <Partners />}
-              {currentView === 'contact' && <Contact />}
-              {currentView === 'projects-list' && <ProjectsList onProjectSelect={handleProjectSelect} />}
-              {currentView === 'admin' && <Admin />}
-            </div>
+        <div className={`transition-opacity duration-1000 ease-out ${!loading ? 'opacity-100' : 'opacity-0'}`}>
+          
+          {!selectedProject && currentView !== 'admin' && (
+             <Header currentView={currentView} onNavigate={handleNavigate} />
           )}
-        </main>
-        
-        {!selectedProject && currentView !== 'admin' && <Footer onNavigate={handleNavigate} />}
+          
+          {/* 
+              MAIN CONTAINER WITH DYNAMIC ANIMATION CLASSES
+          */}
+          <main 
+              key={selectedProject ? `proj-${selectedProject.id}` : currentView}
+              className={`min-h-screen transform will-change-transform ${isExiting ? 'animate-luxury-exit' : 'animate-luxury-enter'}`}
+          >
+            {selectedProject ? (
+              <ProjectDetail 
+                project={selectedProject} 
+                onBack={handleBackToProjects} 
+                onNavigate={handleNavigate}
+              />
+            ) : (
+              <div>
+                {currentView === 'home' && <Home onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} />}
+                {currentView === 'company' && <Company />}
+                {currentView === 'capabilities' && <Capabilities />}
+                {currentView === 'method' && <Method />}
+                {currentView === 'partners' && <Partners />}
+                {currentView === 'contact' && <Contact />}
+                {currentView === 'projects-list' && <ProjectsList onProjectSelect={handleProjectSelect} />}
+                {currentView === 'admin' && <Admin />}
+              </div>
+            )}
+          </main>
+          
+          {!selectedProject && currentView !== 'admin' && <Footer onNavigate={handleNavigate} />}
+        </div>
       </div>
-    </div>
+    </HelmetProvider>
   );
 };
 

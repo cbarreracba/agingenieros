@@ -16,7 +16,6 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
     // If we're already on home and the view is a home section, just scroll
     if (currentView === 'home') {
       const sectionIdMap: Record<string, string> = {
-        'projects-list': 'proyectos',
         'home': 'inicio',
         'contact': 'contacto'
       };
@@ -52,6 +51,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
         <div 
           className="flex items-center gap-2 cursor-pointer group"
           onClick={() => handleNavClick('home')}
+          data-magnetic
         >
           <div className="flex items-center justify-center w-8 h-8 rounded border border-accent/30 text-accent group-hover:bg-accent/10 transition-colors">
             <span className="material-symbols-outlined text-xl">architecture</span>
@@ -67,7 +67,8 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             <button
               key={link.name}
               onClick={() => handleNavClick(link.view)}
-              className={`text-sm font-medium transition-colors duration-200 uppercase tracking-wide ${
+              data-magnetic
+              className={`text-sm font-medium transition-colors duration-200 uppercase tracking-wide px-2 py-1 ${
                 currentView === link.view ? 'text-accent' : 'text-gray-300 hover:text-white'
               }`}
             >
@@ -79,6 +80,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
         <div className="hidden md:flex items-center">
           <button 
             onClick={() => handleNavClick('contact')}
+            data-magnetic
             className="group flex items-center gap-2 px-5 py-2.5 rounded border border-accent/40 text-accent text-sm font-semibold tracking-wide hover:bg-accent hover:text-primary transition-all duration-500 ease-luxury"
           >
             <span>Coordinar reunión</span>
@@ -96,10 +98,10 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
         </button>
       </div>
 
-      {/* Mobile Navigation - Enhanced Transition */}
+      {/* Mobile Navigation - Enhanced Transition - Full Screen */}
       <div
-        className={`lg:hidden absolute top-20 left-0 w-full bg-[#0a1929]/95 backdrop-blur-xl border-b border-accent/10 overflow-hidden transition-all duration-700 ease-luxury ${
-          isMenuOpen ? 'max-h-[90vh] opacity-100 shadow-2xl' : 'max-h-0 opacity-0'
+        className={`lg:hidden fixed top-20 left-0 w-full h-[calc(100vh-5rem)] bg-[#05121f] backdrop-blur-3xl overflow-y-auto transition-all duration-500 ease-luxury z-[60] ${
+          isMenuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
         }`}
       >
         <nav className="flex flex-col p-8 gap-5">

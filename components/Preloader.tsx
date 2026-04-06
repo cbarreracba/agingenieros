@@ -65,7 +65,6 @@ const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
             <span className="text-accent font-mono text-[10px] uppercase tracking-[0.3em] animate-pulse">
                {loadingText}
             </span>
-            <span className="text-white font-mono text-xs">{Math.round(progress)}%</span>
           </div>
           
           <div className="relative h-[2px] w-full bg-white/5 overflow-hidden rounded-full">
