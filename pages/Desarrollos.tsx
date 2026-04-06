@@ -235,7 +235,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
                <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// Dirección Ejecutiva</h2>
                <div className="h-px w-12 bg-white/10"></div>
             </div>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter uppercase mb-6">ESTRUCTURA <span className="text-accent italic">DIRECTIVA</span></h2>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Estructura <span className="text-accent">directiva</span></h2>
             <p className="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">No somos intermediarios. Somos el equipo técnico que evalúa viabilidad, arma la ecuación y ejecuta la obra.</p>
           </div>
 
