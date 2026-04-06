@@ -145,39 +145,41 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate }) =>
             ))}
           </div>
         ) : (
-          /* HOME SECTION VERSION (Gateway) - NO PHOTOS, TEASER STYLE */
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          /* HOME SECTION VERSION (Gateway) - RICH TEASER STYLE */
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {partners.map((partner, idx) => (
               <div 
                 key={partner.name}
-                className={`p-10 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-accent/40 transition-all duration-700 text-center space-y-4 group ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+                className={`group p-8 md:p-10 bg-[#081e30] border border-white/5 rounded-3xl transition-all duration-700 hover:border-accent/40 shadow-xl relative overflow-hidden flex flex-col md:flex-row gap-8 items-start text-left ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
                 style={{ transitionDelay: `${idx * 200}ms` }}
               >
-                <div className="w-16 h-16 bg-accent/5 rounded-full flex items-center justify-center mx-auto mb-4 border border-accent/20 group-hover:bg-accent group-hover:text-primary transition-all duration-500">
-                   <span className="material-symbols-outlined text-3xl">engineering</span>
+                <div className="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-accent/50 transition-all duration-500 flex-shrink-0 grayscale group-hover:grayscale-0 mx-auto md:mx-0">
+                  <img src={partner.image} alt={partner.name} className="w-full h-full object-cover" />
                 </div>
-                <h3 className="text-2xl font-bold text-white tracking-tight">{partner.name}</h3>
-                <p className="text-accent font-mono text-[10px] uppercase tracking-[0.3em] font-bold">{partner.role}</p>
-                <div className="h-[1px] w-8 bg-accent/30 mx-auto group-hover:w-16 transition-all duration-500"></div>
+                
+                <div className="flex-1 flex flex-col items-center md:items-start">
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-2 tracking-tight group-hover:text-accent transition-colors text-center md:text-left">{partner.name}</h3>
+                  <p className="text-accent font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-4 text-center md:text-left">{partner.role}</p>
+                  
+                  <p className="text-gray-400 text-sm font-light leading-relaxed mb-6 line-clamp-3 text-center md:text-left">
+                    {partner.desc}
+                  </p>
+                  
+                  <div className="mt-auto flex items-center justify-center md:justify-start w-full">
+                    <button 
+                      onClick={() => onNavigate?.('partners')}
+                      className="inline-flex items-center gap-2 px-6 py-2 bg-white/5 border border-white/10 rounded text-[10px] font-bold text-white hover:bg-accent hover:text-[#071828] transition-all group/btn uppercase tracking-widest"
+                    >
+                        Ver Perfil Completo <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         )}
 
-        {/* BOTTOM CALLOUT / NAVIGATION */}
-        {isSection && (
-          <div className={`mt-24 text-center transition-all duration-1000 delay-[1000ms] ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
-            <button 
-              onClick={() => onNavigate?.('partners')}
-              className="group flex flex-col items-center gap-4 mx-auto"
-            >
-              <span className="text-accent text-[10px] uppercase tracking-[0.5em] group-hover:text-white transition-colors">Ver perfiles directivos</span>
-              <div className="w-12 h-12 rounded-full border border-accent/30 flex items-center justify-center group-hover:bg-accent group-hover:text-primary transition-all duration-700">
-                <span className="material-symbols-outlined">group</span>
-              </div>
-            </button>
-          </div>
-        )}
+        {/* BOTTOM CALLOUT / NAVIGATION (REMOVED: already integrated in buttons) */}
 
       </div>
     </section>
