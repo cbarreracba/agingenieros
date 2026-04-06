@@ -73,16 +73,14 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate }) =>
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
         {/* HEADER SECTION */}
-        <div className={`mb-24 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <div className="h-[1px] w-8 bg-accent/40"></div>
-            <span className="text-accent text-xs font-bold tracking-[0.4em] uppercase">Estructura Directiva</span>
-            <div className="h-[1px] w-8 bg-accent/40"></div>
-          </div>
-          
-          <h2 className="text-5xl md:text-7xl font-bold text-white mb-8 tracking-tighter leading-none">
-            SOCIOS <span className="text-accent">FUNDADORES</span>
+        <div className={`mb-20 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6 uppercase">
+            Socios <span className="text-accent italic">Fundadores</span>
           </h2>
+          <div className="h-1 w-20 bg-accent mx-auto mb-8"></div>
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
+            Liderazgo gerencial con más de 25 años de trayectoria en ingeniería civil, infraestructura y desarrollos inmobiliarios de alta complejidad.
+          </p>
         </div>
 
         {/* PARTNERS GRID */}
