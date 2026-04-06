@@ -171,7 +171,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
                <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// El Método</h2>
                <div className="h-px w-12 bg-white/10"></div>
             </div>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter uppercase mb-6">Proceso de <span className="text-accent italic">Desarrollo</span></h2>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Proceso de <span className="text-accent">desarrollo</span></h2>
             <p className="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">
               Un proceso estructurado en 7 etapas que cubre desde la búsqueda del terreno hasta la posventa. Sin vacíos, sin improvisación.
             </p>
@@ -255,7 +255,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
       {/* FINAL CTA SECTION */}
       <section id="contacto" className="py-32 bg-[#071828] relative overflow-hidden border-t border-white/5">
         <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter uppercase mb-8">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-8">
             ¿Tenés un terreno o idea para evaluar?
           </h2>
           <p className="text-lg md:text-xl text-gray-400 font-light leading-relaxed mb-12">
