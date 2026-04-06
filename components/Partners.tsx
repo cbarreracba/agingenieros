@@ -74,8 +74,8 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate }) =>
         
         {/* HEADER SECTION */}
         <div className={`mb-20 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6 uppercase">
-            Socios <span className="text-accent italic">Fundadores</span>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6">
+            Socios <span className="text-accent italic">fundadores</span>
           </h2>
           <div className="h-1 w-20 bg-accent mx-auto mb-8"></div>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
