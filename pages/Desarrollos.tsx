@@ -125,7 +125,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
   return (
     <div className="bg-[#071828] text-white overflow-hidden">
       <SEO 
-        title="Desarrollos Inmobiliarios | AGMAS" 
+        title="Desarrollos Inmobiliarios | AG+" 
         description="Evaluamos, proyectamos, financiamos y ejecutamos desarrollos inmobiliarios con criterio técnico y ecuación económica comprobable."
       />
 
@@ -142,7 +142,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
         <div className={`max-w-7xl mx-auto px-6 relative z-10 text-center mb-10 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="flex items-center justify-center gap-3 mb-8">
             <div className="h-[2px] w-8 bg-accent"></div>
-            <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AGMAS // Unidad de Negocio</span>
+            <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AG+ // Unidad de Negocio</span>
             <div className="h-[2px] w-8 bg-accent"></div>
           </div>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tighter leading-none uppercase">

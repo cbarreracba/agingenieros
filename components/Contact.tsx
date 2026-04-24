@@ -169,7 +169,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
             </h1>
             <div className="text-gray-400 text-xl font-light max-w-4xl leading-relaxed mx-auto space-y-6">
               <p>
-                Si necesitás evaluar una obra, proyecto o instancia de revisión técnica, AGMAS puede analizar el caso y definir una forma de intervención acorde al alcance y necesidades del trabajo.
+                Si necesitás evaluar una obra, proyecto o instancia de revisión técnica, AG+ puede analizar el caso y definir una forma de intervención acorde al alcance y necesidades del trabajo.
               </p>
               <p>
                 La primera instancia consiste en revisar el proyecto y comprender sus necesidades para orientar una propuesta de trabajo clara y técnicamente respaldada.
@@ -193,7 +193,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                 </h2>
                 <div className="space-y-4 text-gray-400 text-lg font-light leading-relaxed max-w-xl">
                   <p>
-                    Si necesitás evaluar una obra, proyecto o instancia de revisión técnica, AGMAS puede analizar el caso y definir una forma de intervención acorde al alcance y necesidades del trabajo.
+                    Si necesitás evaluar una obra, proyecto o instancia de revisión técnica, AG+ puede analizar el caso y definir una forma de intervención acorde al alcance y necesidades del trabajo.
                   </p>
                   <p>
                     La primera instancia consiste en revisar el proyecto y comprender sus necesidades para orientar una propuesta de trabajo clara y técnicamente respaldada.

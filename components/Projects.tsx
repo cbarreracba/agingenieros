@@ -26,13 +26,13 @@ const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll, filterC
 
   const [featuredProjects, setFeaturedProjects] = useState<Project[]>(() => {
       const all = getLocalProjects();
-      const featured = all.filter(isProjectFeatured).slice(0, 3);
-      return featured.length > 0 ? featured : initialProjects.filter(isProjectFeatured).slice(0, 3);
+      const featured = all.filter(isProjectFeatured).slice(0, 6);
+      return featured.length > 0 ? featured : initialProjects.filter(isProjectFeatured).slice(0, 6);
   });
   
   useEffect(() => {
     getProjects().then(all => {
-        const updated = all.filter(isProjectFeatured).slice(0, 3);
+        const updated = all.filter(isProjectFeatured).slice(0, 6);
         if (JSON.stringify(updated) !== JSON.stringify(featuredProjects)) {
             setFeaturedProjects(updated);
         }
@@ -63,13 +63,13 @@ const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll, filterC
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-                Proyectos <span className="text-accent">destacados</span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight leading-tight">
+                Algunas de Nuestras participaciones en <span className="text-accent">proyectos destacados</span>
               </h2>
             </ScrollReveal>
             <ScrollReveal delay={0.4}>
               <p className="text-gray-400 font-light text-lg leading-relaxed">
-                Gestionamos la complejidad de las obras más emblemáticas de la región. Hitos de la ingeniería argentina donde la precisión técnica se encuentra con la escala monumental.
+                Gestionamos la complejidad de las obras más emblemáticas de la región. Hitos de la ingeniería argentina donde la precisión técnica se encuentra con la gran escala de dichos proyectos.
               </p>
             </ScrollReveal>
           </div>

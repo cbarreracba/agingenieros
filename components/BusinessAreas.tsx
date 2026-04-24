@@ -127,7 +127,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
                   Obras y Construcción
                 </h3>
                 <p className="text-gray-400 leading-relaxed mb-8 font-light">
-                  Ejecución integral bajo modelo EPC. Logística, ingeniería y administración de obra.
+                  Ejecución integral bajo modelo EPC, entre otras modalidades de construcción. Logística, ingeniería y administración de obra.
                 </p>
                 <div className="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-[0.2em] opacity-60 group-hover:opacity-100 transition-opacity">
                   <span>Ver Landing</span>

@@ -10,7 +10,7 @@ interface MethodProps {
 const steps = [
   { 
     id: '01', 
-    title: 'Diagnóstico inicial',
+    title: 'Evaluación Inicial',
     icon: 'troubleshoot',
     desc: 'Relevamiento técnico y económico del proyecto. Identificación de riesgos, brechas y oportunidades antes de iniciar cualquier intervención.',
     delay: '0ms'
@@ -119,7 +119,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
     <section id="metodo-full" className="relative z-30 pt-44 pb-32 bg-[#050e17] overflow-hidden">
       <SEO 
         title="Nuestro Método" 
-        description="Descubre nuestro proceso de trabajo en 4 etapas: Diagnóstico, Planificación, Ejecución y Entrega Final."
+        description="Descubre nuestro proceso de trabajo en 4 etapas: Evaluación, Planificación, Ejecución y Entrega Final."
       />
       {/* Background HUD Layer */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
@@ -135,7 +135,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
           <ScrollReveal direction="down" width="100%">
             <div className="flex items-center justify-center gap-3 mb-8">
               <div className="h-[2px] w-8 bg-accent"></div>
-              <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Metodología AGMAS</span>
+              <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Metodología AG+</span>
               <div className="h-[2px] w-8 bg-accent"></div>
             </div>
           </ScrollReveal>

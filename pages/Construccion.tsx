@@ -92,7 +92,7 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
   return (
     <div className="bg-[#071828] text-white overflow-hidden">
       <SEO 
-        title="Obras y Construcción | AGMAS" 
+        title="Obras y Construcción | AG+" 
         description="Ejecución integral, logística y capacidad operativa aplicada a obras de magnitud."
       />
 
@@ -109,7 +109,7 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
         <div className={`max-w-7xl mx-auto px-6 relative z-10 text-center mb-10 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="flex items-center justify-center gap-3 mb-8">
             <div className="h-[2px] w-8 bg-accent"></div>
-            <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AGMAS // Unidad Operativa</span>
+            <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AG+ // Unidad Operativa</span>
             <div className="h-[2px] w-8 bg-accent"></div>
           </div>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tighter leading-none uppercase">

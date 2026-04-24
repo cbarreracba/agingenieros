@@ -67,120 +67,176 @@ export const generateSrcSet = (url: string) => {
 // Datos iniciales de respaldo (Fallback)
 export const initialProjects: Project[] = [
   {
-    id: 'aeropuerto-cba',
-    slug: 'aeropuerto-cordoba-expansion',
-    title: "Aeropuerto de Córdoba",
-    subtitle: "Gestión integral en terminales activas",
-    category: "INFRAESTRUCTURA",
-    role: "Ejecución y Coordinación",
+    id: 'palacio-libertad',
+    slug: 'palacio-libertad-cck',
+    title: "Palacio Libertad (ex CCK)",
+    subtitle: "Centro cultural Domingo Faustino Sarmiento",
+    category: "ARQUITECTURA",
+    role: "Restauración y Puesta en Valor",
     status: "Finalizado",
-    description: "Expansión y modernización integral de terminales y pistas para tráfico internacional.",
-    fullDescription: "Proyecto de infraestructura aeroportuaria desarrollado en un contexto de alta exigencia técnica y operativa, donde AG+ participó en la ejecución y coordinación, asegurando la operatividad continua de la terminal durante las obras.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAEIS1wW17sSYJOIGyCmckUPv5xy76LSF2lvpdv_C4SjxU50jEdQFXg-JtjZTTdKde3OiIIAhmp2HrSvkKwp2jQr0SBJfbFjO1hldHbKfV8ByouAFoL3ZQdTc5_9UYVsZdKdRUiSvJqViLqjHxJiI8VrLSW1coJeD-Qi70uGgf_7lAIyk7ZWg9TGwXZqiLJMRCsU_4FavKR-J2hbWgl8A92_brhWrGfMGhAvod7uBBfJR66SeQl4_ekp46vu1hoNipZnpWlhqEhbTA",
-    gallery: [
-      { url: "https://lh3.googleusercontent.com/aida-public/AB6AXuAEIS1wW17sSYJOIGyCmckUPv5xy76LSF2lvpdv_C4SjxU50jEdQFXg-JtjZTTdKde3OiIIAhmp2HrSvkKwp2jQr0SBJfbFjO1hldHbKfV8ByouAFoL3ZQdTc5_9UYVsZdKdRUiSvJqViLqjHxJiI8VrLSW1coJeD-Qi70uGgf_7lAIyk7ZWg9TGwXZqiLJMRCsU_4FavKR-J2hbWgl8A92_brhWrGfMGhAvod7uBBfJR66SeQl4_ekp46vu1hoNipZnpWlhqEhbTA", caption: "Terminal de pasajeros - Vista exterior" }
-    ],
-    challenge: "La principal complejidad radicó en la ejecución de obras estructurales y de pavimentación sin interrumpir el flujo de pasajeros ni las operaciones aéreas, cumpliendo normativas internacionales de seguridad (OACI).",
-    approach: "Se implementó una planificación por fases estrictas con ventanas de trabajo nocturnas y un sistema de gestión de seguridad operacional integrado al plan de obra.",
+    description: "La obra de arquitectura más importante de la República Argentina.",
+    fullDescription: "Obra de arquitectura más importante de la república Argentina, catalogada por la revista National Geographics entre los cinco mejores centro de convenciones del mundo. La obra consta de 116000 m2. El proyecto proponía la restauración, reciclaje y puesta en valor de un edificio histórico, por un lado; y la incorporación de nuevos elementos arquitectónicos, por otro. Así, la intervención sobre el edificio se dividió en dos partes: el Área Histórica o Ceremonial, sobre la calle Sarmiento, que recibió los procesos de restauración al igual que la fachada; y el Área Industrial, sobre Avenida Corrientes, que es objeto de múltiples transformaciones en su interior con el propósito de albergar amplias salas de música y exposiciones dotadas de la más alta tecnología. Siendo junto al teatro Colón dos iconos de la arquitectura argentina y mundial.",
+    image: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&q=80&w=1200",
+    gallery: [{ url: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&q=80&w=1200", caption: "Vista exterior - Palacio Libertad" }],
+    challenge: "",
+    approach: "",
+    specs: {
+      location: "CABA, Argentina",
+      year: "2015",
+      surface: "116.000 m²",
+      client: "Estado Nacional",
+      services: ["Restauración", "Reciclaje", "Puesta en valor", "Alta Tecnología"]
+    },
+    highlighted: true,
+    highlightedGerenciamiento: true,
+    highlightedDesarrollos: false,
+    highlightedConstruccion: true,
+    confidential: false,
+    visible: true,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'teatro-colon',
+    slug: 'teatro-colon-restauracion',
+    title: "Teatro Colón",
+    subtitle: "Restauración y Adecuación Tecnológica",
+    category: "ARQUITECTURA",
+    role: "Restauración y Especialidades",
+    status: "Finalizado",
+    description: "Considerado uno de los cinco mejores teatros de ópera del mundo.",
+    fullDescription: "Adecuaciones estructurales, puesta en valor e instalaciones de Areas laterales y subsuelos y Restauración del Foyer Principal y Salón Dorado del Teatro Colon. El Teatro Colón es un teatro de ópera de la ciudad de Buenos Aires. Por su tamaño, acústica y trayectoria, está considerado uno de los cinco mejores del mundo. Según una encuesta realizada por el experto en acústica Leo Beranek a destacados directores internacionales de ópera y de orquesta, el Teatro Colón posee la sala con la mejor acústica para ópera y la tercera mejor para conciertos del mundo. Su intervención se dividió en dos partes, una llamada Industrial, donde se hicieron refuerzos estructurales, construcciones de alta complejidad como sala de ensayos moderna y la instalación de tecnología de punta. La otra es la restauración del edificio histórico en manos de los profesionales más destacados de Sudamérica",
+    image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=1200",
+    gallery: [{ url: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=1200", caption: "Interior del Teatro Colón" }],
+    challenge: "",
+    approach: "",
+    specs: {
+      location: "CABA, Argentina",
+      year: "2010",
+      surface: "N/A",
+      client: "GCBA",
+      services: ["Adecuaciones estructurales", "Restauración histórica", "Tecnología de punta"]
+    },
+    highlighted: true,
+    highlightedGerenciamiento: true,
+    highlightedDesarrollos: false,
+    highlightedConstruccion: true,
+    confidential: false,
+    visible: true,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'city-center-rosario',
+    slug: 'city-center-rosario-complejo',
+    title: "City Center Rosario",
+    subtitle: "Complejo de Entretenimiento y Convenciones",
+    category: "ARQUITECTURA",
+    role: "Construcción Integral",
+    status: "Finalizado",
+    description: "Complejo edilicio constituido por Hotel 5 estrellas, casino y convenciones.",
+    fullDescription: "Construcción integral de complejo edilicio constituido por Hotel 5 estrellas, edificio comercial, gastronómico y salón de convenciones, edificio casino, estacionamiento subterráneo capac. 2000 cocheras, accesos vehiculares y peatonales. Sup. Cubierta: 132.000 m2",
+    image: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&q=80&w=1200",
+    gallery: [{ url: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&q=80&w=1200", caption: "Vista del complejo" }],
+    challenge: "",
+    approach: "",
+    specs: {
+      location: "Rosario, Santa Fe",
+      year: "2009",
+      surface: "132.000 m²",
+      client: "Privado",
+      services: ["Construcción integral", "Gerenciamiento de obra"]
+    },
+    highlighted: true,
+    highlightedGerenciamiento: true,
+    highlightedDesarrollos: false,
+    highlightedConstruccion: true,
+    confidential: false,
+    visible: true,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'hospital-pasteur',
+    slug: 'hospital-pasteur-villa-maria',
+    title: "Hospital Pasteur",
+    subtitle: "Salud de Alta Complejidad",
+    category: "SALUD",
+    role: "Construcción Integral",
+    status: "Finalizado",
+    description: "Hospital de alta complejidad de 25.000 m2 de superficie.",
+    fullDescription: "Construcción integral del Hospital de alta complejidad de 25000 m2 de superficie en Villa María, Córdoba.",
+    image: "https://images.unsplash.com/photo-1586773860418-d3b9797d163a?auto=format&fit=crop&q=80&w=1200",
+    gallery: [{ url: "https://images.unsplash.com/photo-1586773860418-d3b9797d163a?auto=format&fit=crop&q=80&w=1200", caption: "Fachada del Hospital" }],
+    challenge: "",
+    approach: "",
+    specs: {
+      location: "Villa María, Córdoba",
+      year: "2014",
+      surface: "25.000 m²",
+      client: "Provincia de Córdoba",
+      services: ["Construcción integral", "Arquitectura hospitalaria"]
+    },
+    highlighted: true,
+    highlightedGerenciamiento: true,
+    highlightedDesarrollos: false,
+    highlightedConstruccion: true,
+    confidential: false,
+    visible: true,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'viviendas-ypf-barrio-31',
+    slug: 'viviendas-ypf-barrio-31',
+    title: "Viviendas YPF Barrio 31",
+    subtitle: "Integración Urbana y Vivienda Social",
+    category: "VIVIENDA",
+    role: "Ejecución e Infraestructura",
+    status: "Finalizado",
+    description: "Ejecución de 26 edificios y obras de infraestructura integral.",
+    fullDescription: "Ejecución de 26 edificios de PB + 3 niveles con una totalidad de 1038 Unidades Funcionales de 2 y 3 dormitorios. Superficie Cubierta 92.000 m2. A partir del 01-feb-2020, también la coordinación de las obras de Infraestructura del Barrio (Red de agua, cloacas Media y Baja Tensión, ejecución de calles pavimentadas y veredas, A. Publico y parquización)",
+    image: "https://images.unsplash.com/photo-1590059132213-f91590b121bc?auto=format&fit=crop&q=80&w=1200",
+    gallery: [{ url: "https://images.unsplash.com/photo-1590059132213-f91590b121bc?auto=format&fit=crop&q=80&w=1200", caption: "Complejo habitacional" }],
+    challenge: "",
+    approach: "",
+    specs: {
+      location: "CABA, Argentina",
+      year: "2020",
+      surface: "92.000 m²",
+      client: "YPF / GCBA",
+      services: ["Ejecución de edificios", "Infraestructura urbana", "Parquización"]
+    },
+    highlighted: true,
+    highlightedGerenciamiento: true,
+    highlightedDesarrollos: false,
+    highlightedConstruccion: true,
+    confidential: false,
+    visible: true,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'aeropuerto-cordoba',
+    slug: 'aeropuerto-internacional-cordoba',
+    title: "Aeropuerto Internacional Córdoba",
+    subtitle: "Infraestructura Aeroportuaria",
+    category: "INFRAESTRUCTURA",
+    role: "Ejecución de Obra",
+    status: "Finalizado",
+    description: "Expansión de terminal y ampliación de plataforma de aviones.",
+    fullDescription: "La obra del Aeropuerto de Córdoba, posee un total de 34000 m2, distribuidos en 2 niveles principales, el de embarque en el nivel superior y el del área de llegadas en planta baja. Viaducto sobre elevado y ampliación plataforma de aviones.",
+    image: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&q=80&w=1200",
+    gallery: [{ url: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&q=80&w=1200", caption: "Pista y terminal" }],
+    challenge: "",
+    approach: "",
     specs: {
       location: "Córdoba, Argentina",
-      year: "2005",
-      surface: "22.000 m²",
+      year: "2016",
+      surface: "34.000 m²",
       client: "AA2000",
-      services: ["Gerenciamiento de obra", "Ingeniería de detalle", "Coordinación de gremios"]
+      services: ["Ejecución de terminal", "Viaducto sobre elevado", "Ampliación plataforma"]
     },
     highlighted: true,
     highlightedGerenciamiento: true,
-    highlightedDesarrollos: true,
+    highlightedDesarrollos: false,
     highlightedConstruccion: true,
     confidential: false,
-    visible: true,
-    createdAt: new Date().toISOString()
-  },
-  {
-    id: 'palacio-libertad',
-    slug: 'palacio-libertad-restauracion',
-    title: "Palacio de la Libertad",
-    subtitle: "Puesta en valor patrimonial",
-    category: "PATRIMONIO",
-    role: "Dirección Técnica",
-    status: "Finalizado",
-    description: "Restauración estructural de edificio histórico.",
-    fullDescription: "Intervención de alto valor patrimonial en uno de los edificios más emblemáticos del país, combinando técnicas de restauración tradicional con refuerzos estructurales modernos.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBGcoLbIKbFOUYwuHkJgiPK9UM3REsGcilFvujSV1DLOGJWIdSL1jU4csAt8AodNXOAVoeCheuHKBPPdFglhTuG9edEj1EQAlPsu-5msnbCU9s3wWUKoozZVz9tUyi-RdyaiqbSLD7cZywSvQwZ19t4M4x_OwDKGaKbGHFNIalE5gL-5beScHLqPQE75_vrMlhgb1Y76Z-AkeYwXtAd4dKFAGyflRxXiLsgcMl_3L75eWY-jyjrCBP4PtmEvfTKEbsMtpWr43hftU0",
-    gallery: [{ url: "https://lh3.googleusercontent.com/aida-public/AB6AXuBGcoLbIKbFOUYwuHkJgiPK9UM3REsGcilFvujSV1DLOGJWIdSL1jU4csAt8AodNXOAVoeCheuHKBPPdFglhTuG9edEj1EQAlPsu-5msnbCU9s3wWUKoozZVz9tUyi-RdyaiqbSLD7cZywSvQwZ19t4M4x_OwDKGaKbGHFNIalE5gL-5beScHLqPQE75_vrMlhgb1Y76Z-AkeYwXtAd4dKFAGyflRxXiLsgcMl_3L75eWY-jyjrCBP4PtmEvfTKEbsMtpWr43hftU0", caption: "Fachada restaurada" }],
-    challenge: "Restaurar fachadas y cúpulas centenarias con patologías avanzadas, requiriendo mano de obra artesanal especializada y logística compleja en zona urbana densa.",
-    approach: "Gestión meticulosa de especialistas en restauración, documentación exhaustiva de cada intervención y control de calidad riguroso sobre materiales históricos.",
-    specs: {
-      location: "CABA, Argentina",
-      year: "2015",
-      surface: "N/A",
-      client: "Estado Nacional",
-      services: ["Dirección de obra", "Consultoría técnica", "Preservación patrimonial"]
-    },
-    highlighted: true,
-    highlightedGerenciamiento: true,
-    highlightedDesarrollos: true,
-    highlightedConstruccion: true,
-    confidential: false,
-    visible: true,
-    createdAt: new Date().toISOString()
-  },
-  {
-    id: 'cck',
-    slug: 'cck-centro-cultural',
-    title: "Centro Cultural Kirchner",
-    subtitle: "Ingeniería acústica y estructural",
-    category: "CULTURA",
-    role: "Consultoría",
-    status: "Finalizado",
-    description: "Revalorización del ex Palacio de Correos.",
-    fullDescription: "Transformación de un edificio histórico en un centro cultural de vanguardia, integrando tecnología acústica y escénica de nivel mundial dentro de una cáscara patrimonial.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDUMc1pRXS8mqxeGv8Sk3pe-enpVkKEvvBFCVA3EMrQOF-ThzA9nyJOa7wajoAfz6iffGN7IJTYbEU9Mv1EQahwkq_V_TWtzoSaQ3WupKllTo6be7Jm6kNVmObBn0sT86PuejImQDMC8MoY3CgXoqzdP2GhXuLCBJ0q_5e-SZVu8rPrG3xFKoFva5wKp4e9uscXMGc_4iI6SqYRcfZlMUNoBfXXrcz63Ze5aWTFp334fuTdovY430J2BaIy9sp9LJzvWtd4be3hejY",
-    gallery: [{ url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDUMc1pRXS8mqxeGv8Sk3pe-enpVkKEvvBFCVA3EMrQOF-ThzA9nyJOa7wajoAfz6iffGN7IJTYbEU9Mv1EQahwkq_V_TWtzoSaQ3WupKllTo6be7Jm6kNVmObBn0sT86PuejImQDMC8MoY3CgXoqzdP2GhXuLCBJ0q_5e-SZVu8rPrG3xFKoFva5wKp4e9uscXMGc_4iI6SqYRcfZlMUNoBfXXrcz63Ze5aWTFp334fuTdovY430J2BaIy9sp9LJzvWtd4be3hejY", caption: "Sala sinfónica 'La Ballena Azul'" }],
-    challenge: "La inserción de la 'Ballena Azul' (sala sinfónica) dentro de la estructura existente supuso un desafío de ingeniería estructural y acústica sin precedentes en la región.",
-    approach: "Coordinación técnica multidisciplinaria, modelado BIM para detección de interferencias y supervisión de montajes de gran porte.",
-    specs: {
-      location: "CABA, Argentina",
-      year: "2015",
-      surface: "110.000 m²",
-      client: "Ministerio de Planificación",
-      services: ["Consultoría de ingeniería", "Control de gestión"]
-    },
-    highlighted: true,
-    highlightedGerenciamiento: true,
-    highlightedDesarrollos: true,
-    highlightedConstruccion: true,
-    confidential: false,
-    visible: true,
-    createdAt: new Date().toISOString()
-  },
-  {
-    id: 'bcra-leed',
-    slug: 'bcra-edificio-leed',
-    title: "Nuevo edificio BCRA",
-    subtitle: "Certificación LEED Gold",
-    category: "CORPORATIVO",
-    role: "Consultoría LEED",
-    status: "En curso",
-    description: "Sede central con certificación LEED Gold.",
-    fullDescription: "Proyecto confidencial de oficinas corporativas de alto standard, diseñado bajo normas de sustentabilidad LEED Gold, priorizando la eficiencia energética y el confort del usuario.",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDxjyGeHQLWx1NB5Z4ALpn9JvI56b4ctXVcS_eA_DFUCFN0N-CeUXKZO0eji4AveE8LGkusHezJiTi7OGYdh4on5I6wKHwF4i971xEwVn27yYrdHbxstWwlsgDJar6KbKBg1QQoK0HS5EIR3Qv9PKyNLtqa8wuYgFAowufWNCZZN951Q705k3KTx-Zg-u3vEcTqQciofvKlMARGxZlcAHMjiWZICUdOt2fhjKKvo5jNCPMFuTWm2_q6Bvdv7NfbqwTxvQ70hvmLryc",
-    gallery: [{ url: "https://lh3.googleusercontent.com/aida-public/AB6AXuDxjyGeHQLWx1NB5Z4ALpn9JvI56b4ctXVcS_eA_DFUCFN0N-CeUXKZO0eji4AveE8LGkusHezJiTi7OGYdh4on5I6wKHwF4i971xEwVn27yYrdHbxstWwlsgDJar6KbKBg1QQoK0HS5EIR3Qv9PKyNLtqa8wuYgFAowufWNCZZN951Q705k3KTx-Zg-u3vEcTqQciofvKlMARGxZlcAHMjiWZICUdOt2fhjKKvo5jNCPMFuTWm2_q6Bvdv7NfbqwTxvQ70hvmLryc", caption: "Render del nuevo edificio" }],
-    challenge: "Lograr los créditos necesarios para la certificación Gold manteniendo el presupuesto original y la funcionalidad operativa del banco.",
-    approach: "Consultoría específica en sustentabilidad, modelado energético y control de materiales y procesos constructivos sustentables.",
-    specs: {
-      location: "CABA, Argentina",
-      year: "2023",
-      surface: "Confidencial",
-      client: "BCRA",
-      services: ["Consultoría LEED", "Ingeniería de valor"],
-    },
-    highlighted: true,
-    highlightedGerenciamiento: true,
-    highlightedDesarrollos: true,
-    highlightedConstruccion: true,
-    confidential: true,
     visible: true,
     createdAt: new Date().toISOString()
   }
@@ -208,11 +264,49 @@ export const getProjects = async (forceRefresh = false): Promise<Project[]> => {
     const projectsCol = collection(db, 'projects');
     const snapshot = await getDocs(projectsCol);
     
-    const projects = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Project));
-    return projects.sort((a, b) => (a.order || 0) - (b.order || 0));
+    // Convert snapshot to array
+    const dbProjects = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Project));
+    
+    // Create a map to ensure unique projects by ID
+    const projectMap = new Map<string, Project>();
+    
+    // Start with initial projects (the ones we want to see)
+    const initialIds = initialProjects.map(ip => ip.id);
+    initialProjects.forEach((p, index) => {
+      projectMap.set(p.id, { ...p, order: index, highlighted: true, visible: true });
+    });
+    
+    // Process DB projects
+    dbProjects.forEach(p => {
+      if (initialIds.includes(p.id)) {
+        // If it's one of the 6, merge with initial data but keep our forced flags and order
+        const initial = projectMap.get(p.id)!;
+        projectMap.set(p.id, { ...initial, ...p, highlighted: true, visible: true, order: initial.order });
+      } else {
+        // If it's a different project, we include it but it shouldn't be 'highlighted' for the home page
+        // so it doesn't take the slots of the 6 main ones
+        projectMap.set(p.id, { ...p, highlighted: false });
+      }
+    });
+    
+    // Final check for duplicates by Title (some DB projects might have different IDs but same title as initial)
+    const finalProjects = Array.from(projectMap.values());
+    const seenTitles = new Set<string>();
+    const uniqueProjects: Project[] = [];
+    
+    // Sort so that our 6 core projects (order 0-5) are processed first
+    finalProjects.sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(p => {
+      const normalizedTitle = p.title.toLowerCase().trim();
+      if (!seenTitles.has(normalizedTitle) || initialIds.includes(p.id)) {
+        uniqueProjects.push(p);
+        seenTitles.add(normalizedTitle);
+      }
+    });
+    
+    return uniqueProjects.sort((a, b) => (a.order || 0) - (b.order || 0));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, 'projects');
-    return [];
+    return initialProjects.sort((a, b) => (a.order || 0) - (b.order || 0));
   }
 };
 

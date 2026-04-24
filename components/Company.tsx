@@ -65,7 +65,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
                 <div className="relative pl-8 border-l border-white/10 space-y-8">
                   <p className="text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
-                    <strong>AGMAS</strong> acompaña obras y proyectos desde una lógica de gestión orientada al <strong>control, la trazabilidad y la toma de decisiones</strong>.
+                    <strong>AG+</strong> acompaña obras y proyectos desde una lógica de gestión orientada al <strong>control, la trazabilidad y la toma de decisiones, asegurando cumplimiento de objetivos</strong>.
                   </p>
                   <p className="text-gray-400 font-light leading-relaxed italic">
                     "Integramos criterio técnico y análisis económico para intervenir con <strong>estructura, método y capacidad de control</strong> en cada etapa."
@@ -122,7 +122,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
       <div className={`max-w-7xl mx-auto px-6 relative z-10 text-center mb-24 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <div className="flex items-center justify-center gap-3 mb-8">
           <div className="h-[2px] w-8 bg-accent"></div>
-          <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AGMAS // Identidad</span>
+            <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AG+ // Identidad</span>
           <div className="h-[2px] w-8 bg-accent"></div>
         </div>
         <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight leading-none">
@@ -142,7 +142,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
              <div className="flex-grow h-px bg-white/10"></div>
           </div>
           <p className="text-2xl md:text-3xl text-gray-200 font-light leading-relaxed">
-            <strong>AGMAS acompaña obras y proyectos</strong> desde una lógica de gestión profesional orientada al <strong>control, la trazabilidad y la toma de decisiones con respaldo técnico</strong>. Su intervención busca ordenar procesos, anticipar desvíos y mejorar la lectura integral de cada etapa del proyecto.
+            <strong>AG+ acompaña obras y proyectos</strong> desde una lógica de gestión profesional orientada al <strong>control, la trazabilidad y la toma de decisiones con respaldo técnico</strong>. Su intervención busca ordenar procesos, anticipar desvíos y mejorar la lectura integral de cada etapa del proyecto.
           </p>
         </div>
 

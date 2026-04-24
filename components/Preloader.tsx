@@ -14,7 +14,7 @@ const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
     'Cargando base de datos de ingeniería...',
     'Sincronizando modelos 3D...',
     'Estructurando entorno de gestión...',
-    'Sistema AGMAS listo.'
+    'Sistema AG+ listo.'
   ];
 
   useEffect(() => {

@@ -67,7 +67,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
   return (
     <div className="bg-[#071828] text-white overflow-hidden">
       <SEO 
-        title="Gerenciamiento y Consultoría | AGMAS" 
+        title="Gerenciamiento y Consultoría | AG+" 
         description="Liderazgo técnico y control total en obras de infraestructura de alta complejidad."
       />
 
@@ -84,7 +84,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
         <div className={`max-w-7xl mx-auto px-6 relative z-10 text-center mb-10 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="flex items-center justify-center gap-3 mb-8">
             <div className="h-[2px] w-8 bg-accent"></div>
-            <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AGMAS // Unidad Técnica</span>
+            <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AG+ // Unidad Técnica</span>
             <div className="h-[2px] w-8 bg-accent"></div>
           </div>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tighter leading-none uppercase">
@@ -146,7 +146,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
             ¿Tenés una obra o proyecto para evaluar?
           </h2>
           <p className="text-lg md:text-xl text-gray-400 font-light leading-relaxed mb-12">
-            Si necesitás gerenciar, auditar o dirigir una obra, AGMAS puede revisar el caso y proponer una forma de intervención técnicamente respaldada. La primera instancia es sin cargo.
+            Si necesitás gerenciar, auditar o dirigir una obra, AG+ puede revisar el caso y proponer una forma de intervención técnicamente respaldada. La primera instancia es sin cargo.
           </p>
           
           <div className="flex flex-col items-center">

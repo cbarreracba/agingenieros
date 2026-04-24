@@ -64,6 +64,24 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
       title: 'Gestión económica',
       icon: 'payments',
       desc: 'Desarrollo de presupuesto base cero, seguimiento económico, lectura de desvíos, generación de informes y análisis del resultado final para integrar la dimensión financiera al control del proyecto.'
+    },
+    {
+      id: '07',
+      title: 'Construcción eficiente',
+      icon: 'precision_manufacturing',
+      desc: 'calidad: cumplimiento de plazos y resultados económicos.'
+    },
+    {
+      id: '08',
+      title: 'Proyecto, Diseño e Ingeniería.',
+      icon: 'architecture',
+      desc: 'Solución eficiente de necesidades.'
+    },
+    {
+      id: '09',
+      title: 'Trayectoria en proyectos de gran escala',
+      icon: 'domain',
+      desc: 'Expertice consolidado en grandes obras de Ingeniería y Arquitectura'
     }
   ];
 
@@ -76,15 +94,51 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
     },
     {
       id: '02',
-      title: 'Consultoría y análisis técnico',
+      title: 'Consultoría técnica',
       icon: 'biotech',
       desc: 'Evaluación y soporte profesional para decisiones complejas.'
     },
     {
       id: '03',
+      title: 'Dirección técnica',
+      icon: 'construction',
+      desc: 'Supervisión de obra y control de cumplimiento técnico.'
+    },
+    {
+      id: '04',
+      title: 'Auditoría técnica',
+      icon: 'fact_check',
+      desc: 'Revisión documental y trazabilidad de decisiones.'
+    },
+    {
+      id: '05',
+      title: 'Desarrollo de proyectos',
+      icon: 'architecture',
+      desc: 'Estructuración y organización técnica inicial.'
+    },
+    {
+      id: '06',
       title: 'Gestión económica',
       icon: 'payments',
       desc: 'Presupuesto, seguimiento y lectura de desvíos.'
+    },
+    {
+      id: '07',
+      title: 'Construcción eficiente',
+      icon: 'precision_manufacturing',
+      desc: 'calidad: cumplimiento de plazos y resultados económicos.'
+    },
+    {
+      id: '08',
+      title: 'Proyecto, Diseño e Ingeniería.',
+      icon: 'architecture',
+      desc: 'Solución eficiente de necesidades.'
+    },
+    {
+      id: '09',
+      title: 'Trayectoria en proyectos de gran escala',
+      icon: 'domain',
+      desc: 'Expertice consolidado en grandes obras de Ingeniería y Arquitectura'
     }
   ];
 
@@ -117,7 +171,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
         <div className={`mb-24 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="flex items-center justify-center gap-3 mb-8">
             <div className="h-[2px] w-8 bg-accent shadow-[0_0_10px_rgba(197,179,88,0.5)]"></div>
-            <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Especialización AGMAS</span>
+            <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Especialización AG+</span>
             <div className="h-[2px] w-8 bg-accent shadow-[0_0_10px_rgba(197,179,88,0.5)]"></div>
           </div>
           
@@ -185,7 +239,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
           )}
           <div className="inline-block p-1 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent w-full max-w-lg mb-12"></div>
           <p className="text-gray-500 font-light italic text-xl max-w-2xl mx-auto uppercase tracking-tighter">
-            AGMAS // Estructura, método y capacidad de control técnico integral.
+            AG+ // Estructura, método y capacidad de control técnico integral.
           </p>
         </div>
 

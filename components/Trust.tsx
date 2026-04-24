@@ -22,10 +22,9 @@ const Trust: React.FC = () => {
   }, []);
 
   const stats = [
-    { label: 'Años de Experiencia', value: '15+', suffix: 'AÑOS' },
-    { label: 'Obras Gestionadas', value: '50+', suffix: 'PROYECTOS' },
-    { label: 'Superficie Auditada', value: '250k', suffix: 'M2' },
-    { label: 'Precisión Económica', value: '99%', suffix: 'CONTROL' },
+    { label: 'Años de Experiencia', value: '30+', suffix: 'AÑOS' },
+    { label: 'Obras Gestionadas', value: '60+', suffix: 'PROYECTOS' },
+    { label: 'Superficie ejecutada', value: '1M+', suffix: 'M2' },
   ];
 
   return (
@@ -41,7 +40,7 @@ const Trust: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {stats.map((stat, idx) => (
             <div 
               key={idx}
@@ -61,13 +60,8 @@ const Trust: React.FC = () => {
         {/* Brand Authority Text */}
         <div className={`mt-24 text-center max-w-4xl mx-auto transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
           <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed italic">
-            "Aseguramos la trazabilidad técnica y el rigor financiero en cada etapa, brindando el respaldo que los grandes desarrollos requieren."
+            Aseguramos la trazabilidad técnica y el rigor económico financiero en cada etapa, brindando el respaldo que los grandes desarrollos requieren.
           </p>
-          <div className="mt-8 flex items-center justify-center gap-4">
-            <span className="h-px w-12 bg-white/10"></span>
-            <span className="text-accent text-[10px] font-bold uppercase tracking-[0.4em]">Respaldo AG+</span>
-            <span className="h-px w-12 bg-white/10"></span>
-          </div>
         </div>
       </div>
     </section>
