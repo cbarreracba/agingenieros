@@ -66,15 +66,14 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo */}
         <div 
-          className="flex items-center gap-2 cursor-pointer group"
+          className="flex items-center cursor-pointer group"
           onClick={() => handleNavClick('home')}
         >
-          <div className="flex items-center justify-center w-8 h-8 rounded border border-accent/30 text-accent group-hover:bg-accent/10 transition-colors">
-            <span className="material-symbols-outlined text-xl">architecture</span>
-          </div>
-          <div className="text-2xl font-bold tracking-tight text-white uppercase">
-            AG<span className="text-accent animate-glow">+</span>
-          </div>
+          <img 
+            src="/assets/images/logohead.svg" 
+            alt="AG+ Ingenieros Asociados" 
+            className="h-[32px] w-auto object-contain group-hover:opacity-80 transition-opacity"
+          />
         </div>
 
         {/* Desktop Navigation */}

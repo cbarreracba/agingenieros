@@ -52,10 +52,12 @@ const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
 
       <div className="relative flex flex-col items-center">
         {/* Logo Animation */}
-        <div className="mb-12 relative">
-          <div className="text-6xl md:text-8xl font-black text-white tracking-tighter flex items-center gap-2">
-            AG <span className="text-accent animate-pulse">+</span>
-          </div>
+        <div className="mb-12 relative flex items-center justify-center">
+          <img 
+            src="/assets/images/logopreload.svg" 
+            alt="AG+ Symbol" 
+            className="h-[90px] w-auto object-contain animate-pulse"
+          />
           <div className="absolute -inset-4 border border-accent/20 rounded-full animate-spin-slow"></div>
         </div>
 

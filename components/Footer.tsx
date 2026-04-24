@@ -17,13 +17,12 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 lg:col-span-1">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="flex items-center justify-center w-8 h-8 rounded border border-accent/30 text-accent">
-                <span className="material-symbols-outlined text-xl" aria-hidden="true">architecture</span>
-              </div>
-              <h2 className="text-2xl font-bold tracking-tight text-white">
-                AG<span className="text-accent">+</span>
-              </h2>
+            <div className="flex items-center mb-6">
+              <img 
+                src="/assets/images/logohead.svg" 
+                alt="AG+ Ingenieros Asociados" 
+                className="h-[32px] w-auto object-contain opacity-80"
+              />
             </div>
             <p className="text-gray-500 text-sm leading-relaxed max-w-xs">
               Ingeniería de detalle, gerenciamiento de obras y consultoría estratégica para el desarrollo de infraestructura de alto impacto.

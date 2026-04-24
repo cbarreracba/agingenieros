@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AG+ Design System | Figma-Ready</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#071828",
+              "accent": "#C5B358",
+              "background-light": "#f6f7f8",
+              "background-dark": "#071828",
+              "surface-dark": "#081e30",
+              "authority-bg": "#0D2136",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"],
+              "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        /* BRANDING: Custom Text Selection Color */
+        ::selection {
+            background-color: #C5B358;
+            color: #071828;
+            text-shadow: none;
+        }
+        
+        /* Custom utilities for glassmorphism and specific effects */
+        .glass-nav {
+            background: rgba(7, 24, 40, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(197, 179, 88, 0.1);
+        }
+        .glass-chip {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-form {
+            background: rgba(7, 24, 40, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(197, 179, 88, 0.6);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .design-section {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 80px 0;
+        }
+        
+        .swatch {
+            height: 120px;
+            width: 100%;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 12px;
+        }
+
+        /* Figma Import Helper: Ensures layers are named clearly */
+        [data-figma-layer] {
+            outline: 1px solid transparent;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-display antialiased">
+
+    <!-- Header -->
+    <header class="glass-nav sticky top-0 z-50 py-6 px-12 flex justify-between items-center">
+        <div>
+            <h1 class="text-xl font-bold tracking-tighter uppercase">AG+ <span class="text-accent">Design System</span></h1>
+            <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-1">v1.0 (Figma Ready Export)</p>
+        </div>
+        <div class="flex gap-4">
+            <div class="h-2 w-2 rounded-full bg-accent animate-pulse"></div>
+            <span class="text-[10px] font-bold uppercase tracking-widest">Live Sync Enabled</span>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-12 py-12">
+        
+        <!-- 01. COLOR PALETTE -->
+        <section class="design-section" id="colors">
+            <div class="flex items-center gap-3 mb-12">
+                <span class="text-accent font-mono text-sm">01.</span>
+                <h2 class="text-4xl font-bold tracking-tighter uppercase">Paleta de <span class="text-accent">Colores</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <!-- Primary -->
+                <div data-figma-layer="Color / Primary">
+                    <div class="swatch bg-[#071828]"></div>
+                    <span class="block font-bold text-sm uppercase">Primary</span>
+                    <span class="block text-xs text-gray-400 font-mono mt-1">#071828</span>
+                </div>
+                <!-- Accent -->
+                <div data-figma-layer="Color / Accent">
+                    <div class="swatch bg-[#C5B358]"></div>
+                    <span class="block font-bold text-sm uppercase text-accent">Accent</span>
+                    <span class="block text-xs text-gray-400 font-mono mt-1">#C5B358</span>
+                </div>
+                <!-- Surface Dark -->
+                <div data-figma-layer="Color / Surface Dark">
+                    <div class="swatch bg-[#081e30]"></div>
+                    <span class="block font-bold text-sm uppercase">Surface Dark</span>
+                    <span class="block text-xs text-gray-400 font-mono mt-1">#081e30</span>
+                </div>
+                <!-- Authority -->
+                <div data-figma-layer="Color / Authority">
+                    <div class="swatch bg-[#0D2136]"></div>
+                    <span class="block font-bold text-sm uppercase">Authority</span>
+                    <span class="block text-xs text-gray-400 font-mono mt-1">#0D2136</span>
+                </div>
+                <!-- Background Light -->
+                <div data-figma-layer="Color / Bg Light">
+                    <div class="swatch bg-[#f6f7f8]"></div>
+                    <span class="block font-bold text-sm uppercase">Bg Light</span>
+                    <span class="block text-xs text-gray-400 font-mono mt-1">#f6f7f8</span>
+                </div>
+                <!-- Gray scale example -->
+                <div data-figma-layer="Color / Gray 400">
+                    <div class="swatch bg-gray-400"></div>
+                    <span class="block font-bold text-sm uppercase">Text Neutral</span>
+                    <span class="block text-xs text-gray-400 font-mono mt-1">#9CA3AF</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. TYPOGRAPHY -->
+        <section class="design-section" id="typography">
+            <div class="flex items-center gap-3 mb-12">
+                <span class="text-accent font-mono text-sm">02.</span>
+                <h2 class="text-4xl font-bold tracking-tighter uppercase">Tipografía <span class="text-accent">(Space Grotesk)</span></h2>
+            </div>
+            
+            <div class="space-y-12">
+                <div data-figma-layer="Typography / H1">
+                    <h1 class="text-7xl font-bold tracking-tighter uppercase leading-none mb-2">Heading Display L</h1>
+                    <span class="text-xs font-mono text-gray-500 uppercase">H1 · 72px · Bold · -0.05em tracking</span>
+                </div>
+                <div data-figma-layer="Typography / H2">
+                    <h2 class="text-5xl font-bold tracking-tighter uppercase leading-none mb-2">Heading Display M</h2>
+                    <span class="text-xs font-mono text-gray-500 uppercase">H2 · 48px · Bold · -0.05em tracking</span>
+                </div>
+                <div data-figma-layer="Typography / H3">
+                    <h3 class="text-3xl font-bold tracking-tighter uppercase leading-none mb-2">Heading Display S</h3>
+                    <span class="text-xs font-mono text-gray-500 uppercase">H3 · 30px · Bold · -0.05em tracking</span>
+                </div>
+                <div data-figma-layer="Typography / Body L">
+                    <p class="text-xl font-light leading-relaxed text-gray-300 md:max-w-2xl mb-2">
+                        Body Large: Evaluamos, proyectamos, financiamos y ejecutamos desarrollos inmobiliarios con criterio técnico y ecuación económica comprobable.
+                    </p>
+                    <span class="text-xs font-mono text-gray-500 uppercase">Body L · 20px · Light · 1.625 line-height</span>
+                </div>
+                <div data-figma-layer="Typography / Body M">
+                    <p class="text-base font-light leading-relaxed text-gray-400 md:max-w-2xl mb-2">
+                        Body Medium: Un solo responsable técnico desde el proyecto ejecutivo hasta la entrega. El modelo EPC elimina los vacíos de responsabilidad entre contratistas. 
+                    </p>
+                    <span class="text-xs font-mono text-gray-500 uppercase">Body M · 16px · Light · 1.625 line-height</span>
+                </div>
+                <div data-figma-layer="Typography / Caption">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-accent mb-2">
+                        Caption / Small Title: Unidad de Negocio // 01
+                    </p>
+                    <span class="text-xs font-mono text-gray-500 uppercase">Caption · 10px · Bold · 0.3em tracking</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. BUTTONS -->
+        <section class="design-section" id="buttons">
+            <div class="flex items-center gap-3 mb-12">
+                <span class="text-accent font-mono text-sm">03.</span>
+                <h2 class="text-4xl font-bold tracking-tighter uppercase">Botones & <span class="text-accent">Acciones</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Primary Button -->
+                <div class="space-y-6" data-figma-layer="Buttons / Variants">
+                    <h4 class="text-xs font-mono text-gray-500 uppercase mb-4">Primary Button</h4>
+                    <div class="flex flex-wrap items-center gap-6">
+                        <button class="px-8 py-4 bg-accent text-[#071828] font-bold text-[10px] uppercase tracking-[0.2em] rounded shadow-[0_10px_30px_rgba(197,179,88,0.2)]">
+                            Default State
+                        </button>
+                        <button class="px-8 py-4 bg-white text-[#071828] font-bold text-[10px] uppercase tracking-[0.2em] rounded">
+                            Hover State
+                        </button>
+                        <button class="px-8 py-4 bg-accent/50 text-[#071828]/50 font-bold text-[10px] uppercase tracking-[0.2em] rounded cursor-not-allowed">
+                            Disabled
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ghost / Secondary -->
+                <div class="space-y-6">
+                    <h4 class="text-xs font-mono text-gray-500 uppercase mb-4">Secondary / Ghost</h4>
+                    <div class="flex flex-wrap items-center gap-6">
+                        <button class="px-8 py-3 bg-transparent border border-white/20 text-white font-bold text-[10px] uppercase tracking-[0.2em] rounded hover:border-accent hover:text-accent transition-colors">
+                            Secondary
+                        </button>
+                        <div class="p-4 bg-[#081e30] rounded-xl">
+                            <button class="text-accent text-[10px] uppercase tracking-[0.2em] font-bold hover:text-white transition-colors">
+                                Text Link Call
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. FORMS -->
+        <section class="design-section" id="forms">
+            <div class="flex items-center gap-3 mb-12">
+                <span class="text-accent font-mono text-sm">04.</span>
+                <h2 class="text-4xl font-bold tracking-tighter uppercase">Inputs & <span class="text-accent">Formularios</span></h2>
+            </div>
+            
+            <div class="max-w-xl space-y-8">
+                <div data-figma-layer="Form / Input Box">
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-accent font-bold mb-3">Nombre Completo</label>
+                    <input type="text" placeholder="Ingresá tu nombre..." class="w-full glass-form px-6 py-4 rounded-xl text-white outline-none focus:border-accent/80 transition-all placeholder:text-white/20">
+                </div>
+
+                <div data-figma-layer="Form / Select Box">
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-accent font-bold mb-3">Interés Principal</label>
+                    <select class="w-full glass-form px-6 py-4 rounded-xl text-white outline-none appearance-none cursor-pointer">
+                        <option>Consultoría Integral</option>
+                        <option>Gerenciamiento de Obras</option>
+                        <option>Desarrollos Inmobiliarios</option>
+                    </select>
+                </div>
+
+                <div data-figma-layer="Form / Textarea">
+                    <label class="block text-[10px] uppercase tracking-[0.2em] text-accent font-bold mb-3">Mensaje</label>
+                    <textarea rows="4" placeholder="¿Cómo podemos ayudarte?" class="w-full glass-form px-6 py-4 rounded-xl text-white outline-none focus:border-accent/80 transition-all placeholder:text-white/20"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. UI COMPONENTS -->
+        <section class="design-section" id="ui-components">
+            <div class="flex items-center gap-3 mb-12">
+                <span class="text-accent font-mono text-sm">05.</span>
+                <h2 class="text-4xl font-bold tracking-tighter uppercase">Componentes <span class="text-accent">Nucleares</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card -->
+                <div data-figma-layer="Component / Card" class="p-8 bg-[#071828] border border-white/5 rounded-3xl hover:border-accent/40 transition-all duration-500">
+                    <div class="w-12 h-12 rounded-xl bg-white/[0.02] border border-white/10 flex items-center justify-center text-accent mb-6">
+                        <span class="material-symbols-outlined">architecture</span>
+                    </div>
+                    <h4 class="text-xl font-bold uppercase tracking-tighter mb-4">Ingeniería de Detalle</h4>
+                    <p class="text-sm text-gray-400 font-light leading-relaxed">
+                        Desarrollamos planos constructivos, cómputos exactos y pliegos técnicos de licitación.
+                    </p>
+                </div>
+
+                <!-- Glass Chip -->
+                <div class="flex flex-col gap-4">
+                    <h4 class="text-xs font-mono text-gray-500 uppercase mb-2">Chips & Badges</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <div data-figma-layer="UI / Chip / Default" class="glass-chip px-4 py-2 rounded-full text-[10px] uppercase tracking-widest font-bold">
+                            Fase Crítica
+                        </div>
+                        <div data-figma-layer="UI / Chip / Accent" class="bg-accent text-[#071828] px-4 py-2 rounded-full text-[10px] uppercase tracking-widest font-bold">
+                            Activo
+                        </div>
+                        <div data-figma-layer="UI / Chip / Dark" class="bg-white/5 border border-white/10 px-4 py-2 rounded-full text-[10px] uppercase tracking-widest font-bold">
+                            Proximamente
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Icons -->
+                <div>
+                    <h4 class="text-xs font-mono text-gray-500 uppercase mb-4">Iconografía (MD Symbols)</h4>
+                    <div class="flex flex-wrap gap-6 text-accent">
+                        <span class="material-symbols-outlined text-3xl">construction</span>
+                        <span class="material-symbols-outlined text-3xl">location_on</span>
+                        <span class="material-symbols-outlined text-3xl">analytics</span>
+                        <span class="material-symbols-outlined text-3xl">verified_user</span>
+                        <span class="material-symbols-outlined text-3xl">gavel</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-20 border-t border-white/5 text-center">
+        <p class="text-gray-500 text-[10px] uppercase tracking-widest">
+            Diseñado para AG+ Ingenieros Asociados por Antigravity AI
+        </p>
+    </footer>
+
+</body>
+</html>
