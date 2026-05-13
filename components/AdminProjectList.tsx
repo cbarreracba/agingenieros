@@ -10,7 +10,7 @@ interface AdminProjectListProps {
   editingProject: Project | null;
   setEditingProject: (project: Project | null) => void;
   handleDragEnd: (result: DropResult) => void;
-  handleDelete: (id: string) => void;
+  handleDelete: (project: Project) => void;
   handleDuplicate: (project: Project) => void;
 }
 
@@ -44,14 +44,24 @@ export const AdminProjectList: React.FC<AdminProjectListProps> = ({
                         {p.image ? <img src={p.image} alt={p.title} className="w-full h-full object-cover" /> : <ImageIcon className="w-full h-full p-3 text-gray-400" />}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h3 className="text-sm font-semibold text-white truncate" title={p.title}>{p.title}</h3>
-                        <p className="text-[10px] text-gray-500 font-mono tracking-wider truncate" title={p.category}>{p.category}</p>
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-sm font-semibold text-white truncate" title={p.title}>{p.title}</h3>
+                          {p.isInstitutionalHito && (
+                            <span className="text-[8px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-1 rounded-sm font-bold uppercase tracking-widest">HITO</span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-2 mt-0.5">
+                          <p className="text-[10px] text-gray-500 font-mono tracking-wider truncate" title={p.category}>{p.category}</p>
+                          <span className={`text-[8px] px-1 rounded-sm font-bold ${p.isActualidad ? 'bg-blue-500/10 text-blue-400' : 'bg-white/5 text-gray-600'}`}>
+                            {p.isActualidad ? 'ACTUALIDAD' : 'TRAYECTORIA'}
+                          </span>
+                        </div>
                       </div>
                       <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                         <button onClick={(e) => { e.stopPropagation(); handleDuplicate(p); }} className="p-1.5 text-gray-500 hover:text-accent rounded-md hover:bg-white/5" title="Duplicar">
                           <Copy size={16} />
                         </button>
-                        <button onClick={(e) => { e.stopPropagation(); handleDelete(p.id); }} className="p-1.5 text-gray-500 hover:text-red-500 rounded-md hover:bg-white/5" title="Eliminar">
+                        <button onClick={(e) => { e.stopPropagation(); handleDelete(p); }} className="p-1.5 text-gray-500 hover:text-red-500 rounded-md hover:bg-white/5" title="Eliminar">
                           <Trash2 size={16} />
                         </button>
                       </div>

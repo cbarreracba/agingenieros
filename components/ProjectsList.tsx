@@ -121,10 +121,17 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
       return local.length > 0 ? local : initialProjects;
   });
   const [loading, setLoading] = useState(true); 
+  const [viewTab, setViewTab] = useState<'trayectoria' | 'actualidad' | 'todos'>('trayectoria');
   const [filterCategory, setFilterCategory] = useState('TODOS');
   const [filterRole, setFilterRole] = useState('TODOS');
 
   useEffect(() => {
+    const savedTab = sessionStorage.getItem('projects_list_tab');
+    if (savedTab === 'actualidad' || savedTab === 'trayectoria') {
+      setViewTab(savedTab as any);
+      sessionStorage.removeItem('projects_list_tab');
+    }
+
     // Fetch data immediately, update if needed
     getProjects().then(data => {
         if (data && JSON.stringify(data) !== JSON.stringify(projects)) {
@@ -134,11 +141,16 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
     });
   }, []);
 
-  const categories = useMemo(() => ['TODOS', ...Array.from(new Set(projects.map(p => p.category)))], [projects]);
-  const roles = useMemo(() => ['TODOS', ...Array.from(new Set(projects.map(p => p.role)))], [projects]);
+  const filteredByTab = useMemo(() => {
+    if (viewTab === 'todos') return projects;
+    return projects.filter(p => viewTab === 'actualidad' ? p.isActualidad : !p.isActualidad);
+  }, [projects, viewTab]);
+
+  const categories = useMemo(() => ['TODOS', ...Array.from(new Set(filteredByTab.map(p => p.category)))], [filteredByTab]);
+  const roles = useMemo(() => ['TODOS', ...Array.from(new Set(filteredByTab.map(p => p.role)))], [filteredByTab]);
 
   const filteredProjects = useMemo(() => {
-    let result = projects.filter(p => p.visible);
+    let result = filteredByTab.filter(p => p.visible);
 
     if (filterCategory !== 'TODOS') {
       result = result.filter(p => p.category === filterCategory);
@@ -152,13 +164,13 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
         if (!a.highlighted && b.highlighted) return 1;
         return 0;
     });
-  }, [projects, filterCategory, filterRole]);
+  }, [projects, filterCategory, filterRole, viewTab]);
 
   return (
     <section className="min-h-screen bg-primary pt-32 pb-24 relative z-30">
       <SEO 
-        title="Proyectos" 
-        description="Explora nuestro portfolio completo de obras de arquitectura e ingeniería. Proyectos corporativos, industriales e infraestructura."
+        title={viewTab === 'todos' ? "Portfolio Completo" : viewTab === 'actualidad' ? "Nuestra Actualidad" : "Trayectoria Histórica"} 
+        description={viewTab === 'todos' ? "Explora todos los proyectos y obras de AG+ Ingenieros Asociados." : viewTab === 'actualidad' ? "Proyectos actuales en ejecución por AG+ Ingenieros Asociados." : "Portfolio histórico de participaciones destacadas en grandes obras."}
       />
       <div className="absolute top-0 left-0 w-full h-[50vh] bg-gradient-to-b from-[#0D2136] to-transparent pointer-events-none"></div>
 
@@ -168,9 +180,37 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
         <div className="mb-16">
           <div className="flex items-center gap-3 mb-6 animate-fade-in-up">
             <div className="h-[2px] w-8 bg-accent shadow-[0_0_10px_rgba(197,179,88,0.5)]"></div>
-            <p className="text-accent text-xs font-bold tracking-[0.2em] uppercase text-shadow-glow">Portfolio Completo</p>
+            <p className="text-accent text-xs font-bold tracking-[0.2em] uppercase text-shadow-glow">
+              {viewTab === 'todos' ? "Visión Integral" : viewTab === 'actualidad' ? "Operaciones en curso" : "Portfolio Seleccionado"}
+            </p>
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-10 animate-fade-in-up delay-100">Nuestros Proyectos</h1>
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+            <h1 className="text-4xl md:text-6xl font-bold text-white animate-fade-in-up delay-100">
+              {viewTab === 'todos' ? "Todos los Proyectos" : viewTab === 'actualidad' ? "Nuestra Actualidad" : "Trayectoria Histórica"}
+            </h1>
+
+            <div className="flex bg-white/5 p-1 rounded-lg border border-white/10 animate-fade-in-up delay-150">
+               <button 
+                 onClick={() => { setViewTab('trayectoria'); setFilterCategory('TODOS'); setFilterRole('TODOS'); }}
+                 className={`px-4 md:px-6 py-2 rounded-md text-[10px] md:text-xs font-bold tracking-widest transition-all ${viewTab === 'trayectoria' ? 'bg-accent text-primary' : 'text-gray-400 hover:text-white'}`}
+               >
+                 TRAYECTORIA
+               </button>
+               <button 
+                 onClick={() => { setViewTab('actualidad'); setFilterCategory('TODOS'); setFilterRole('TODOS'); }}
+                 className={`px-4 md:px-6 py-2 rounded-md text-[10px] md:text-xs font-bold tracking-widest transition-all ${viewTab === 'actualidad' ? 'bg-accent text-primary' : 'text-gray-400 hover:text-white'}`}
+               >
+                 ACTUALIDAD
+               </button>
+               <button 
+                 onClick={() => { setViewTab('todos'); setFilterCategory('TODOS'); setFilterRole('TODOS'); }}
+                 className={`px-4 md:px-6 py-2 rounded-md text-[10px] md:text-xs font-bold tracking-widest transition-all ${viewTab === 'todos' ? 'bg-accent text-primary' : 'text-gray-400 hover:text-white'}`}
+               >
+                 TODOS
+               </button>
+            </div>
+          </div>
           
           {/* Filters */}
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 border-b border-white/10 pb-12 animate-fade-in-up delay-200">
@@ -271,12 +311,6 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
             </AnimatePresence>
         </motion.div>
 
-        <div className="mt-20 pt-8 border-t border-white/5 text-center">
-           <p className="text-xs text-gray-600 uppercase tracking-widest flex items-center justify-center gap-2 opacity-60">
-             <span className="material-symbols-outlined text-sm">lock</span>
-             Algunos proyectos se presentan como confidenciales por acuerdos de privacidad.
-           </p>
-        </div>
 
       </div>
     </section>

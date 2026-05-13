@@ -1,6 +1,7 @@
 
-import { db } from '../firebase';
+import { db, storage } from '../firebase';
 import { collection, getDocs, doc, setDoc, deleteDoc, query, orderBy } from 'firebase/firestore';
+import { ref, deleteObject } from 'firebase/storage';
 import { handleFirestoreError, OperationType } from '../utils/firestoreError';
 
 export interface GalleryImage {
@@ -20,8 +21,8 @@ export interface Project {
   fullDescription: string;
   image: string;
   gallery: GalleryImage[];
-  challenge: string;
-  approach: string;
+  challenge?: string;
+  approach?: string;
   specs: {
     location?: string;
     year: string;
@@ -33,10 +34,13 @@ export interface Project {
   highlightedGerenciamiento?: boolean;
   highlightedDesarrollos?: boolean;
   highlightedConstruccion?: boolean;
-  confidential: boolean;
+  isActualidad: boolean;
+  isInstitutionalHito?: boolean;
   visible: boolean;
+  deleted?: boolean;
   order?: number;
   createdAt: string;
+  updatedAt?: string;
 }
 
 export const getBasePath = () => {
@@ -91,7 +95,7 @@ export const initialProjects: Project[] = [
     highlightedGerenciamiento: true,
     highlightedDesarrollos: false,
     highlightedConstruccion: true,
-    confidential: false,
+    isActualidad: false,
     visible: true,
     createdAt: new Date().toISOString()
   },
@@ -120,7 +124,7 @@ export const initialProjects: Project[] = [
     highlightedGerenciamiento: true,
     highlightedDesarrollos: false,
     highlightedConstruccion: true,
-    confidential: false,
+    isActualidad: false,
     visible: true,
     createdAt: new Date().toISOString()
   },
@@ -149,7 +153,7 @@ export const initialProjects: Project[] = [
     highlightedGerenciamiento: true,
     highlightedDesarrollos: false,
     highlightedConstruccion: true,
-    confidential: false,
+    isActualidad: false,
     visible: true,
     createdAt: new Date().toISOString()
   },
@@ -178,7 +182,7 @@ export const initialProjects: Project[] = [
     highlightedGerenciamiento: true,
     highlightedDesarrollos: false,
     highlightedConstruccion: true,
-    confidential: false,
+    isActualidad: false,
     visible: true,
     createdAt: new Date().toISOString()
   },
@@ -207,7 +211,7 @@ export const initialProjects: Project[] = [
     highlightedGerenciamiento: true,
     highlightedDesarrollos: false,
     highlightedConstruccion: true,
-    confidential: false,
+    isActualidad: false,
     visible: true,
     createdAt: new Date().toISOString()
   },
@@ -236,7 +240,111 @@ export const initialProjects: Project[] = [
     highlightedGerenciamiento: true,
     highlightedDesarrollos: false,
     highlightedConstruccion: true,
-    confidential: false,
+    isActualidad: false,
+    visible: true,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'u11-neuquen-etapa1',
+    slug: 'unidad-detencion-11-etapa-1',
+    title: "Unidad De Detención N° 11 - Etapa 1",
+    subtitle: "Centenario, Neuquén",
+    category: "INFRAESTRUCTURA",
+    role: "Gerenciamiento de Obra",
+    status: "En ejecución",
+    description: "Gerenciamiento para le Empresa DINALE SA de la Unidad De Detención N° 11 Etapa 1.",
+    fullDescription: "El proyecto consistió en la incorporación a los hechos existentes de un pabellón de máxima seguridad, 4 garitas de vigilancia, muralla y cercos perimetrales de seguridad. El nuevo pabellón se sumó al sector de máxima seguridad de la unidad ampliando con sus murallas y sus cercos. Se amplió el anillo de circulación perimetral, que será utilizada por vehículos de traslado de detenidos, visitas, y vehículos de servicios, incorporando el nuevo pabellón.",
+    image: "https://images.unsplash.com/photo-1541888946425-d81bb1930060?auto=format&fit=crop&q=80&w=1200",
+    gallery: [],
+    challenge: "Gerenciamiento técnico y financiero en zona de alta seguridad.",
+    approach: "Implementación de protocolos estrictos de seguridad y logística de materiales en obra operativa.",
+    specs: {
+      location: "Centenario, Neuquén",
+      year: "2024",
+      surface: "N/A",
+      client: "DINALE SA",
+      services: ["Gerenciamiento de obra", "Control de gestión", "Seguridad perimetral"]
+    },
+    highlighted: true,
+    isActualidad: true,
+    visible: true,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'u11-neuquen-etapa2',
+    slug: 'unidad-detencion-11-etapa-2',
+    title: "Unidad De Detención N° 11 - Etapa 2",
+    subtitle: "Centenario, Neuquén",
+    category: "INFRAESTRUCTURA",
+    role: "Gerenciamiento de Obra",
+    status: "En ejecución",
+    description: "Gerenciamiento para le Empresa DINALE SA de la Unidad De Detención N° 11 Etapa 2.",
+    fullDescription: "El proyecto consiste en la incorporación a los hechos existentes de un pabellón de máxima seguridad, 2 garitas de vigilancia, muralla y cercos perimetrales de seguridad. El nuevo pabellón se sumará al sector de máxima seguridad de la unidad ampliando con sus murallas y sus cercos, pero el ingreso al mismo será a través del actual ingreso a la U11. Se ampliará el anillo de circulación perimetral, que será utilizada por vehículos de traslado de detenidos, visitas, y vehículos de servicios, incorporando el nuevo pabellón.",
+    image: "https://images.unsplash.com/photo-1590674852885-ce81b1772a0b?auto=format&fit=crop&q=80&w=1200",
+    gallery: [],
+    challenge: "Ampliación de sector de máxima seguridad con ingreso compartido.",
+    approach: "Optimización de flujos logísticos para no interferir con la Etapa 1 ni la operación actual de la unidad.",
+    specs: {
+      location: "Centenario, Neuquén",
+      year: "2024",
+      surface: "N/A",
+      client: "DINALE SA",
+      services: ["Gerenciamiento de obra", "Gestión de infraestructura", "Sistemas de seguridad"]
+    },
+    highlighted: true,
+    isActualidad: true,
+    visible: true,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'sidersa-san-nicolas',
+    slug: 'aceria-sidersa-sde',
+    title: "Acería SIDERSA SDE",
+    subtitle: "San Nicolás, Buenos Aires",
+    category: "INDUSTRIAL",
+    role: "Consultoría y Control de Gestión",
+    status: "En ejecución",
+    description: "Servicio de Consultoría y Control de Gestión de Obra para la empresa CINTER.",
+    fullDescription: "Servicio de Consultoría y Control de Gestión de Obra en la Obra que Cinter construye para SIDERSA en San Nicolás en lo que será la primera acería integral nueva en Argentina en 50 años, con una capacidad de 360,000 toneladas, enfocada en la producción sustentable de acero. Se proyecta como una de las plantas más modernas del mundo para la producción de \"acero verde\".",
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1200",
+    gallery: [],
+    challenge: "Control de gestión en la planta de acero verde más moderna del país.",
+    approach: "Rigor económico-financiero y trazabilidad técnica para asegurar los estándares internacionales de sustentabilidad.",
+    specs: {
+      location: "San Nicolás, Buenos Aires",
+      year: "2024",
+      surface: "Capacidad 360.000 tn",
+      client: "CINTER / SIDERSA",
+      services: ["Consultoría técnica", "Control de gestión", "Auditoría de obra"]
+    },
+    highlighted: true,
+    isActualidad: true,
+    visible: true,
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: 'epet-23-anelo',
+    slug: 'escuela-epet-23-anelo',
+    title: "Escuela E.P.E.T N° 23",
+    subtitle: "Añelo, Neuquén",
+    category: "EDUCACIÓN",
+    role: "Gerenciamiento de Obra",
+    status: "En ejecución",
+    description: "Gerenciamiento para la empresa DINALE SA del nuevo edificio escolar.",
+    fullDescription: "El edificio contará para el área pedagógica con 10 aulas, 1 aula de representación gráfica, 1 multipropósito, 19 talleres, biblioteca, y 1 laboratorio de física, química y biología; también SUM, áreas de gestión, apoyo y extensión, de servicios, y otros sectores de circulación y accesos, eventuales y exterior, en aproximadamente 4000 m2 de superficie.",
+    image: "https://images.unsplash.com/photo-1541339907198-e08759dfc3ef?auto=format&fit=crop&q=80&w=1200",
+    gallery: [],
+    challenge: "Ejecución de obra educativa compleja en el corazón de Vaca Muerta.",
+    approach: "Gestión integral de 4000m2 de infraestructura pedagógica y técnica de alta calidad.",
+    specs: {
+      location: "Añelo, Neuquén",
+      year: "2024",
+      surface: "4.000 m²",
+      client: "DINALE SA",
+      services: ["Gerenciamiento integral", "Planificación técnica", "Control de obra"]
+    },
+    highlighted: true,
+    isActualidad: true,
     visible: true,
     createdAt: new Date().toISOString()
   }
@@ -250,7 +358,7 @@ export const getLocalProjects = (): Project[] => {
     if (stored) {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed)) {
-        return parsed.sort((a, b) => (a.order || 0) - (b.order || 0));
+        return parsed.filter(p => !p.deleted).sort((a, b) => (a.order || 0) - (b.order || 0));
       }
     }
   } catch (e) {
@@ -267,46 +375,27 @@ export const getProjects = async (forceRefresh = false): Promise<Project[]> => {
     // Convert snapshot to array
     const dbProjects = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Project));
     
-    // Create a map to ensure unique projects by ID
+    // Merge logic: Start with initial projects, override with DB versions
     const projectMap = new Map<string, Project>();
     
-    // Start with initial projects (the ones we want to see)
-    const initialIds = initialProjects.map(ip => ip.id);
-    initialProjects.forEach((p, index) => {
-      projectMap.set(p.id, { ...p, order: index, highlighted: true, visible: true });
+    // 1. Populate with fallback projects
+    initialProjects.forEach(p => projectMap.set(p.id, p));
+    
+    // 2. Override/Add with database projects
+    dbProjects.forEach(p => projectMap.set(p.id, p));
+    
+    // 3. Convert back to array and filter out deleted ones
+    const allProjects = Array.from(projectMap.values()).filter(p => !p.deleted);
+    
+    return allProjects.sort((a, b) => {
+        // Actualidad projects first, then by order
+        if (a.isActualidad && !b.isActualidad) return -1;
+        if (!a.isActualidad && b.isActualidad) return 1;
+        return (a.order || 0) - (b.order || 0);
     });
-    
-    // Process DB projects
-    dbProjects.forEach(p => {
-      if (initialIds.includes(p.id)) {
-        // If it's one of the 6, merge with initial data but keep our forced flags and order
-        const initial = projectMap.get(p.id)!;
-        projectMap.set(p.id, { ...initial, ...p, highlighted: true, visible: true, order: initial.order });
-      } else {
-        // If it's a different project, we include it but it shouldn't be 'highlighted' for the home page
-        // so it doesn't take the slots of the 6 main ones
-        projectMap.set(p.id, { ...p, highlighted: false });
-      }
-    });
-    
-    // Final check for duplicates by Title (some DB projects might have different IDs but same title as initial)
-    const finalProjects = Array.from(projectMap.values());
-    const seenTitles = new Set<string>();
-    const uniqueProjects: Project[] = [];
-    
-    // Sort so that our 6 core projects (order 0-5) are processed first
-    finalProjects.sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(p => {
-      const normalizedTitle = p.title.toLowerCase().trim();
-      if (!seenTitles.has(normalizedTitle) || initialIds.includes(p.id)) {
-        uniqueProjects.push(p);
-        seenTitles.add(normalizedTitle);
-      }
-    });
-    
-    return uniqueProjects.sort((a, b) => (a.order || 0) - (b.order || 0));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, 'projects');
-    return initialProjects.sort((a, b) => (a.order || 0) - (b.order || 0));
+    return [];
   }
 };
 
@@ -321,13 +410,48 @@ export const saveProjectToDB = async (project: Project): Promise<boolean> => {
   }
 };
 
-export const deleteProjectFromDB = async (id: string): Promise<boolean> => {
+export const deleteProjectFromDB = async (project: Project): Promise<boolean> => {
   try {
-    const projectRef = doc(db, 'projects', id);
-    await deleteDoc(projectRef);
+    // 1. If it's a demo project (in initialProjects), we must mark it as deleted in DB
+    // so it doesn't "respawn" from the hardcoded array.
+    const isDemo = initialProjects.some(p => p.id === project.id);
+
+    // 2. Delete images from Storage if they belong to Firebase Storage
+    if (project.image && project.image.includes('firebasestorage')) {
+      try {
+        const imageRef = ref(storage, project.image);
+        await deleteObject(imageRef);
+      } catch (e) {
+        console.warn("Could not delete main image from storage", e);
+      }
+    }
+    
+    if (project.gallery && project.gallery.length > 0) {
+      for (const img of project.gallery) {
+        if (img.url.includes('firebasestorage')) {
+          try {
+            const galleryRef = ref(storage, img.url);
+            await deleteObject(galleryRef);
+          } catch (e) {
+            console.warn("Could not delete gallery image from storage", e);
+          }
+        }
+      }
+    }
+
+    const projectRef = doc(db, 'projects', project.id);
+    
+    if (isDemo) {
+      // For demo projects, we keep a "tombstone" in Firestore to keep it deleted
+      await setDoc(projectRef, { ...project, deleted: true, visible: false }, { merge: true });
+    } else {
+      // For real projects, we can just delete the document
+      await deleteDoc(projectRef);
+    }
+    
     return true;
   } catch (error) {
-    handleFirestoreError(error, OperationType.DELETE, `projects/${id}`);
+    handleFirestoreError(error, OperationType.DELETE, `projects/${project.id}`);
     return false;
   }
 };

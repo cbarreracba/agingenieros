@@ -9,6 +9,7 @@ import Partners from './Partners';
 import Contact from './Contact';
 import SEO from './SEO';
 import BusinessAreas from './BusinessAreas';
+import Actualidad from './Actualidad';
 
 interface HomeProps {
   onNavigate: (view: string) => void;
@@ -22,31 +23,37 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onProjectSelect }) => {
       {/* 1. Hero (Propuesta de valor) */}
       <Hero onNavigate={onNavigate} />
 
-      {/* Áreas de Negocio (Inyectado por el usuario) */}
-      <BusinessAreas onNavigate={onNavigate} />
-
-      {/* 2. Quienes Somos resumido */}
-      <Company isSection={true} onNavigate={onNavigate} />
-
-      {/* 3. Capacidades resumidas */}
-      <Capabilities isSection={true} onNavigate={onNavigate} />
-
-      {/* 4. Método de trabajo */}
-      <Method isSection={true} onNavigate={onNavigate} />
-
-      {/* 5. Confianza y Estadísticas */}
-      <Trust />
-
-      {/* 5. Proyectos destacados */}
+      {/* 2. TRAYECTORIA (PAST PROJECTS) - El legado y la autoridad inicial */}
       <Projects 
         onProjectSelect={onProjectSelect} 
         onViewAll={() => onNavigate('projects-list')} 
       />
 
-      {/* 5. Socios Fundadores */}
+      {/* 3. NUESTRA ACTUALIDAD - Demostración de actividad y vigencia inmediata */}
+      <Actualidad 
+        onProjectSelect={onProjectSelect}
+        onNavigate={onNavigate}
+      />
+
+      {/* 4. CONFIANZA Y ESTADÍSTICAS - Respaldo numérico acumulado */}
+      <Trust />
+
+      {/* 5. ÁREAS DE NEGOCIO - Mapa de soluciones para navegación rápida */}
+      <BusinessAreas onNavigate={onNavigate} />
+
+      {/* 6. MÉTODO DE TRABAJO - El expertise aplicado paso a paso */}
+      <Method isSection={true} onNavigate={onNavigate} />
+
+      {/* 7. QUIÉNES SOMOS (Identidad institucional) */}
+      <Company isSection={true} onNavigate={onNavigate} />
+
+      {/* 8. CAPACIDADES (Detalle técnico de intervención) */}
+      <Capabilities isSection={true} onNavigate={onNavigate} />
+
+      {/* 9. SOCIOS FUNDADORES - El factor humano y cierre de autoridad antes de contacto */}
       <Partners isSection={true} onNavigate={onNavigate} />
 
-      {/* 7. Contacto */}
+      {/* 10. CONTACTO - Conversión final */}
       <Contact isSection={true} />
     </>
   );

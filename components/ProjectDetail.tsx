@@ -137,37 +137,36 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
               </div>
             </section>
 
-            {/* 4. DESAFÍO Y ENFOQUE (Cards) */}
+            {/* 3. DESAFÍO Y ESTRATEGIA (SI EXISTEN) */}
             {(project.challenge || project.approach) && (
-              <section className={`grid grid-cols-1 ${project.challenge && project.approach ? 'md:grid-cols-2' : 'md:grid-cols-1'} gap-8 animate-fade-in-up stagger-5 opacity-0`}>
+              <section className="grid grid-cols-1 md:grid-cols-2 gap-12 py-12 border-y border-white/5 animate-fade-in-up stagger-5 opacity-0">
                 {project.challenge && (
-                   <div className="bg-surface-dark/50 border border-white/5 p-10 rounded-2xl hover:border-accent/30 transition-all duration-500 group hover:-translate-y-2 hover:bg-surface-dark/80">
-                     <div className="w-14 h-14 bg-white/5 rounded-xl flex items-center justify-center mb-6 text-white group-hover:bg-white/10 transition-colors">
-                        <span className="material-symbols-outlined text-3xl">psychology_alt</span>
-                     </div>
-                     <h3 className="text-xl font-bold text-white mb-4">El Desafío</h3>
-                     <p className="text-gray-400 leading-relaxed text-sm group-hover:text-gray-300 transition-colors">
-                       {project.challenge}
-                     </p>
-                   </div>
+                  <div className="space-y-6">
+                    <div className="flex items-center gap-3">
+                      <span className="material-symbols-outlined text-accent text-xl">error_outline</span>
+                      <h3 className="text-sm font-bold text-white uppercase tracking-widest">El Desafío</h3>
+                    </div>
+                    <p className="text-gray-400 font-light leading-relaxed border-l border-white/10 pl-6">
+                      {project.challenge}
+                    </p>
+                  </div>
                 )}
                 {project.approach && (
-                   <div className="bg-surface-dark/50 border border-white/5 p-10 rounded-2xl hover:border-accent/30 transition-all duration-500 relative overflow-hidden group hover:-translate-y-2 hover:bg-surface-dark/80">
-                     <div className="absolute top-0 right-0 w-40 h-40 bg-accent/5 rounded-full blur-3xl group-hover:bg-accent/15 transition-all duration-700"></div>
-                     <div className="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6 text-accent group-hover:bg-accent group-hover:text-primary transition-colors">
-                        <span className="material-symbols-outlined text-3xl">engineering</span>
-                     </div>
-                     <h3 className="text-xl font-bold text-white mb-4">Enfoque AG+</h3>
-                     <p className="text-gray-400 leading-relaxed text-sm group-hover:text-gray-300 transition-colors">
-                       {project.approach}
-                     </p>
-                   </div>
+                  <div className="space-y-6">
+                    <div className="flex items-center gap-3">
+                      <span className="material-symbols-outlined text-accent text-xl">architecture</span>
+                      <h3 className="text-sm font-bold text-white uppercase tracking-widest">Nuestro Enfoque</h3>
+                    </div>
+                    <p className="text-gray-400 font-light leading-relaxed border-l border-white/10 pl-6">
+                      {project.approach}
+                    </p>
+                  </div>
                 )}
               </section>
             )}
 
-            {/* 5. GALERÍA (MASONRY LAYOUT) */}
-            <section className="animate-fade-in-up stagger-5 opacity-0">
+            {/* 4. GALERÍA (MASONRY LAYOUT) */}
+            <section className="animate-fade-in-up stagger-6 opacity-0">
               <div className="flex items-center justify-between mb-10">
                 <h2 className="text-xs font-bold text-accent uppercase tracking-[0.2em] flex items-center gap-4">
                   <span className="w-12 h-[1px] bg-accent"></span>
@@ -224,56 +223,26 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                    );
                  })}
 
-                 {/* Confidential Placeholder */}
-                 {(project.confidential || project.gallery.length === 1) && (
+                 {project.gallery.length === 1 && (
                     <div className="md:col-span-1 relative aspect-video bg-surface-dark/40 border border-white/5 rounded-xl flex flex-col items-center justify-center p-6 text-center group hover:border-accent/30 hover:bg-surface-dark/60 transition-all duration-500 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
-                       <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-4 transition-all duration-500 group-hover:scale-110 shadow-xl ${
-                           project.confidential 
-                           ? 'bg-red-500/10 text-red-400 group-hover:bg-red-500/20' 
-                           : 'bg-accent/10 text-accent group-hover:bg-accent group-hover:text-primary'
-                       }`}>
+                       <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4 transition-all duration-500 group-hover:scale-110 shadow-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-primary">
                           <span className="material-symbols-outlined text-xl">
-                            {project.confidential ? 'lock' : 'add_photo_alternate'}
+                            add_photo_alternate
                           </span>
                        </div>
                        
                        <h4 className="text-white font-bold mb-1 text-sm tracking-wide">
-                           {project.confidential ? 'Material Confidencial' : 'Galería Extendida'}
+                           Galería Extendida
                        </h4>
                        
                        <p className="text-gray-500 text-[10px] font-mono uppercase tracking-widest leading-relaxed group-hover:text-gray-400 transition-colors">
-                            {project.confidential 
-                              ? 'Imágenes adicionales bajo NDA.' 
-                              : 'Solicitar más imágenes.'}
+                             Solicitar más registros.
                        </p>
                     </div>
                  )}
               </div>
             </section>
             
-            {/* 6. APORTE AG+ (Conditional) */}
-            {project.approach && (
-              <section className="bg-gradient-to-br from-[#0c1e30] to-[#050e17] border border-white/5 rounded-2xl p-10 md:p-14 relative overflow-hidden animate-fade-in-up" style={{ animationDelay: '400ms' }}>
-                 <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-[80px] -mr-32 -mt-32"></div>
-                 <h3 className="text-2xl font-bold text-white mb-8 relative z-10">Aporte de valor AG+</h3>
-                 <ul className="space-y-6 relative z-10">
-                   {project.specs.services.map((service, idx) => (
-                     <li key={idx} className="flex items-start gap-5 group">
-                       <span className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-accent group-hover:scale-110 transition-all duration-300">
-                          <span className="material-symbols-outlined text-accent text-sm group-hover:text-primary transition-colors">check</span>
-                       </span>
-                       <span className="text-gray-300 text-lg group-hover:text-white transition-colors font-light">{service}</span>
-                     </li>
-                   ))}
-                   <li className="flex items-start gap-5 group">
-                       <span className="w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-accent group-hover:scale-110 transition-all duration-300">
-                          <span className="material-symbols-outlined text-accent text-sm group-hover:text-primary transition-colors">check</span>
-                       </span>
-                       <span className="text-gray-300 text-lg group-hover:text-white transition-colors font-light">Control de desvíos y gestión de riesgos</span>
-                   </li>
-                 </ul>
-              </section>
-            )}
 
           </div>
 
@@ -295,7 +264,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                     <div className={`transition-all duration-700 delay-100 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
                       <dt className="text-gray-500 uppercase text-[10px] tracking-wider mb-2">Cliente</dt>
                       <dd className="text-white text-base font-medium border-l-2 border-white/10 pl-4 py-1">
-                          {project.confidential ? 'Confidencial' : (project.specs.client || 'Privado')}
+                          {project.specs.client || 'Privado'}
                       </dd>
                     </div>
                     
@@ -317,7 +286,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                     {/* Rol with Tooltip */}
                     <div className={`relative group/tooltip transition-all duration-700 delay-500 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
                       <dt className="text-accent uppercase text-[10px] tracking-wider mb-2 flex items-center gap-2 cursor-help w-fit">
-                          {project.approach ? 'Rol AG+' : 'Rol'}
+                          Rol AG+
                           <span className="material-symbols-outlined text-[14px] opacity-70 group-hover/tooltip:opacity-100">info</span>
                       </dt>
                       <dd className="text-white text-base font-bold border-l-2 border-accent pl-4 py-1">{project.role}</dd>
@@ -334,14 +303,6 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                     </div>
                 </dl>
 
-                {project.confidential && (
-                    <div className={`mt-10 pt-6 border-t border-white/10 bg-white/[0.02] -mx-8 -mb-8 p-6 rounded-b-xl flex items-start gap-3 transition-all duration-700 delay-700 ${specsVisible ? 'opacity-100' : 'opacity-0'}`}>
-                      <span className="material-symbols-outlined text-white/30 text-lg mt-0.5">verified_user</span>
-                      <p className="text-[10px] text-white/40 leading-relaxed uppercase tracking-wide">
-                          Información sensible omitida por acuerdos de confidencialidad (NDA).
-                      </p>
-                    </div>
-                )}
                 </div>
             </div>
           </div>
@@ -369,9 +330,6 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                     <span className="material-symbols-outlined text-xl group-hover:translate-x-2 transition-transform duration-500 ease-luxury">arrow_forward</span>
                 </button>
                 
-                <p className="mt-10 text-[10px] text-gray-600 uppercase tracking-widest opacity-60">
-                  Respetamos estrictamente la confidencialidad técnica y comercial.
-                </p>
              </div>
           </div>
         </section>

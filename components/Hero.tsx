@@ -129,14 +129,14 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
 
           {/* Description - Third in sequence (0.7s) */}
           <div className="overflow-hidden mb-12">
-            <motion.p 
-              initial={{ y: "110%", opacity: 0 }}
-              animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 0.9, ease: [0.33, 1, 0.68, 1], delay: 0.7 } as any}
-              className="text-gray-400 text-base md:text-xl font-light leading-relaxed max-w-4xl border-l-[3px] border-accent/40 pl-8"
-            >
-              Acompañamos obras y desarrollos con una mirada integral que combina planificación técnica, seguimiento de ejecución y control económico, para aportar orden, trazabilidad y mejores decisiones durante todo el proyecto.
-            </motion.p>
+              <motion.p 
+                initial={{ y: "110%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{ duration: 0.9, ease: [0.33, 1, 0.68, 1], delay: 0.7 } as any}
+                className="text-gray-300 text-base md:text-xl font-light leading-relaxed max-w-4xl border-l-[3px] border-accent/40 pl-8"
+              >
+                Respaldamos cada decisión con más de 30 años de experiencia en obras de gran escala. Aportamos estructura, método y trazabilidad técnica para asegurar la excelencia en proyectos de alta complejidad.
+              </motion.p>
           </div>
 
           {/* Interactive Marquee (Mobile) / Static Grid (Desktop) - Fourth in sequence (1.0s) */}

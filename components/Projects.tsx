@@ -20,7 +20,7 @@ const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll, filterC
           case 'construccion': return p.highlightedConstruccion;
           case 'home':
           default:
-              return p.highlighted;
+              return p.highlighted && !p.isActualidad;
       }
   };
 
@@ -64,12 +64,12 @@ const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll, filterC
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight leading-tight">
-                Algunas de Nuestras participaciones en <span className="text-accent">proyectos destacados</span>
+                Experiencia que <span className="text-accent">respalda</span> cada decisión
               </h2>
             </ScrollReveal>
             <ScrollReveal delay={0.4}>
-              <p className="text-gray-400 font-light text-lg leading-relaxed">
-                Gestionamos la complejidad de las obras más emblemáticas de la región. Hitos de la ingeniería argentina donde la precisión técnica se encuentra con la gran escala de dichos proyectos.
+              <p className="text-gray-300 font-light text-lg leading-relaxed border-l-2 border-accent pl-6">
+                AG+ nace de la trayectoria acumulada de nuestros socios en la gestión de las obras más emblemáticas de la región. Los proyectos aquí presentados reflejan décadas de liderazgo técnico en desafíos de gran escala, consolidando el estándar de precisión que hoy define nuestro método de trabajo.
               </p>
             </ScrollReveal>
           </div>
@@ -91,11 +91,11 @@ const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll, filterC
           <div className="mt-20 text-center">
             <button 
               onClick={onViewAll}
-              className="inline-flex items-center gap-3 text-accent border border-accent/30 px-8 py-3 rounded hover:bg-accent hover:text-primary transition-all duration-500 ease-luxury uppercase tracking-widest text-xs font-bold group shadow-[0_0_20px_rgba(197,179,88,0.1)] hover:shadow-[0_0_30px_rgba(197,179,88,0.4)]"
+              className="group relative px-10 py-5 bg-white/5 border border-white/10 text-white rounded-full overflow-hidden transition-all duration-500 hover:border-accent/50 hover:bg-accent/5 mx-auto inline-flex"
             >
-              VER TODOS LOS PROYECTOS
-              <span className="material-symbols-outlined text-base transition-transform duration-500 ease-luxury group-hover:translate-x-1">
-                arrow_forward
+              <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
+              <span className="relative z-10 text-[11px] font-bold tracking-[0.3em] uppercase flex items-center gap-3">
+                Ver toda la trayectoria <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
               </span>
             </button>
           </div>

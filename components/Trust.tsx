@@ -22,8 +22,8 @@ const Trust: React.FC = () => {
   }, []);
 
   const stats = [
-    { label: 'Años de Experiencia', value: '30+', suffix: 'AÑOS' },
-    { label: 'Obras Gestionadas', value: '60+', suffix: 'PROYECTOS' },
+    { label: 'Años de experiencia', value: '30+', suffix: 'Años' },
+    { label: 'Obras gestionadas', value: '60+', suffix: 'Proyectos' },
     { label: 'Superficie ejecutada', value: '1M+', suffix: 'M2' },
   ];
 
@@ -59,8 +59,8 @@ const Trust: React.FC = () => {
 
         {/* Brand Authority Text */}
         <div className={`mt-24 text-center max-w-4xl mx-auto transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
-          <p className="text-gray-400 text-lg md:text-xl font-light leading-relaxed italic">
-            Aseguramos la trazabilidad técnica y el rigor económico financiero en cada etapa, brindando el respaldo que los grandes desarrollos requieren.
+          <p className="text-gray-300 text-lg md:text-xl font-light leading-relaxed border-t border-white/5 pt-8">
+            Aseguramos la trazabilidad técnica y el rigor económico financiero en cada etapa. Respaldamos proyectos de gran escala con un método probado y un enfoque orientado a resultados.
           </p>
         </div>
       </div>

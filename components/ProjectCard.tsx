@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, forwardRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useMagnetic } from '../hooks/useMagnetic';
 import { Project, getOptimizedImage, generateSrcSet } from './projectData';
@@ -11,7 +11,7 @@ interface ProjectCardProps {
   onProjectSelect?: (project: Project) => void;
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, isVisible, onProjectSelect }) => {
+const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, index, isVisible, onProjectSelect }, ref) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const magneticEffect = useMagnetic(0.2);
 
@@ -57,7 +57,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, isVisible, on
       whileHover="hover"
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, delay: index * 0.05, ease: [0.33, 1, 0.68, 1] as any }}
-      className="group relative aspect-square rounded-2xl overflow-hidden border border-white/5 cursor-pointer bg-[#050e17] shadow-2xl"
+      className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/5 cursor-pointer bg-[#050e17] shadow-2xl"
     >
       {/* Background Glow on Hover - Static but fades in */}
       <motion.div 
@@ -75,9 +75,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, isVisible, on
       <motion.div 
         className="absolute inset-0 overflow-hidden rounded-xl"
         variants={{
-          hover: { scale: 1.05, filter: "grayscale(0%)" }
+          hover: { scale: 1.05 }
         }}
-        initial={{ scale: 1, filter: "grayscale(100%)" }}
+        initial={{ scale: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
           <ImageWithSkeleton
@@ -97,6 +97,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, isVisible, on
         initial={{ opacity: 0.85 }}
         className="absolute inset-0 bg-gradient-to-t from-[#050e17] via-[#050e17]/80 to-transparent rounded-xl z-5"
       ></motion.div>
+
+      {/* Status Badge */}
+      {project.status === 'En ejecución' && (
+        <div className="absolute top-6 right-6 z-20">
+          <span className="text-[8px] font-black tracking-[0.2em] text-accent bg-[#050e17]/80 backdrop-blur-md border border-accent/30 px-3 py-1.5 rounded-full uppercase shadow-lg">
+            EN EJECUCIÓN
+          </span>
+        </div>
+      )}
       
       {/* Content Layer - No 3D translation */}
       <div className="absolute inset-0 p-10 flex flex-col justify-end z-10">
@@ -172,6 +181,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, isVisible, on
       </div>
     </motion.div>
   );
-};
+});
+
+ProjectCard.displayName = 'ProjectCard';
 
 export default ProjectCard;

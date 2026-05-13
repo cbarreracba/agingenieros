@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Save, X, Image as ImageIcon, Plus, Wand2, Eye, GripVertical } from 'lucide-react';
+import { Save, X, Image as ImageIcon, Plus, Eye, GripVertical } from 'lucide-react';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { Project } from './projectData';
@@ -10,16 +10,14 @@ interface AdminEditorProps {
   setEditingProject: React.Dispatch<React.SetStateAction<Project | null>>;
   handleSave: (e: React.FormEvent) => void;
   isSaving: boolean;
-  isGenerating: boolean;
   isUploading: boolean;
-  generateWithAI: (field: 'description' | 'fullDescription' | 'challenge' | 'approach') => void;
   handleImageUpload: (e: React.ChangeEvent<HTMLInputElement>, field: 'image' | 'gallery') => void;
   removeGalleryImage: (index: number) => void;
   onCancel: () => void;
 }
 
 export const AdminEditor: React.FC<AdminEditorProps> = ({
-  editingProject, setEditingProject, handleSave, isSaving, isGenerating, isUploading, generateWithAI, handleImageUpload, removeGalleryImage, onCancel
+  editingProject, setEditingProject, handleSave, isSaving, isUploading, handleImageUpload, removeGalleryImage, onCancel
 }) => {
   const [activeTab, setActiveTab] = useState<'general' | 'content' | 'images' | 'specs'>('general');
 
@@ -81,7 +79,15 @@ export const AdminEditor: React.FC<AdminEditorProps> = ({
               <div className="space-y-4">
                 <div>
                   <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Título del Proyecto</label>
-                  <input required type="text" value={editingProject.title} onChange={e => setEditingProject({...editingProject, title: e.target.value})} className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white placeholder:text-gray-700 transition-all font-display italic" />
+                  <input required type="text" value={editingProject.title} onChange={e => {
+                    const newTitle = e.target.value;
+                    const newSlug = newTitle.toLowerCase()
+                      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                      .replace(/[^a-z0-9]/g, '-')
+                      .replace(/-+/g, '-')
+                      .replace(/^-|-$/g, '');
+                    setEditingProject({...editingProject, title: newTitle, slug: newSlug});
+                  }} className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white placeholder:text-gray-700 transition-all font-display italic" />
                 </div>
                 <div>
                   <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Subtítulo / Localización Corta</label>
@@ -102,13 +108,24 @@ export const AdminEditor: React.FC<AdminEditorProps> = ({
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Categoría</label>
-                  <select value={editingProject.category} onChange={e => setEditingProject({...editingProject, category: e.target.value})} className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white appearance-none">
-                    <option value="INFRAESTRUCTURA">INFRAESTRUCTURA</option>
-                    <option value="CULTURA">CULTURA</option>
-                    <option value="CORPORATIVO">CORPORATIVO</option>
-                    <option value="PATRIMONIO">PATRIMONIO</option>
-                    <option value="RESIDENCIAL">RESIDENCIAL</option>
-                  </select>
+                  <input 
+                    type="text" 
+                    list="category-options"
+                    value={editingProject.category} 
+                    onChange={e => setEditingProject({...editingProject, category: e.target.value.toUpperCase()})} 
+                    className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white"
+                    placeholder="Ej: INFRAESTRUCTURA"
+                  />
+                  <datalist id="category-options">
+                    <option value="INFRAESTRUCTURA" />
+                    <option value="CULTURA" />
+                    <option value="CORPORATIVO" />
+                    <option value="PATRIMONIO" />
+                    <option value="RESIDENCIAL" />
+                    <option value="INDUSTRIAL" />
+                    <option value="SALUD" />
+                    <option value="EDUCACIÓN" />
+                  </datalist>
                 </div>
                 <div>
                   <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Estado ejecución</label>
@@ -119,8 +136,9 @@ export const AdminEditor: React.FC<AdminEditorProps> = ({
                   </select>
                 </div>
               </div>
+            </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#050e17]/50 p-6 rounded-xl border border-white/5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-[#050e17]/50 p-6 rounded-xl border border-white/5">
                 <div className="space-y-3">
                   <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-[0.2em]">Visibilidad Pública</label>
                   <label className="flex items-center cursor-pointer">
@@ -133,14 +151,25 @@ export const AdminEditor: React.FC<AdminEditorProps> = ({
                   </label>
                 </div>
                 <div className="space-y-3">
-                  <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-[0.2em]">Confidencial (NDA)</label>
+                  <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-[0.2em]">Categoría Temporal</label>
                   <label className="flex items-center cursor-pointer">
                     <div className="relative">
-                      <input type="checkbox" className="sr-only" checked={editingProject.confidential} onChange={e => setEditingProject({...editingProject, confidential: e.target.checked})} />
-                      <div className={`block w-10 h-6 rounded-full transition-colors ${editingProject.confidential ? 'bg-red-500' : 'bg-white/10'}`}></div>
-                      <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${editingProject.confidential ? 'transform translate-x-4' : ''}`}></div>
+                      <input type="checkbox" className="sr-only" checked={editingProject.isActualidad} onChange={e => setEditingProject({...editingProject, isActualidad: e.target.checked})} />
+                      <div className={`block w-10 h-6 rounded-full transition-colors ${editingProject.isActualidad ? 'bg-accent' : 'bg-white/10'}`}></div>
+                      <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${editingProject.isActualidad ? 'transform translate-x-4' : ''}`}></div>
                     </div>
-                    <span className="ml-3 text-[10px] font-bold text-gray-400">{editingProject.confidential ? 'YES' : 'NO'}</span>
+                    <span className="ml-3 text-[10px] font-bold text-gray-400">{editingProject.isActualidad ? 'ACTUALIDAD' : 'TRAYECTORIA'}</span>
+                  </label>
+                </div>
+                <div className="space-y-3">
+                  <label className="block text-[10px] font-bold text-gray-600 uppercase tracking-[0.2em]">Hito Institucional</label>
+                  <label className="flex items-center cursor-pointer">
+                    <div className="relative">
+                      <input type="checkbox" className="sr-only" checked={!!editingProject.isInstitutionalHito} onChange={e => setEditingProject({...editingProject, isInstitutionalHito: e.target.checked})} />
+                      <div className={`block w-10 h-6 rounded-full transition-colors ${editingProject.isInstitutionalHito ? 'bg-emerald-500' : 'bg-white/10'}`}></div>
+                      <div className={`absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform ${editingProject.isInstitutionalHito ? 'transform translate-x-4' : ''}`}></div>
+                    </div>
+                    <span className="ml-3 text-[10px] font-bold text-gray-400">{editingProject.isInstitutionalHito ? 'AUTORIDAD' : 'NORMAL'}</span>
                   </label>
                 </div>
               </div>
@@ -194,8 +223,12 @@ export const AdminEditor: React.FC<AdminEditorProps> = ({
                     </div>
                  </div>
               </div>
-            </div>
-          </section>
+
+              <div className="flex items-center gap-8 text-[10px] text-gray-600 font-mono">
+                  <span>CREADO: {new Date(editingProject.createdAt).toLocaleString()}</span>
+                  {editingProject.updatedAt && <span>ACTUALIZADO: {new Date(editingProject.updatedAt).toLocaleString()}</span>}
+              </div>
+            </section>
         )}
 
         {activeTab === 'content' && (
@@ -203,41 +236,25 @@ export const AdminEditor: React.FC<AdminEditorProps> = ({
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest">Descripción Corta (Listado)</label>
-                <button type="button" onClick={() => generateWithAI('description')} disabled={isGenerating} className="text-[10px] flex items-center gap-1.5 text-accent hover:text-white font-bold transition-all px-2 py-1 rounded bg-accent/5" title="Generar con IA">
-                  <Wand2 size={12} /> SMART_GEN
-                </button>
               </div>
               <textarea required rows={2} value={editingProject.description} onChange={e => setEditingProject({...editingProject, description: e.target.value})} className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white placeholder:text-gray-700 resize-none transition-all"></textarea>
             </div>
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest">Descripción Completa (Detalle)</label>
-                <button type="button" onClick={() => generateWithAI('fullDescription')} disabled={isGenerating} className="text-[10px] flex items-center gap-1.5 text-accent hover:text-white font-bold transition-all px-2 py-1 rounded bg-accent/5" title="Generar con IA">
-                  <Wand2 size={12} /> SMART_GEN
-                </button>
               </div>
               <div className="bg-[#050e17] rounded-lg overflow-hidden border border-white/10 focus-within:ring-2 focus-within:ring-accent/20 focus-within:border-accent admin-quill-dark">
                 <ReactQuill theme="snow" value={editingProject.fullDescription} onChange={(val) => setEditingProject({...editingProject, fullDescription: val})} className="h-48 mb-10 text-white" />
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest">El Desafío</label>
-                  <button type="button" onClick={() => generateWithAI('challenge')} disabled={isGenerating} className="text-[10px] flex items-center gap-1.5 text-accent hover:text-white font-bold transition-all px-2 py-1 rounded bg-accent/5" title="Generar con IA">
-                    <Wand2 size={12} /> SMART_GEN
-                  </button>
-                </div>
-                <textarea required rows={3} value={editingProject.challenge} onChange={e => setEditingProject({...editingProject, challenge: e.target.value})} className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white placeholder:text-gray-700 resize-none transition-all"></textarea>
+                <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Desafío (Opcional)</label>
+                <textarea rows={3} value={editingProject.challenge || ''} onChange={e => setEditingProject({...editingProject, challenge: e.target.value})} className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white placeholder:text-gray-700 resize-none transition-all"></textarea>
               </div>
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest">El Enfoque</label>
-                  <button type="button" onClick={() => generateWithAI('approach')} disabled={isGenerating} className="text-[10px] flex items-center gap-1.5 text-accent hover:text-white font-bold transition-all px-2 py-1 rounded bg-accent/5" title="Generar con IA">
-                    <Wand2 size={12} /> SMART_GEN
-                  </button>
-                </div>
-                <textarea required rows={3} value={editingProject.approach} onChange={e => setEditingProject({...editingProject, approach: e.target.value})} className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white placeholder:text-gray-700 resize-none transition-all"></textarea>
+                <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Enfoque / Solución (Opcional)</label>
+                <textarea rows={3} value={editingProject.approach || ''} onChange={e => setEditingProject({...editingProject, approach: e.target.value})} className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white placeholder:text-gray-700 resize-none transition-all"></textarea>
               </div>
             </div>
           </section>

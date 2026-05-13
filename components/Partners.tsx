@@ -79,7 +79,7 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate }) =>
           </h2>
           <div className="h-1 w-20 bg-accent mx-auto mb-8"></div>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            Liderazgo gerencial con más de 25 años de trayectoria en ingeniería civil, infraestructura y desarrollos inmobiliarios de alta complejidad.
+            Liderazgo gerencial con más de 30 años de trayectoria en ingeniería civil, infraestructura y desarrollos inmobiliarios de alta complejidad.
           </p>
         </div>
 
@@ -166,9 +166,12 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate }) =>
                   <div className="mt-auto flex items-center justify-center md:justify-start w-full">
                     <button 
                       onClick={() => onNavigate?.('partners')}
-                      className="inline-flex items-center gap-2 px-6 py-2 bg-white/5 border border-white/10 rounded text-[10px] font-bold text-white hover:bg-accent hover:text-[#071828] transition-all group/btn uppercase tracking-widest"
+                      className="group relative px-8 py-4 bg-white/5 border border-white/10 text-white rounded-full overflow-hidden transition-all duration-500 hover:border-accent/50 hover:bg-accent/5 mx-auto md:mx-0"
                     >
-                        Ver Perfil Completo <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                      <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
+                      <span className="relative z-10 text-[10px] font-bold tracking-[0.2em] uppercase flex items-center gap-2">
+                        Ver perfil completo <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                      </span>
                     </button>
                   </div>
                 </div>

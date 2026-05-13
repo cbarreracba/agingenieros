@@ -49,39 +49,21 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
     },
     {
       id: '04',
-      title: 'Auditoría técnica',
-      icon: 'fact_check',
-      desc: 'Revisión documental, validación de procesos, análisis del estado del proyecto y trazabilidad de decisiones para obtener una lectura más clara del trabajo y sus riesgos.'
+      title: 'Construcción eficiente',
+      icon: 'precision_manufacturing',
+      desc: 'Calidad, cumplimiento de plazos y resultados económicos.'
     },
     {
       id: '05',
-      title: 'Desarrollo y ordenamiento de proyectos',
-      icon: 'architecture',
-      desc: 'Estructuración inicial del trabajo, definición de criterios, organización de etapas y acompañamiento para dar marco técnico y operativo a proyectos que requieren mayor claridad de gestión.'
-    },
-    {
-      id: '06',
-      title: 'Gestión económica',
-      icon: 'payments',
-      desc: 'Desarrollo de presupuesto base cero, seguimiento económico, lectura de desvíos, generación de informes y análisis del resultado final para integrar la dimensión financiera al control del proyecto.'
-    },
-    {
-      id: '07',
-      title: 'Construcción eficiente',
-      icon: 'precision_manufacturing',
-      desc: 'calidad: cumplimiento de plazos y resultados económicos.'
-    },
-    {
-      id: '08',
-      title: 'Proyecto, Diseño e Ingeniería.',
+      title: 'Proyecto, Diseño e Ingeniería',
       icon: 'architecture',
       desc: 'Solución eficiente de necesidades.'
     },
     {
-      id: '09',
+      id: '06',
       title: 'Trayectoria en proyectos de gran escala',
       icon: 'domain',
-      desc: 'Expertice consolidado en grandes obras de Ingeniería y Arquitectura'
+      desc: 'Expertice consolidado en grandes obras de Ingeniería y Arquitectura.'
     }
   ];
 
@@ -106,39 +88,21 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
     },
     {
       id: '04',
-      title: 'Auditoría técnica',
-      icon: 'fact_check',
-      desc: 'Revisión documental y trazabilidad de decisiones.'
+      title: 'Construcción eficiente',
+      icon: 'precision_manufacturing',
+      desc: 'Calidad, cumplimiento de plazos y resultados económicos.'
     },
     {
       id: '05',
-      title: 'Desarrollo de proyectos',
-      icon: 'architecture',
-      desc: 'Estructuración y organización técnica inicial.'
-    },
-    {
-      id: '06',
-      title: 'Gestión económica',
-      icon: 'payments',
-      desc: 'Presupuesto, seguimiento y lectura de desvíos.'
-    },
-    {
-      id: '07',
-      title: 'Construcción eficiente',
-      icon: 'precision_manufacturing',
-      desc: 'calidad: cumplimiento de plazos y resultados económicos.'
-    },
-    {
-      id: '08',
-      title: 'Proyecto, Diseño e Ingeniería.',
+      title: 'Proyecto, Diseño e Ingeniería',
       icon: 'architecture',
       desc: 'Solución eficiente de necesidades.'
     },
     {
-      id: '09',
+      id: '06',
       title: 'Trayectoria en proyectos de gran escala',
       icon: 'domain',
-      desc: 'Expertice consolidado en grandes obras de Ingeniería y Arquitectura'
+      desc: 'Expertice consolidado en grandes obras de Ingeniería y Arquitectura.'
     }
   ];
 

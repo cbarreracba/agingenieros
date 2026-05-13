@@ -15,13 +15,14 @@ interface AdminSidebarProps {
   handleCreateNew: () => void;
   setIsLoggedIn: (isLoggedIn: boolean) => void;
   handleDragEnd: (result: DropResult) => void;
-  handleDelete: (id: string) => void;
+  handleDelete: (project: Project) => void;
   handleDuplicate: (project: Project) => void;
   onDashboardClick: () => void;
+  onClose?: () => void;
 }
 
 export const AdminSidebar: React.FC<AdminSidebarProps> = ({
-  projects, searchTerm, setSearchTerm, editingProject, setEditingProject, handleCreateNew, setIsLoggedIn, handleDragEnd, handleDelete, handleDuplicate, onDashboardClick
+  projects, searchTerm, setSearchTerm, editingProject, setEditingProject, handleCreateNew, setIsLoggedIn, handleDragEnd, handleDelete, handleDuplicate, onDashboardClick, onClose
 }) => {
   const handleLogout = async () => {
     try {
@@ -40,7 +41,12 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           <p className="text-[10px] text-gray-400 font-mono tracking-wider uppercase">{projects.length} unidades_datos</p>
         </div>
         <div className="flex gap-2">
-          <a href="/" className="text-gray-400 hover:text-gray-900 transition-colors" title="Volver al sitio">
+          {onClose && (
+            <button onClick={onClose} className="md:hidden lg:flex text-gray-500 hover:text-white transition-colors p-1" title="Ocultar listado">
+              <span className="material-symbols-outlined text-lg">side_navigation</span>
+            </button>
+          )}
+          <a href="/" target="_blank" className="text-gray-400 hover:text-accent transition-colors" title="Volver al sitio">
             <ExternalLink size={20} />
           </a>
           <button onClick={handleLogout} className="text-gray-400 hover:text-red-500 transition-colors" title="Cerrar Sesión">

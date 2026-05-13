@@ -67,7 +67,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
                   <p className="text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
                     <strong>AG+</strong> acompaña obras y proyectos desde una lógica de gestión orientada al <strong>control, la trazabilidad y la toma de decisiones, asegurando cumplimiento de objetivos</strong>.
                   </p>
-                  <p className="text-gray-400 font-light leading-relaxed italic">
+                  <p className="text-gray-400 font-light leading-relaxed">
                     "Integramos criterio técnico y análisis económico para intervenir con <strong>estructura, método y capacidad de control</strong> en cada etapa."
                   </p>
                 </div>

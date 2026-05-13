@@ -165,7 +165,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
               <div className="h-[2px] w-8 bg-accent shadow-[0_0_10px_rgba(197,179,88,0.5)]"></div>
             </div>
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight leading-none">
-              COORDINAR <span className="text-accent">UNA REUNIÓN</span>
+              Coordinar <span className="text-accent">una reunión</span>
             </h1>
             <div className="text-gray-400 text-xl font-light max-w-4xl leading-relaxed mx-auto space-y-6">
               <p>
@@ -325,7 +325,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`group relative w-full overflow-hidden rounded bg-accent py-5 text-sm font-bold tracking-[0.1em] text-[#0a1929] hover:bg-white hover:text-primary active:scale-[0.98] transition-all duration-700 ease-luxury shadow-lg shadow-accent/20 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+                  className="group relative w-full overflow-hidden rounded-full bg-accent py-5 text-sm font-bold tracking-[0.1em] text-[#0a1929] hover:bg-white transition-all duration-700 shadow-lg shadow-accent/20"
                 >
                   <span className="relative z-10 flex items-center justify-center gap-4">
                     {isSubmitting ? (
@@ -335,7 +335,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                       </>
                     ) : (
                       <>
-                        ENVIAR SOLICITUD TÉCNICA
+                        Enviar solicitud técnica
                         <span className="material-symbols-outlined text-lg transition-transform duration-700 ease-luxury group-hover:translate-x-2">
                           arrow_forward
                         </span>

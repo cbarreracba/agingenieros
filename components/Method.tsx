@@ -96,15 +96,15 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
 
           <ScrollReveal delay={0.6} width="100%">
             <div className="mt-16 text-center">
-              <button 
-                onClick={() => onNavigate?.('method')}
-                className="group inline-flex items-center gap-3 text-accent text-xs font-bold uppercase tracking-[0.3em] hover:text-white active:scale-95 transition-all"
-              >
-                <span>Ver proceso completo</span>
-                <div className="w-12 h-12 rounded-full border border-accent/30 flex items-center justify-center group-hover:bg-accent group-hover:text-primary transition-all duration-700">
-                  <span className="material-symbols-outlined">arrow_forward</span>
-                </div>
-              </button>
+            <button 
+              onClick={() => onNavigate?.('method')}
+              className="group relative px-10 py-5 bg-white/5 border border-white/10 text-white rounded-full overflow-hidden transition-all duration-500 hover:border-accent/50 hover:bg-accent/5 mx-auto"
+            >
+              <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
+              <span className="relative z-10 text-[11px] font-bold tracking-[0.3em] uppercase flex items-center gap-3">
+                Ver proceso completo <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+              </span>
+            </button>
             </div>
           </ScrollReveal>
         </div>
@@ -146,9 +146,9 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
               whileInView={{ y: 0 }}
               transition={{ duration: 0.9, ease: [0.33, 1, 0.68, 1] as any }}
               viewport={{ once: true }}
-              className="text-3xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-none uppercase"
+              className="text-3xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-none"
             >
-              MÉTODO DE <span className="text-accent">TRABAJO</span>
+              Método de <span className="text-accent">trabajo</span>
             </motion.h1>
           </div>
 

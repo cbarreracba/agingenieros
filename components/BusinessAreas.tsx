@@ -46,7 +46,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
               href="/gerenciamiento"
               onClick={(e) => handleUnitClick(e, 'gerenciamiento')}
             >
-              <span className="absolute -bottom-4 -right-2 text-8xl font-bold text-white/[0.02] pointer-events-none select-none italic group-hover:text-accent/[0.05] transition-colors">
+              <span className="absolute -bottom-4 -right-2 text-8xl font-bold text-white/[0.02] pointer-events-none select-none group-hover:text-accent/[0.05] transition-colors">
                 01
               </span>
               <div className="relative z-10">
@@ -81,7 +81,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
               href="/desarrollos"
               onClick={(e) => handleUnitClick(e, 'desarrollos')}
             >
-              <span className="absolute -bottom-4 -right-2 text-8xl font-bold text-white/[0.02] pointer-events-none select-none italic group-hover:text-accent/[0.05] transition-colors">
+              <span className="absolute -bottom-4 -right-2 text-8xl font-bold text-white/[0.02] pointer-events-none select-none group-hover:text-accent/[0.05] transition-colors">
                 02
               </span>
               <div className="relative z-10">
@@ -116,7 +116,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
               href="/construccion"
               onClick={(e) => handleUnitClick(e, 'construccion')}
             >
-              <span className="absolute -bottom-4 -right-2 text-8xl font-bold text-white/[0.02] pointer-events-none select-none italic group-hover:text-accent/[0.05] transition-colors">
+              <span className="absolute -bottom-4 -right-2 text-8xl font-bold text-white/[0.02] pointer-events-none select-none group-hover:text-accent/[0.05] transition-colors">
                 03
               </span>
               <div className="relative z-10">

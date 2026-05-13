@@ -39,7 +39,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
       title: "Ingeniero en Construcciones — UTN Córdoba",
       role: "Gerenciamiento · Dirección de Obra",
       contact: "+54 9 11 2286-6129",
-      description: "Más de 25 años de trayectoria en obras de infraestructura y arquitectura de alto impacto. Gerente General, coordinador de proyectos y director de obra en empresas líderes del sector. Referente en el gerenciamiento de obras de envergadura institucional y pública en Argentina y el exterior.",
+      description: "Más de 30 años de trayectoria en obras de infraestructura y arquitectura de alto impacto. Gerente General, coordinador de proyectos y director de obra en empresas líderes del sector. Referente en el gerenciamiento de obras de envergadura institucional y pública en Argentina y el exterior.",
       education: [
         "Project Manager — UADE",
         "Logística y Gestión Empresaria — UTN / ASDEA",
@@ -53,7 +53,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
       title: "Ingeniero Civil — Universidad Nacional del Sur",
       role: "Consultoría · Gestión Económica · Licitaciones",
       contact: "+54 9 11 3235-3357",
-      description: "Ingeniero Civil con más de 25 años de experiencia en obras de infraestructura, arquitectura y desarrollo urbano. Especialista en gestión económica de proyectos, estudio de licitaciones de alta complejidad y dirección de equipos interdisciplinarios.",
+      description: "Ingeniero Civil con más de 30 años de experiencia en obras de infraestructura, arquitectura y desarrollo urbano. Especialista en gestión económica de proyectos, estudio de licitaciones de alta complejidad y dirección de equipos interdisciplinarios.",
       education: [
         "PDEC — Programa Dirección de Empresas de Construcción, IAE",
         "Postgrado en Project Management — PMI / IAC",
@@ -87,8 +87,8 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
             <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AG+ // Unidad Técnica</span>
             <div className="h-[2px] w-8 bg-accent"></div>
           </div>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tighter leading-none uppercase">
-            CONTROL Y <span className="text-accent">TRAZABILIDAD</span>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tighter leading-none">
+            Control y <span className="text-accent">trazabilidad</span>
           </h1>
           <p className="text-gray-400 text-xl md:text-2xl font-light max-w-4xl leading-relaxed mx-auto mb-10">
             Acompañamos obras de alta complejidad con criterio técnico, planificación económica y seguimiento riguroso. De la planificación al cierre, sin márgenes para la improvisación.
@@ -96,9 +96,11 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
           <div className="flex justify-center gap-6">
             <button 
               onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
-              className="px-8 py-4 bg-accent text-[#071828] font-bold text-[10px] uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
+              className="group relative px-10 py-5 bg-accent text-[#071828] rounded-full overflow-hidden transition-all duration-500 hover:bg-white shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
             >
-              Consultar con el equipo
+              <span className="relative z-10 text-[11px] font-bold tracking-[0.3em] uppercase flex items-center gap-3">
+                Consultar con el equipo <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+              </span>
             </button>
           </div>
         </div>
@@ -152,9 +154,11 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
           <div className="flex flex-col items-center">
             <button 
                 onClick={() => onNavigate('contact')}
-                className="px-8 py-4 bg-accent text-[#071828] font-bold text-[10px] md:text-xs uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
+                className="group relative px-10 py-5 bg-accent text-[#071828] rounded-full overflow-hidden transition-all duration-500 hover:bg-white shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
             >
-                Ir al formulario de contacto
+                <span className="relative z-10 text-[11px] font-bold tracking-[0.3em] uppercase flex items-center gap-3">
+                  Ir al formulario de contacto <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                </span>
             </button>
           </div>
         </div>
