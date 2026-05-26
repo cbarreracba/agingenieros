@@ -7,9 +7,10 @@ import PartnerCVBox from '../components/PartnerCVBox';
 interface DesarrollosProps {
   onNavigate: (view: string) => void;
   onProjectSelect: (project: Project) => void;
+  onPartnerCVSelect?: (partnerId: string) => void;
 }
 
-const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }) => {
+const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect, onPartnerCVSelect }) => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -104,7 +105,8 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
         "Jefatura de Obra — Centro de Ingenieros Córdoba"
       ],
       authority: '"Gestión integral de obras de alta complejidad, garantizando el cumplimiento de plazos técnicos e hitos operativos."',
-      image: "/assets/images/ariel_bevilacqua.jpg"
+      image: "/assets/images/ariel.webp",
+      avatar: "/assets/images/c1.webp"
     },
     {
       name: "Ing. Gabriel Velásquez",
@@ -118,7 +120,8 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
         "Postgrado en Dirección de Estructuras de HºAº — FIUBA"
       ],
       authority: '"Establece el límite de inversión basado en el análisis de recupero y el margen de seguridad del proyecto."',
-      image: "/assets/images/gabriel_velasquez.jpg"
+      image: "/assets/images/gabriel.webp",
+      avatar: "/assets/images/c2.webp"
     }
   ];
 
@@ -146,10 +149,10 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
             <div className="h-[2px] w-8 bg-accent"></div>
           </div>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tighter leading-none uppercase">
-            DEL TERRENO A LA <br className="hidden md:block"/><span className="text-accent">UNIDAD VENDIDA</span>
+            Desarrollos <span className="text-accent">Inmobiliarios</span>
           </h1>
           <p className="text-gray-400 text-xl md:text-2xl font-light max-w-4xl leading-relaxed mx-auto mb-10">
-            Evaluamos, proyectamos, financiamos y ejecutamos desarrollos inmobiliarios con criterio técnico y ecuación económica comprobable. Proyectos propios y en sociedad.
+            Estudiamos, evaluamos, planteamos y ejecutamos desarrollos inmobiliarios con criterio técnico y ecuación económica comprobable. Proyectos para terceros o en sociedad.
           </p>
           <div className="flex justify-center gap-6">
             <button 
@@ -171,7 +174,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
                <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// El Método</h2>
                <div className="h-px w-12 bg-white/10"></div>
             </div>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Proceso de <span className="text-accent">desarrollo</span></h2>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6 uppercase">Proceso de <span className="text-accent">desarrollo</span></h2>
             <p className="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">
               Un proceso estructurado en 7 etapas que cubre desde la búsqueda del terreno hasta la posventa. Sin vacíos, sin improvisación.
             </p>
@@ -235,13 +238,13 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
                <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// Dirección Ejecutiva</h2>
                <div className="h-px w-12 bg-white/10"></div>
             </div>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Estructura <span className="text-accent">directiva</span></h2>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6 uppercase">Estructura <span className="text-accent">directiva</span></h2>
             <p className="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">No somos intermediarios. Somos el equipo técnico que evalúa viabilidad, arma la ecuación y ejecuta la obra.</p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-16">
             {partners.map((partner, i) => (
-              <PartnerCVBox key={i} partner={partner} index={i} onNavigate={onNavigate} />
+              <PartnerCVBox key={i} partner={partner} index={i} onNavigate={onNavigate} onPartnerCVSelect={onPartnerCVSelect} />
             ))}
           </div>
         </div>
@@ -255,7 +258,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect }
       {/* FINAL CTA SECTION */}
       <section id="contacto" className="py-32 bg-[#071828] relative overflow-hidden border-t border-white/5">
         <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-8">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-8 uppercase">
             ¿Tenés un terreno o idea para evaluar?
           </h2>
           <p className="text-lg md:text-xl text-gray-400 font-light leading-relaxed mb-12">

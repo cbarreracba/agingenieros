@@ -20,40 +20,37 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onProjectSelect }) => {
   return (
     <>
       <SEO />
-      {/* 1. Hero (Propuesta de valor) */}
+      {/* 1. Hero (Gestión profesional en obras y proyectos) */}
       <Hero onNavigate={onNavigate} />
 
-      {/* 2. TRAYECTORIA (PAST PROJECTS) - El legado y la autoridad inicial */}
+      {/* 2. QUIÉNES SOMOS (quienes somos) */}
+      <Company isSection={true} onNavigate={onNavigate} />
+
+      {/* 3. CAPACIDADES (capacidades y servicios) */}
+      <Capabilities isSection={true} onNavigate={onNavigate} />
+
+      {/* 4. MÉTODO DE TRABAJO (nuestro método) */}
+      <Method isSection={true} onNavigate={onNavigate} />
+
+      {/* 5. ÁREAS DE NEGOCIO (áreas de negocio) */}
+      <BusinessAreas onNavigate={onNavigate} />
+
+      {/* 6. PROYECTOS DESTACADOS (proyectos destacados) */}
       <Projects 
         onProjectSelect={onProjectSelect} 
         onViewAll={() => onNavigate('projects-list')} 
       />
 
-      {/* 3. NUESTRA ACTUALIDAD - Demostración de actividad y vigencia inmediata */}
+      {/* 7. NUESTRA ACTUALIDAD (nuestra actualidad) */}
       <Actualidad 
         onProjectSelect={onProjectSelect}
         onNavigate={onNavigate}
       />
 
-      {/* 4. CONFIANZA Y ESTADÍSTICAS - Respaldo numérico acumulado */}
-      <Trust />
-
-      {/* 5. ÁREAS DE NEGOCIO - Mapa de soluciones para navegación rápida */}
-      <BusinessAreas onNavigate={onNavigate} />
-
-      {/* 6. MÉTODO DE TRABAJO - El expertise aplicado paso a paso */}
-      <Method isSection={true} onNavigate={onNavigate} />
-
-      {/* 7. QUIÉNES SOMOS (Identidad institucional) */}
-      <Company isSection={true} onNavigate={onNavigate} />
-
-      {/* 8. CAPACIDADES (Detalle técnico de intervención) */}
-      <Capabilities isSection={true} onNavigate={onNavigate} />
-
-      {/* 9. SOCIOS FUNDADORES - El factor humano y cierre de autoridad antes de contacto */}
+      {/* 8. SOCIOS FUNDADORES (socios fundadores) */}
       <Partners isSection={true} onNavigate={onNavigate} />
 
-      {/* 10. CONTACTO - Conversión final */}
+      {/* 9. CONTACTO (Conversión final) */}
       <Contact isSection={true} />
     </>
   );

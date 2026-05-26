@@ -247,16 +247,7 @@ export const AdminEditor: React.FC<AdminEditorProps> = ({
                 <ReactQuill theme="snow" value={editingProject.fullDescription} onChange={(val) => setEditingProject({...editingProject, fullDescription: val})} className="h-48 mb-10 text-white" />
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-              <div>
-                <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Desafío (Opcional)</label>
-                <textarea rows={3} value={editingProject.challenge || ''} onChange={e => setEditingProject({...editingProject, challenge: e.target.value})} className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white placeholder:text-gray-700 resize-none transition-all"></textarea>
-              </div>
-              <div>
-                <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Enfoque / Solución (Opcional)</label>
-                <textarea rows={3} value={editingProject.approach || ''} onChange={e => setEditingProject({...editingProject, approach: e.target.value})} className="w-full px-4 py-3 bg-[#050e17] border border-white/10 rounded-lg focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none text-sm text-white placeholder:text-gray-700 resize-none transition-all"></textarea>
-              </div>
-            </div>
+
           </section>
         )}
 

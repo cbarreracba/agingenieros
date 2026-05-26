@@ -107,7 +107,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           </div>
 
           {/* H1 Title - Second in sequence (0.4s and 0.5s) */}
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-8 tracking-tight max-w-4xl">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-8 tracking-tight max-w-4xl uppercase">
             <div className="overflow-hidden">
               <motion.div 
                 initial={{ y: "110%" }}

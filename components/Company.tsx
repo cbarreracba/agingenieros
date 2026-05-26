@@ -58,7 +58,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
                 <span className="text-accent text-xs font-bold tracking-[0.2em] uppercase">Identidad Institucional</span>
               </div>
               
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-12 tracking-tight">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-12 tracking-tight uppercase">
                 Quiénes <span className="text-accent">Somos</span>
               </h2>
 

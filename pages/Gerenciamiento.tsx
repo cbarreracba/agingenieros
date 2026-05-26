@@ -9,9 +9,10 @@ import PartnerCVBox from '../components/PartnerCVBox';
 interface GerenciamientoProps {
   onNavigate: (view: string) => void;
   onProjectSelect: (project: Project) => void;
+  onPartnerCVSelect?: (partnerId: string) => void;
 }
 
-const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSelect }) => {
+const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSelect, onPartnerCVSelect }) => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -46,7 +47,8 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
         "Jefatura de Obra — Centro de Ingenieros Córdoba"
       ],
       authority: '"28 contratos activos simultáneos bajo su conducción como Gerente General" — NIRO CONSTRUYE S.A., 2022–2024',
-      image: "/assets/images/ariel_bevilacqua.jpg"
+      image: "/assets/images/ariel.webp",
+      avatar: "/assets/images/c1.webp"
     },
     {
       name: "Ing. Gabriel Velásquez",
@@ -60,7 +62,8 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
         "Postgrado en Dirección de Estructuras de HºAº — FIUBA"
       ],
       authority: '"Gerente de Proyecto UTE ESUCO-RIVA en el Centro Cultural Kirchner — 110.000 m² · Obra más importante de la Argentina"',
-      image: "/assets/images/gabriel_velasquez.jpg"
+      image: "/assets/images/gabriel.webp",
+      avatar: "/assets/images/c2.webp"
     }
   ];
 
@@ -87,11 +90,11 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
             <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AG+ // Unidad Técnica</span>
             <div className="h-[2px] w-8 bg-accent"></div>
           </div>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tighter leading-none">
-            Control y <span className="text-accent">trazabilidad</span>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-8 tracking-tighter leading-none uppercase">
+            Gerenciamiento y <span className="text-accent">consultoría</span>
           </h1>
           <p className="text-gray-400 text-xl md:text-2xl font-light max-w-4xl leading-relaxed mx-auto mb-10">
-            Acompañamos obras de alta complejidad con criterio técnico, planificación económica y seguimiento riguroso. De la planificación al cierre, sin márgenes para la improvisación.
+            Asumimos la responsabilidad conducir integralmente, o simplemente auditar o asesorar para llevar adelante tu proyecto de construcción. Planificamos, gestionamos y conducimos el mismo para cumplir los objetivos propuestos, técnicos, económicos y de plazo. Para ello contamos con las herramientas necesarias para visualizar la trazabilidad en cada etapa de obra y tomar decisiones a partir de información objetiva como respaldo.
           </p>
           <div className="flex justify-center gap-6">
             <button 
@@ -120,13 +123,13 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
                <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// Liderazgo Técnico</h2>
                <div className="h-px w-12 bg-white/10"></div>
             </div>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Estructura <span className="text-accent">directiva</span></h2>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6 uppercase">Estructura <span className="text-accent">directiva</span></h2>
             <p className="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">Quiénes dirigen la estrategia de cada proyecto asegurando la lectura integral del mismo.</p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-16">
             {partners.map((partner, i) => (
-              <PartnerCVBox key={i} partner={partner} index={i} onNavigate={onNavigate} />
+              <PartnerCVBox key={i} partner={partner} index={i} onNavigate={onNavigate} onPartnerCVSelect={onPartnerCVSelect} />
             ))}
           </div>
         </div>
@@ -144,7 +147,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
         </div>
         
         <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-8">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-8 uppercase">
             ¿Tenés una obra o proyecto para evaluar?
           </h2>
           <p className="text-lg md:text-xl text-gray-400 font-light leading-relaxed mb-12">

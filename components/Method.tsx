@@ -26,7 +26,7 @@ const steps = [
     id: '03', 
     title: 'Seguimiento y control',
     icon: 'monitoring',
-    desc: 'Monitoreo continuo de avance físico y financiero. Informes periódicos con desvíos, alertas tempranas y toma de decisiones con información real.',
+    desc: 'Monitoreo continuo de avance físico y económico. Informes periódicos con desvíos, alertas tempranas y toma de decisiones con información real.',
     delay: '400ms'
   },
   { 
@@ -58,7 +58,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <ScrollReveal width="100%">
             <div className="text-center mb-20">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight uppercase">
                 Nuestro <span className="text-accent">Método</span>
               </h2>
               <p className="text-gray-400 text-lg font-light max-w-2xl mx-auto">
@@ -203,7 +203,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
 
               {/* Content Block */}
               <div className="pt-2 md:pt-4 max-w-3xl">
-                <h2 className="text-2xl md:text-4xl font-bold text-white mb-6 tracking-tight">
+                <h2 className="text-2xl md:text-4xl font-bold text-white mb-6 tracking-tight uppercase">
                   {step.title}
                 </h2>
                 <p className="text-lg md:text-2xl text-gray-300 font-light leading-relaxed">

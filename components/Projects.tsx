@@ -63,7 +63,7 @@ const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll, filterC
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight leading-tight">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight leading-tight uppercase">
                 Experiencia que <span className="text-accent">respalda</span> cada decisión
               </h2>
             </ScrollReveal>

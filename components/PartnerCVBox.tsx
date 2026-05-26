@@ -10,15 +10,17 @@ export interface PartnerCV {
   education: string[];
   authority: string;
   image: string;
+  avatar?: string;
 }
 
 interface PartnerCVBoxProps {
   partner: PartnerCV;
   index: number;
   onNavigate: (view: string) => void;
+  onPartnerCVSelect?: (partnerId: string) => void;
 }
 
-const PartnerCVBox: React.FC<PartnerCVBoxProps> = ({ partner, index, onNavigate }) => {
+const PartnerCVBox: React.FC<PartnerCVBoxProps> = ({ partner, index, onNavigate, onPartnerCVSelect }) => {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 30 }}
@@ -29,17 +31,29 @@ const PartnerCVBox: React.FC<PartnerCVBoxProps> = ({ partner, index, onNavigate 
     >
       <div className="flex flex-col md:flex-row gap-8 items-start mb-10 relative z-10">
         <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-white/10 group-hover:border-accent/50 transition-all duration-500 flex-shrink-0 grayscale group-hover:grayscale-0">
-          <img src={partner.image} alt={partner.name} className="w-full h-full object-cover" />
+          <img src={partner.avatar || partner.image} alt={partner.name} className="w-full h-full object-cover" />
         </div>
         <div>
           <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight group-hover:text-accent transition-colors">{partner.name}</h3>
           <p className="text-accent font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-2">{partner.role}</p>
           <p className="text-gray-400 text-[10px] uppercase tracking-tighter mb-4">{partner.title}</p>
           
-          <button onClick={() => onNavigate('contact')} className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded text-[10px] font-bold text-white hover:bg-accent hover:text-[#071828] transition-all group/btn">
-              <span className="material-symbols-outlined text-sm">mail</span>
-              Contactar al equipo
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button onClick={() => onNavigate('contact')} className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded text-[10px] font-bold text-white hover:bg-accent hover:text-[#071828] transition-all group/btn">
+                <span className="material-symbols-outlined text-sm">mail</span>
+                Contactar
+            </button>
+            <button 
+              onClick={() => {
+                const id = partner.name.toLowerCase().includes('ariel') ? 'ariel' : 'gabriel';
+                onPartnerCVSelect?.(id);
+              }} 
+              className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 border border-accent/20 rounded text-[10px] font-bold text-accent hover:bg-accent hover:text-[#071828] transition-all"
+            >
+                <span className="material-symbols-outlined text-sm">description</span>
+                Ver CV Profesional
+            </button>
+          </div>
         </div>
       </div>
 

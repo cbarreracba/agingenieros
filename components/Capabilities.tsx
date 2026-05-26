@@ -140,7 +140,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
           </div>
           
           <div className="relative">
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight leading-none relative z-10">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight leading-none relative z-10 uppercase">
               {isSection ? (
                 <>Capacidades <span className="text-accent">y servicios</span></>
               ) : (

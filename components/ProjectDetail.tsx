@@ -137,33 +137,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
               </div>
             </section>
 
-            {/* 3. DESAFÍO Y ESTRATEGIA (SI EXISTEN) */}
-            {(project.challenge || project.approach) && (
-              <section className="grid grid-cols-1 md:grid-cols-2 gap-12 py-12 border-y border-white/5 animate-fade-in-up stagger-5 opacity-0">
-                {project.challenge && (
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-3">
-                      <span className="material-symbols-outlined text-accent text-xl">error_outline</span>
-                      <h3 className="text-sm font-bold text-white uppercase tracking-widest">El Desafío</h3>
-                    </div>
-                    <p className="text-gray-400 font-light leading-relaxed border-l border-white/10 pl-6">
-                      {project.challenge}
-                    </p>
-                  </div>
-                )}
-                {project.approach && (
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-3">
-                      <span className="material-symbols-outlined text-accent text-xl">architecture</span>
-                      <h3 className="text-sm font-bold text-white uppercase tracking-widest">Nuestro Enfoque</h3>
-                    </div>
-                    <p className="text-gray-400 font-light leading-relaxed border-l border-white/10 pl-6">
-                      {project.approach}
-                    </p>
-                  </div>
-                )}
-              </section>
-            )}
+
 
             {/* 4. GALERÍA (MASONRY LAYOUT) */}
             <section className="animate-fade-in-up stagger-6 opacity-0">
@@ -317,7 +291,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
              
              <div className="relative z-10">
                 <span className="material-symbols-outlined text-5xl text-white/20 mb-6 group-hover:text-accent transition-colors duration-500">handshake</span>
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">¿Proyectos de alta complejidad?</h2>
+                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight uppercase">¿Proyectos de alta complejidad?</h2>
                 <p className="text-gray-400 max-w-2xl mx-auto mb-12 text-lg font-light leading-relaxed">
                   Podemos acompañarte desde la gestión, la dirección técnica o la consultoría, aplicando nuestro método probado para asegurar resultados predecibles.
                 </p>

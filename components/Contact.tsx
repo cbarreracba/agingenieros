@@ -188,7 +188,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                   <div className="h-[2px] w-8 bg-accent"></div>
                   <span className="text-accent text-xs font-bold tracking-[0.2em] uppercase">Contacto</span>
                 </div>
-                <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-none">
+                <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-none uppercase">
                   Hablemos de su <span className="text-accent">Proyecto</span>
                 </h2>
                 <div className="space-y-4 text-gray-400 text-lg font-light leading-relaxed max-w-xl">

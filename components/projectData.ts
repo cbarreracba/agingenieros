@@ -256,8 +256,8 @@ export const initialProjects: Project[] = [
     fullDescription: "El proyecto consistió en la incorporación a los hechos existentes de un pabellón de máxima seguridad, 4 garitas de vigilancia, muralla y cercos perimetrales de seguridad. El nuevo pabellón se sumó al sector de máxima seguridad de la unidad ampliando con sus murallas y sus cercos. Se amplió el anillo de circulación perimetral, que será utilizada por vehículos de traslado de detenidos, visitas, y vehículos de servicios, incorporando el nuevo pabellón.",
     image: "https://images.unsplash.com/photo-1541888946425-d81bb1930060?auto=format&fit=crop&q=80&w=1200",
     gallery: [],
-    challenge: "Gerenciamiento técnico y financiero en zona de alta seguridad.",
-    approach: "Implementación de protocolos estrictos de seguridad y logística de materiales en obra operativa.",
+    challenge: "",
+    approach: "",
     specs: {
       location: "Centenario, Neuquén",
       year: "2024",
@@ -282,8 +282,8 @@ export const initialProjects: Project[] = [
     fullDescription: "El proyecto consiste en la incorporación a los hechos existentes de un pabellón de máxima seguridad, 2 garitas de vigilancia, muralla y cercos perimetrales de seguridad. El nuevo pabellón se sumará al sector de máxima seguridad de la unidad ampliando con sus murallas y sus cercos, pero el ingreso al mismo será a través del actual ingreso a la U11. Se ampliará el anillo de circulación perimetral, que será utilizada por vehículos de traslado de detenidos, visitas, y vehículos de servicios, incorporando el nuevo pabellón.",
     image: "https://images.unsplash.com/photo-1590674852885-ce81b1772a0b?auto=format&fit=crop&q=80&w=1200",
     gallery: [],
-    challenge: "Ampliación de sector de máxima seguridad con ingreso compartido.",
-    approach: "Optimización de flujos logísticos para no interferir con la Etapa 1 ni la operación actual de la unidad.",
+    challenge: "",
+    approach: "",
     specs: {
       location: "Centenario, Neuquén",
       year: "2024",
@@ -308,8 +308,8 @@ export const initialProjects: Project[] = [
     fullDescription: "Servicio de Consultoría y Control de Gestión de Obra en la Obra que Cinter construye para SIDERSA en San Nicolás en lo que será la primera acería integral nueva en Argentina en 50 años, con una capacidad de 360,000 toneladas, enfocada en la producción sustentable de acero. Se proyecta como una de las plantas más modernas del mundo para la producción de \"acero verde\".",
     image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1200",
     gallery: [],
-    challenge: "Control de gestión en la planta de acero verde más moderna del país.",
-    approach: "Rigor económico-financiero y trazabilidad técnica para asegurar los estándares internacionales de sustentabilidad.",
+    challenge: "",
+    approach: "",
     specs: {
       location: "San Nicolás, Buenos Aires",
       year: "2024",
@@ -334,8 +334,8 @@ export const initialProjects: Project[] = [
     fullDescription: "El edificio contará para el área pedagógica con 10 aulas, 1 aula de representación gráfica, 1 multipropósito, 19 talleres, biblioteca, y 1 laboratorio de física, química y biología; también SUM, áreas de gestión, apoyo y extensión, de servicios, y otros sectores de circulación y accesos, eventuales y exterior, en aproximadamente 4000 m2 de superficie.",
     image: "https://images.unsplash.com/photo-1541339907198-e08759dfc3ef?auto=format&fit=crop&q=80&w=1200",
     gallery: [],
-    challenge: "Ejecución de obra educativa compleja en el corazón de Vaca Muerta.",
-    approach: "Gestión integral de 4000m2 de infraestructura pedagógica y técnica de alta calidad.",
+    challenge: "",
+    approach: "",
     specs: {
       location: "Añelo, Neuquén",
       year: "2024",

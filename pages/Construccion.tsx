@@ -3,13 +3,15 @@ import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
 import Projects, { Project } from '../components/Projects';
 import PartnerCVBox from '../components/PartnerCVBox';
+import Method from '../components/Method';
 
 interface ConstruccionProps {
   onNavigate: (view: string) => void;
   onProjectSelect: (project: Project) => void;
+  onPartnerCVSelect?: (partnerId: string) => void;
 }
 
-const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect }) => {
+const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect, onPartnerCVSelect }) => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -31,32 +33,7 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
     return () => observer.disconnect();
   }, []);
 
-  const quadrants = [
-    { 
-        id: "01",
-        title: "Logística", 
-        icon: "local_shipping", 
-        desc: "Planificación estratégica de recursos técnicos y humanos para asegurar el correcto flujo de obra." 
-    },
-    { 
-        id: "02",
-        title: "Ingeniería", 
-        icon: "engineering", 
-        desc: "Gestión rigurosa de compras y contrataciones bajo criterios técnicos y de eficiencia económica." 
-    },
-    { 
-        id: "03",
-        title: "Ejecución", 
-        icon: "construction", 
-        desc: "Administración directa de la obra y coordinación especializada de todos los gremios intervinientes." 
-    },
-    { 
-        id: "04",
-        title: "Entrega", 
-        icon: "verified", 
-        desc: "Cumplimiento estricto de los plazos comprometidos y controles exhaustivos de calidad." 
-    }
-  ];
+
 
   const partners = [
     {
@@ -71,7 +48,8 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
         "Jefatura de Obra — Centro de Ingenieros Córdoba"
       ],
       authority: '"Especialista en la conducción simultánea de obras bajo modelos de ritmo acelerado y logística compleja."',
-      image: "/assets/images/ariel_bevilacqua.jpg"
+      image: "/assets/images/ariel.webp",
+      avatar: "/assets/images/c1.webp"
     },
     {
       name: "Ing. Gabriel Velásquez",
@@ -85,7 +63,8 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
         "Postgrado en Dirección de Estructuras de HºAº — FIUBA"
       ],
       authority: '"Auditoría constante sobre el flujo financiero operativo de la obra, minimizando contingencias."',
-      image: "/assets/images/gabriel_velasquez.jpg"
+      image: "/assets/images/gabriel.webp",
+      avatar: "/assets/images/c2.webp"
     }
   ];
 
@@ -116,7 +95,7 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
             OBRAS Y <br className="hidden md:block"/><span className="text-accent">CONSTRUCCIÓN</span>
           </h1>
           <p className="text-gray-400 text-xl md:text-2xl font-light max-w-4xl leading-relaxed mx-auto mb-10">
-            Ejecución integral, logística y capacidad operativa. Transformamos proyectos ejecutivos en obras construidas bajo estándares estrictos de tiempo y control.
+            Transformamos proyectos en edificios bajo estándares estrictos, aplicando nuestra metodología para el gerenciamiento de proyectos, asegurando calidad, plazos y resultado económico.
           </p>
           <div className="flex justify-center gap-6">
             <button 
@@ -129,51 +108,8 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
         </div>
       </section>
 
-      {/* MÉTODO SECTION (CUADRANTES) */}
-      <section className="py-32 bg-[#081e30] border-y border-white/5 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="mb-20 text-center">
-             <div className="flex items-center justify-center gap-6 mb-8">
-               <div className="h-px w-12 bg-white/10"></div>
-               <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// El Método Constructivo</h2>
-               <div className="h-px w-12 bg-white/10"></div>
-            </div>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Proceso de <span className="text-accent">ejecución</span></h2>
-            <p className="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">
-              Abordamos cada obra a través de 4 cuadrantes operativos que aseguran el control total desde el inicio del movimiento de suelos hasta la certificación final.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-            {quadrants.map((q, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group p-10 bg-[#071828] border border-white/5 rounded-3xl transition-all duration-500 hover:border-accent/40 shadow-xl relative overflow-hidden flex flex-col items-center text-center"
-              >
-                  <span className="absolute top-4 left-6 text-6xl font-bold text-white/[0.02] select-none pointer-events-none group-hover:text-accent/5 transition-colors duration-500">
-                      {q.id}
-                  </span>
-                  
-                  <div className="w-20 h-20 rounded-2xl bg-white/[0.02] border border-white/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-primary transition-colors duration-500 mb-8 relative z-10">
-                      <span className="material-symbols-outlined text-4xl">{q.icon}</span>
-                  </div>
-                  
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 uppercase tracking-tighter group-hover:text-accent transition-colors duration-500 relative z-10">
-                    {q.title}
-                  </h3>
-                  
-                  <p className="text-gray-400 font-light leading-relaxed group-hover:text-gray-300 transition-colors duration-500 relative z-10 max-w-sm">
-                    {q.desc}
-                  </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* MÉTODO SECTION */}
+      <Method isSection={true} onNavigate={onNavigate} />
 
       {/* PARTNERS SECTION */}
       <section className="py-32 bg-[#071828] border-b border-white/5 relative overflow-hidden">
@@ -184,13 +120,13 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
                <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// Liderazgo Ejecutivo</h2>
                <div className="h-px w-12 bg-white/10"></div>
             </div>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">Estructura <span className="text-accent">directiva</span></h2>
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6 uppercase">Estructura <span className="text-accent">directiva</span></h2>
             <p className="text-gray-400 text-lg md:text-xl font-light max-w-2xl mx-auto">La obra no se gestiona desde el escritorio. Nuestro liderazgo actúa de manera directa en las decisiones de campo.</p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-16">
             {partners.map((partner, i) => (
-              <PartnerCVBox key={i} partner={partner} index={i} onNavigate={onNavigate} />
+              <PartnerCVBox key={i} partner={partner} index={i} onNavigate={onNavigate} onPartnerCVSelect={onPartnerCVSelect} />
             ))}
           </div>
         </div>
@@ -204,7 +140,7 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
       {/* FINAL CTA SECTION */}
       <section id="contacto" className="py-32 bg-[#071828] relative overflow-hidden border-t border-white/5">
         <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-8">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tighter mb-8 uppercase">
             ¿Tenés una obra y necesitás una constructora sólida?
           </h2>
           <p className="text-lg md:text-xl text-gray-400 font-light leading-relaxed mb-12">

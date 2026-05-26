@@ -17,6 +17,7 @@ import { Project, getProjects, getBasePath } from './components/projectData';
 import Gerenciamiento from './pages/Gerenciamiento';
 import Desarrollos from './pages/Desarrollos';
 import Construccion from './pages/Construccion';
+import CVPrint from './components/CVPrint';
 
 // --- OLD PRELOADER REMOVED ---
 
@@ -25,6 +26,7 @@ const App: React.FC = () => {
   const [progress, setProgress] = useState(0);
   const [currentView, setCurrentView] = useState('home');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedPartnerCV, setSelectedPartnerCV] = useState<string | null>(null);
   
   // Transition States
   const [isTransitioning, setIsTransitioning] = useState(false); // Controls overlay
@@ -47,6 +49,7 @@ const App: React.FC = () => {
             case 'gerenciamiento': title = "Gerenciamiento y Consultoría | AG+"; break;
             case 'desarrollos': title = "Desarrollos Inmobiliarios | AG+"; break;
             case 'construccion': title = "Obras y Construcción | AG+"; break;
+            case 'cv': title = `CV ${selectedPartnerCV === 'ariel' ? 'Ariel Bevilacqua' : 'Gabriel Velásquez'} | AG+`; break;
         }
     }
     document.title = title;
@@ -86,6 +89,14 @@ const App: React.FC = () => {
       case '/desarrollos': setCurrentView('desarrollos'); break;
       case '/construccion': setCurrentView('construccion'); break;
       case '/admin': setCurrentView('admin'); break;
+      case '/cv/ariel': 
+        setCurrentView('cv'); 
+        setSelectedPartnerCV('ariel');
+        break;
+      case '/cv/gabriel': 
+        setCurrentView('cv'); 
+        setSelectedPartnerCV('gabriel');
+        break;
       default: setCurrentView('home'); break;
     }
   }, []);
@@ -193,6 +204,7 @@ const App: React.FC = () => {
       case 'desarrollos': return '/desarrollos';
       case 'construccion': return '/construccion';
       case 'admin': return '/admin';
+      case 'cv': return `/cv/${selectedPartnerCV}`;
       default: return '/';
     }
   };
@@ -214,6 +226,14 @@ const App: React.FC = () => {
       setSelectedProject(null);
       const path = getBasePath() + getPathForView(view);
       safePushState({ view }, '', path);
+    });
+  };
+
+  const handlePartnerCVSelect = (partnerId: string) => {
+    performTransition(() => {
+      setSelectedPartnerCV(partnerId);
+      setCurrentView('cv');
+      safePushState({ view: 'cv', partnerId }, '', `${getBasePath()}/cv/${partnerId}`);
     });
   };
 
@@ -240,7 +260,7 @@ const App: React.FC = () => {
         
         <div className={`transition-opacity duration-1000 ease-out ${!loading ? 'opacity-100' : 'opacity-0'}`}>
           
-          {!selectedProject && currentView !== 'admin' && (
+          {!selectedProject && currentView !== 'admin' && currentView !== 'cv' && (
              <Header currentView={currentView} onNavigate={handleNavigate} />
           )}
           
@@ -263,18 +283,24 @@ const App: React.FC = () => {
                 {currentView === 'company' && <Company />}
                 {currentView === 'capabilities' && <Capabilities />}
                 {currentView === 'method' && <Method />}
-                {currentView === 'partners' && <Partners />}
+                {currentView === 'partners' && <Partners onPartnerCVSelect={handlePartnerCVSelect} />}
                 {currentView === 'contact' && <Contact />}
                 {currentView === 'projects-list' && <ProjectsList onProjectSelect={handleProjectSelect} />}
-                {currentView === 'gerenciamiento' && <Gerenciamiento onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} />}
-                {currentView === 'desarrollos' && <Desarrollos onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} />}
-                {currentView === 'construccion' && <Construccion onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} />}
+                {currentView === 'gerenciamiento' && <Gerenciamiento onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} onPartnerCVSelect={handlePartnerCVSelect} />}
+                {currentView === 'desarrollos' && <Desarrollos onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} onPartnerCVSelect={handlePartnerCVSelect} />}
+                {currentView === 'construccion' && <Construccion onNavigate={handleNavigate} onProjectSelect={handleProjectSelect} onPartnerCVSelect={handlePartnerCVSelect} />}
+                {currentView === 'cv' && selectedPartnerCV && (
+                  <CVPrint 
+                    partnerId={selectedPartnerCV} 
+                    onBack={() => handleNavigate('partners')} 
+                  />
+                )}
                 {currentView === 'admin' && <Admin />}
               </div>
             )}
           </main>
           
-          {!selectedProject && currentView !== 'admin' && <Footer onNavigate={handleNavigate} />}
+          {!selectedProject && currentView !== 'admin' && currentView !== 'cv' && <Footer onNavigate={handleNavigate} />}
         </div>
       </div>
     </HelmetProvider>

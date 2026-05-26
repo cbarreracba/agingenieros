@@ -23,7 +23,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6 uppercase">
               Áreas de <span className="text-accent">negocio</span>
             </h2>
             <div className="h-1 w-20 bg-accent mx-auto mb-8"></div>

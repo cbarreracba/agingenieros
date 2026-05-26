@@ -45,7 +45,7 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight uppercase">
                 Nuestra <span className="text-accent font-light inline-block pr-1">Actualidad</span>
               </h2>
             </ScrollReveal>
