@@ -7,5 +7,18 @@ export default defineConfig({
   base: './', // Use relative paths for assets
   build: {
     outDir: 'dist',
-  }
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return;
+          if (id.includes('firebase')) return 'vendor-firebase';
+          if (id.includes('framer-motion')) return 'vendor-motion';
+          if (id.includes('quill') || id.includes('react-quill')) return 'vendor-editor';
+          if (id.includes('react-dom') || id.includes('/react/') || id.includes('react-helmet-async')) {
+            return 'vendor-react';
+          }
+        },
+      },
+    },
+  },
 })

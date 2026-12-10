@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BRANDING: Custom Text Selection Color */
+::selection {
+  background-color: #C5B358;
+  color: #071828;
+  text-shadow: none;
+}
+
+/* Custom utilities for glassmorphism and specific effects */
+.glass-nav {
+  background: rgba(7, 24, 40, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(197, 179, 88, 0.1);
+}
+.glass-chip {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.project-card-gradient {
+  background: linear-gradient(to top, rgba(7, 24, 40, 0.95) 0%, rgba(7, 24, 40, 0.6) 50%, rgba(7, 24, 40, 0.1) 100%);
+}
+.glass-form {
+  background: rgba(7, 24, 40, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(197, 179, 88, 0.6);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #071828;
+}
+::-webkit-scrollbar-thumb {
+  background: #132f4c;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5B358;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tooltip Arrow */
+.tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #071828; /* Matches tooltip bg */
+  bottom: -6px;
+  left: 20px;
+}
+
+/* Staggered Animation Helper */
+.stagger-1 { animation-delay: 100ms; }
+.stagger-2 { animation-delay: 200ms; }
+.stagger-3 { animation-delay: 300ms; }
+.stagger-4 { animation-delay: 400ms; }
+.stagger-5 { animation-delay: 500ms; }
+
+/* Custom ReactQuill Dark Theme overrides */
+.admin-quill-dark .ql-toolbar.ql-snow {
+  background: #0a1929;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.admin-quill-dark .ql-container.ql-snow {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.admin-quill-dark .ql-stroke {
+  stroke: #9ca3af !important;
+}
+.admin-quill-dark .ql-fill {
+  fill: #9ca3af !important;
+}
+.admin-quill-dark .ql-picker {
+  color: #9ca3af !important;
+}
+.admin-quill-dark .ql-editor.ql-blank::before {
+  color: rgba(255, 255, 255, 0.2) !important;
+}
+
+html {
+  scroll-padding-top: 80px;
+}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ACCESIBILIDAD: respeta la preferencia de movimiento reducido del
+   sistema operativo. El sitio tiene smooth scroll, scroll reveals y
+   transiciones entre vistas; para alguien con sensibilidad vestibular
+   eso es mareo real. WCAG 2.3.3. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto !important; }
+}
+
+/* SISTEMA DE BOTONES — una sola fuente de verdad.
+   4 variantes, 3 alturas (56/48/40), un radio (4px), un borde (1px),
+   una tipografia (14/700/mayusculas/0.18em). */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, transform 0.15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-block { width: 100%; }
+
+  .btn-primary { height: 56px; padding: 0 38px; background: #C5B358; color: #071828; }
+  .btn-primary:hover { background: #ffffff; }
+
+  .btn-secondary { height: 56px; padding: 0 38px; background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.32); }
+  .btn-secondary:hover { background: #ffffff; color: #071828; border-color: #ffffff; }
+
+  .btn-tertiary { height: 48px; padding: 0 30px; background: rgba(255,255,255,0.05); color: #ffffff; border-color: rgba(255,255,255,0.12); }
+  .btn-tertiary:hover { background: rgba(197,179,88,0.08); border-color: rgba(197,179,88,0.5); }
+
+  /* Modificador de escala, para la accion menor dentro de una tarjeta. */
+  .btn-sm { height: 40px; padding: 0 20px; font-size: 12px; }
+
+  .btn-text { height: 40px; padding: 0; background: transparent; color: #C5B358; font-size: 12px; }
+  .btn-text:hover { color: #ffffff; }
+
+  /* El CTA de la barra de navegacion: la altura de la nav, el resto del sistema. */
+  .btn-nav { height: 48px; padding: 0 24px; background: transparent; color: #C5B358; border-color: rgba(197,179,88,0.5); }
+  .btn-nav:hover { background: #C5B358; color: #071828; }
+
+  .btn .material-symbols-outlined { font-size: 18px; transition: transform 0.4s ease; }
+  .btn:hover .material-symbols-outlined { transform: translateX(6px); }
+}
