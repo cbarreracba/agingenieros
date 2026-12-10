@@ -106,6 +106,8 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
   ];
 
   const services = isSection ? sectionServices : allServices;
+  // Dentro de la home esta seccion es un h2; como pagina propia es el h1.
+  const Heading = isSection ? 'h2' : 'h1';
 
   return (
     <section 
@@ -133,13 +135,15 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
           </div>
           
           <div className="relative">
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight leading-none relative z-10 uppercase">
+            {/* En la home esta seccion va dentro de la pagina, asi que es h2:
+                un documento tiene un solo h1. */}
+            <Heading className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-8 tracking-tight leading-none relative z-10 uppercase">
               {isSection ? (
                 <>Capacidades <span className="text-accent">y servicios</span></>
               ) : (
                 <>CAPACIDADES <span className="text-accent">Y SERVICIOS</span></>
               )}
-            </h1>
+            </Heading>
             
           </div>
         </div>
@@ -161,7 +165,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
 
               <div className={`relative z-10 ${isSection ? 'space-y-4' : 'space-y-6'}`}>
                 <div className={`${isSection ? 'w-12 h-12' : 'w-14 h-14'} flex items-center justify-center rounded-xl bg-accent/5 border border-accent/20 group-hover:bg-accent group-hover:text-primary transition-all duration-500`}>
-                  <span aria-hidden="true" className={`${isSection ? 'text-xl' : 'text-2xl'} material-symbols-outlined group-hover:rotate-[360deg] transition-transform duration-1000`} aria-label={service.title}>
+                  <span aria-hidden="true" className={`${isSection ? 'text-xl' : 'text-2xl'} material-symbols-outlined group-hover:rotate-[360deg] transition-transform duration-1000`}>
                     {service.icon}
                   </span>
                 </div>

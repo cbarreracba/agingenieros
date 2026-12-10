@@ -167,7 +167,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
             {areas.map((area, idx) => (
               <div key={idx} className="group p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-accent/40 transition-all duration-700 hover:-translate-y-2">
                 <div className="w-14 h-14 bg-accent/5 border border-accent/20 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-primary transition-all duration-500">
-                  <span aria-hidden="true" className="material-symbols-outlined text-2xl group-hover:rotate-[360deg] transition-transform duration-1000" aria-label={area.title}>{area.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-2xl group-hover:rotate-[360deg] transition-transform duration-1000">{area.icon}</span>
                 </div>
                 <h3 className="text-white font-bold text-xl mb-3 tracking-tight group-hover:text-accent transition-colors">{area.title}</h3>
                 <p className="text-gray-400 text-sm font-light leading-relaxed group-hover:text-gray-200">

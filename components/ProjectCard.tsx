@@ -171,7 +171,7 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, ind
             className="flex items-center gap-2 text-white/50 text-xs font-bold uppercase tracking-widest pt-2"
           >
               <span>Ver Proyecto</span>
-              <motion.span 
+              <motion.span aria-hidden="true" 
                 variants={{
                   hover: { x: 6 }
                 }}
