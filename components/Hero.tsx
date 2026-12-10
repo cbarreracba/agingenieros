@@ -231,7 +231,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                       onNavigate('contact');
                     }
                   }} 
-                  className="h-14 w-full flex items-center justify-center px-10 rounded bg-accent text-primary font-bold text-sm tracking-[0.2em] transition-shadow shadow-[0_0_30px_rgba(197,179,88,0.2)] hover:shadow-[0_0_60px_rgba(197,179,88,0.6)] uppercase group"
+                  className="btn btn-primary btn-block group"
                 >
                   Consultar un proyecto
                 </motion.button>
@@ -242,7 +242,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                   <motion.button 
                     whileTap={{ scale: 0.95 }}
                     onClick={() => onNavigate('projects-list')} 
-                    className="h-14 w-full flex items-center justify-center px-10 rounded border-2 border-white/10 text-white font-bold text-sm tracking-[0.2em] transition-all gap-4 uppercase hover:bg-white hover:text-primary hover:border-white"
+                    className="btn btn-secondary btn-block group"
                   >
                     <span>Ver Portafolio</span>
                     <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>

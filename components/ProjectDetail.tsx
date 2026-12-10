@@ -64,7 +64,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
         <div className="max-w-7xl mx-auto w-full flex justify-between items-center pointer-events-auto">
           <button 
             onClick={onBack}
-            className="group flex items-center gap-3 px-5 py-2.5 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 text-white hover:bg-accent hover:text-primary hover:border-accent transition-all duration-500 ease-luxury shadow-2xl"
+            className="btn btn-tertiary group backdrop-blur-xl"
           >
             <span aria-hidden="true" className="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform duration-300">arrow_back</span>
             <span className="text-xs font-bold tracking-[0.2em] uppercase">Volver</span>

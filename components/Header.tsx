@@ -187,7 +187,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
         <div className="hidden md:flex items-center">
           <button 
             onClick={() => handleNavClick('contact')}
-            className="group flex items-center gap-3 px-6 py-3.5 rounded border border-accent/40 text-accent text-sm font-bold uppercase tracking-[0.2em] hover:bg-accent hover:text-primary transition-all duration-500 shadow-xl"
+            className="btn btn-nav group"
           >
             <span>Consultar Proyecto</span>
             <span aria-hidden="true" className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform duration-500">
@@ -246,7 +246,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
           <div className="mt-auto pt-8">
             <button 
               onClick={() => handleNavClick('contact')}
-              className="flex items-center justify-center gap-2 px-5 py-5 rounded bg-accent text-primary font-bold uppercase tracking-[0.2em] text-sm w-full"
+              className="btn btn-primary btn-block group"
             >
               <span>Consultar Proyecto</span>
               <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>

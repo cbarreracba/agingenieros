@@ -189,12 +189,10 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
             <div className="mb-16">
               <button 
                 onClick={() => onNavigate?.('capabilities')}
-                className="group flex flex-col items-center gap-4 mx-auto active:scale-95 transition-transform"
+                className="btn btn-text group mx-auto"
               >
-                <span className="text-accent text-[12px] uppercase tracking-[0.5em] group-hover:text-white transition-colors">Explorar propuesta profesional completa</span>
-                <div className="w-12 h-12 rounded-full border border-accent/30 flex items-center justify-center group-hover:bg-accent group-hover:text-primary transition-all duration-700">
-                  <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>
-                </div>
+                <span>Explorar propuesta profesional completa</span>
+                <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>
               </button>
             </div>
           )}

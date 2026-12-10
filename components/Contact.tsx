@@ -333,9 +333,9 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group relative w-full overflow-hidden rounded-full bg-accent py-5 text-sm font-bold tracking-[0.1em] text-[#0a1929] hover:bg-white transition-all duration-700 shadow-lg shadow-accent/20"
+                  className="btn btn-primary btn-block group"
                 >
-                  <span className="relative z-10 flex items-center justify-center gap-4">
+                  <span className="relative z-10 flex items-center justify-center gap-3">
                     {isSubmitting ? (
                       <>
                          <span className="w-5 h-5 border-2 border-primary/30 border-t-primary rounded-full animate-spin"></span>

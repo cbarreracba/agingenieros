@@ -84,12 +84,10 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
                 <div className="pt-8 flex flex-col sm:flex-row gap-6">
                   <button 
                     onClick={() => onNavigate?.('company')}
-                    className="group flex items-center gap-3 text-accent text-sm font-bold uppercase tracking-widest hover:text-white transition-all active:scale-95 duration-300"
+                    className="btn btn-text group"
                   >
                     <span>Conocé nuestra propuesta</span>
-                    <div className="w-12 h-12 rounded-full border border-accent/30 flex items-center justify-center group-hover:bg-accent group-hover:text-primary transition-all duration-500">
-                       <span aria-hidden="true" className="material-symbols-outlined text-lg">arrow_forward</span>
-                    </div>
+                    <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>
                   </button>
                 </div>
               </div>

@@ -39,7 +39,7 @@ const PartnerCVBox: React.FC<PartnerCVBoxProps> = ({ partner, index, onNavigate,
           <p className="text-gray-400 text-[12px] uppercase tracking-tighter mb-4">{partner.title}</p>
           
           <div className="flex flex-wrap gap-2">
-            <button onClick={() => onNavigate('contact')} className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded text-[12px] font-bold text-white hover:bg-accent hover:text-[#071828] transition-all group/btn">
+            <button onClick={() => onNavigate('contact')} className="btn btn-tertiary btn-sm group/btn">
                 <span aria-hidden="true" className="material-symbols-outlined text-sm">mail</span>
                 Contactar
             </button>
@@ -48,7 +48,7 @@ const PartnerCVBox: React.FC<PartnerCVBoxProps> = ({ partner, index, onNavigate,
                 const id = partner.name.toLowerCase().includes('ariel') ? 'ariel' : 'gabriel';
                 onPartnerCVSelect?.(id);
               }} 
-              className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 border border-accent/20 rounded text-[12px] font-bold text-accent hover:bg-accent hover:text-[#071828] transition-all"
+              className="btn btn-text group"
             >
                 <span aria-hidden="true" className="material-symbols-outlined text-sm">description</span>
                 Ver CV Profesional

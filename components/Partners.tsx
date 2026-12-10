@@ -102,7 +102,7 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
                     <div className="absolute bottom-6 left-6 right-6 flex items-center justify-center">
                       <button 
                         onClick={() => onPartnerCVSelect?.(partner.cvId)}
-                        className="flex items-center gap-3 px-6 py-2.5 bg-accent text-primary text-[12px] font-bold uppercase tracking-widest rounded-full hover:bg-white transition-colors duration-300"
+                        className="btn btn-primary group"
                       >
                         <span aria-hidden="true" className="material-symbols-outlined text-base">description</span>
                         Ver CV Profesional
@@ -149,10 +149,10 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
                   <div className="mt-auto flex items-center justify-center md:justify-start w-full">
                     <button 
                       onClick={() => onNavigate?.('partners')}
-                      className="group relative w-full px-8 py-4 bg-white/5 border border-white/10 text-white rounded overflow-hidden transition-all duration-500 hover:border-accent/50 hover:bg-accent/5"
+                      className="btn btn-tertiary btn-block group"
                     >
                       <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
-                      <span className="relative z-10 text-[12px] font-bold tracking-[0.2em] uppercase flex items-center justify-center gap-2 whitespace-nowrap">
+                      <span className="relative z-10 flex items-center justify-center gap-2">
                         Ver perfil completo <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
                       </span>
                     </button>

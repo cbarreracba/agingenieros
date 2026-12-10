@@ -223,6 +223,43 @@
             }
             html { scroll-behavior: auto !important; }
         }
+
+        /* SISTEMA DE BOTONES — una sola fuente de verdad.
+           4 variantes, 3 alturas (56/48/40), un radio (4px), un borde (1px),
+           una tipografia (14/700/mayusculas/0.18em).
+           Antes habia 15 variantes, 11 alturas, 4 radios y 3 grosores de borde. */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+            border-radius: 4px; border: 1px solid transparent;
+            font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1;
+            text-transform: uppercase; letter-spacing: 0.18em; white-space: nowrap;
+            cursor: pointer; position: relative; overflow: hidden;
+            transition: background-color .4s ease, border-color .4s ease, color .4s ease, transform .15s ease;
+        }
+        .btn:active { transform: translateY(1px); }
+        .btn-block { width: 100%; }
+
+        .btn-primary { height: 56px; padding: 0 38px; background: #C5B358; color: #071828; }
+        .btn-primary:hover { background: #ffffff; }
+
+        .btn-secondary { height: 56px; padding: 0 38px; background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.32); }
+        .btn-secondary:hover { background: #ffffff; color: #071828; border-color: #ffffff; }
+
+        .btn-tertiary { height: 48px; padding: 0 30px; background: rgba(255,255,255,0.05); color: #ffffff; border-color: rgba(255,255,255,0.12); }
+        .btn-tertiary:hover { background: rgba(197,179,88,0.08); border-color: rgba(197,179,88,0.5); }
+
+        /* Modificador de escala, para la accion menor dentro de una tarjeta. */
+        .btn-sm { height: 40px; padding: 0 20px; font-size: 12px; }
+
+        .btn-text { height: 40px; padding: 0; background: transparent; color: #C5B358; font-size: 12px; }
+        .btn-text:hover { color: #ffffff; }
+
+        /* El CTA de la barra de navegacion: la altura de la nav, el resto del sistema. */
+        .btn-nav { height: 48px; padding: 0 24px; background: transparent; color: #C5B358; border-color: rgba(197,179,88,0.5); }
+        .btn-nav:hover { background: #C5B358; color: #071828; }
+
+        .btn .material-symbols-outlined { font-size: 18px; transition: transform .4s ease; }
+        .btn:hover .material-symbols-outlined { transform: translateX(6px); }
     </style>
 
 
@@ -252,7 +289,7 @@
   }
 }
 </script>
-  <script type="module" crossorigin src="./assets/index-DuOxdzQd.js"></script>
+  <script type="module" crossorigin src="./assets/index-DZEuN-Kr.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D-Ncpkvi.css">
 </head>
   <body class="bg-background-dark text-white font-display antialiased overflow-x-hidden">
