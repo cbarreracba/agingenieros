@@ -4,268 +4,28 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AG+ Ingenieros Asociados | Gerenciamiento y consultoría de obras</title>
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    
+
     <!-- SEO: title, description, canonical y Open Graph los gobierna
          components/SEO.tsx por ruta (react-helmet-async). No agregar metas
          de SEO acá: quedarían duplicadas y pisarían el canonical por ruta. -->
-    <meta name="author" content="Agencia 360">
+    <meta name="author" content="Agencia 360" />
+    <meta name="theme-color" content="#0a1929" />
 
-    <meta name="theme-color" content="#0a1929">
+    <!-- Preconnect a Google Fonts y origenes de imagenes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossorigin />
+    <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com" />
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
 
-    <!-- Lenis Smooth Scroll CDN -->
-    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-
-    <!-- Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              "primary": "#071828",
-              "accent": "#C5B358",
-              "background-light": "#f6f7f8",
-              "background-dark": "#071828",
-              "surface-dark": "#081e30",
-              "authority-bg": "#0D2136",
-            },
-            fontFamily: {
-              "display": ["Space Grotesk", "sans-serif"],
-              "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
-            },
-            backgroundImage: {
-              'hero-gradient': 'linear-gradient(to bottom, rgba(7, 24, 40, 0.3), rgba(7, 24, 40, 0.95))',
-            },
-            transitionTimingFunction: {
-              'luxury': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
-            },
-            animation: {
-              'fade-in-up': 'fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-              'fade-in': 'fadeIn 1s ease-out forwards',
-              'bounce-slow': 'bounce 2s infinite',
-              'breathe': 'breathe 3s ease-in-out infinite',
-              'glow': 'glow 2s ease-in-out infinite',
-              'progress-expand': 'expandWidth 1.5s ease-out forwards',
-              'zoom-slow': 'zoomSlow 20s linear infinite alternate',
-              'reveal': 'reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards',
-              'luxury-enter': 'luxuryEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
-              'luxury-exit': 'luxuryExit 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards',
-              'spin-slow': 'spin 8s linear infinite',
-            },
-            keyframes: {
-              fadeInUp: {
-                '0%': { opacity: '0', transform: 'translateY(40px)' },
-                '100%': { opacity: '1', transform: 'translateY(0)' },
-              },
-              fadeIn: {
-                '0%': { opacity: '0' },
-                '100%': { opacity: '1' },
-              },
-              luxuryEnter: {
-                '0%': { opacity: '0', transform: 'translateY(20px) scale(0.98)', filter: 'blur(4px)' },
-                '100%': { opacity: '1', transform: 'translateY(0) scale(1)', filter: 'blur(0)' },
-              },
-              luxuryExit: {
-                '0%': { opacity: '1', transform: 'translateY(0) scale(1)', filter: 'blur(0)' },
-                '100%': { opacity: '0', transform: 'translateY(-20px) scale(0.98)', filter: 'blur(4px)' },
-              },
-              progress: {
-                '0%': { width: '0%', opacity: '1' },
-                '50%': { width: '70%', opacity: '1' },
-                '100%': { width: '100%', opacity: '1' },
-              },
-              expandWidth: {
-                '0%': { width: '0%' },
-                '100%': { width: '100%' },
-              },
-              breathe: {
-                '0%, 100%': { transform: 'scale(1)', opacity: '1', filter: 'brightness(1)' },
-                '50%': { transform: 'scale(1.05)', opacity: '0.9', filter: 'brightness(1.2)' },
-              },
-              glow: {
-                '0%, 100%': { textShadow: '0 0 5px rgba(197,179,88,0.1)' },
-                '50%': { textShadow: '0 0 25px rgba(197,179,88,0.6)' },
-              },
-              zoomSlow: {
-                '0%': { transform: 'scale(1)' },
-                '100%': { transform: 'scale(1.1)' },
-              },
-              reveal: {
-                '0%': { clipPath: 'inset(0 0 100% 0)' },
-                '100%': { clipPath: 'inset(0 0 0 0)' },
-              },
-            }
-          },
-        },
-      }
-    </script>
-    <style>
-        /* BRANDING: Custom Text Selection Color */
-        ::selection {
-            background-color: #C5B358;
-            color: #071828;
-            text-shadow: none;
-        }
-        
-        /* Custom utilities for glassmorphism and specific effects */
-        .glass-nav {
-            background: rgba(7, 24, 40, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(197, 179, 88, 0.1);
-        }
-        .glass-chip {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .project-card-gradient {
-            background: linear-gradient(to top, rgba(7, 24, 40, 0.95) 0%, rgba(7, 24, 40, 0.6) 50%, rgba(7, 24, 40, 0.1) 100%);
-        }
-        .glass-form {
-            background: rgba(7, 24, 40, 0.4);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(197, 179, 88, 0.6);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #071828;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #132f4c;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #C5B358;
-        }
-
-        /* Hide scrollbar utility */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        
-        /* Tooltip Arrow */
-        .tooltip-arrow {
-            position: absolute;
-            width: 0;
-            height: 0;
-            border-left: 6px solid transparent;
-            border-right: 6px solid transparent;
-            border-top: 6px solid #071828; /* Matches tooltip bg */
-            bottom: -6px;
-            left: 20px;
-        }
-
-        /* Staggered Animation Helper */
-        .stagger-1 { animation-delay: 100ms; }
-        .stagger-2 { animation-delay: 200ms; }
-        .stagger-3 { animation-delay: 300ms; }
-        .stagger-4 { animation-delay: 400ms; }
-        .stagger-5 { animation-delay: 500ms; }
-        
-        /* Custom ReactQuill Dark Theme overrides */
-        .admin-quill-dark .ql-toolbar.ql-snow {
-            background: #0a1929;
-            border-color: rgba(255, 255, 255, 0.1) !important;
-        }
-        .admin-quill-dark .ql-container.ql-snow {
-            border-color: rgba(255, 255, 255, 0.1) !important;
-        }
-        .admin-quill-dark .ql-stroke {
-            stroke: #9ca3af !important;
-        }
-        .admin-quill-dark .ql-fill {
-            fill: #9ca3af !important;
-        }
-        .admin-quill-dark .ql-picker {
-            color: #9ca3af !important;
-        }
-        .admin-quill-dark .ql-editor.ql-blank::before {
-            color: rgba(255, 255, 255, 0.2) !important;
-        }
-        
-        html {
-            scroll-padding-top: 80px;
-        }
-        body {
-          margin: 0;
-          padding: 0;
-        }
-
-        /* ACCESIBILIDAD: respeta la preferencia de movimiento reducido del
-           sistema operativo. El sitio tiene preloader, smooth scroll, scroll
-           reveals y transiciones entre vistas; para alguien con sensibilidad
-           vestibular eso es mareo real. WCAG 2.3.3. */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-            html { scroll-behavior: auto !important; }
-        }
-
-        /* SISTEMA DE BOTONES — una sola fuente de verdad.
-           4 variantes, 3 alturas (56/48/40), un radio (4px), un borde (1px),
-           una tipografia (14/700/mayusculas/0.18em).
-           Antes habia 15 variantes, 11 alturas, 4 radios y 3 grosores de borde. */
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-            border-radius: 4px; border: 1px solid transparent;
-            font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1;
-            text-transform: uppercase; letter-spacing: 0.18em; white-space: nowrap;
-            cursor: pointer; position: relative; overflow: hidden;
-            transition: background-color .4s ease, border-color .4s ease, color .4s ease, transform .15s ease;
-        }
-        .btn:active { transform: translateY(1px); }
-        .btn-block { width: 100%; }
-
-        .btn-primary { height: 56px; padding: 0 38px; background: #C5B358; color: #071828; }
-        .btn-primary:hover { background: #ffffff; }
-
-        .btn-secondary { height: 56px; padding: 0 38px; background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.32); }
-        .btn-secondary:hover { background: #ffffff; color: #071828; border-color: #ffffff; }
-
-        .btn-tertiary { height: 48px; padding: 0 30px; background: rgba(255,255,255,0.05); color: #ffffff; border-color: rgba(255,255,255,0.12); }
-        .btn-tertiary:hover { background: rgba(197,179,88,0.08); border-color: rgba(197,179,88,0.5); }
-
-        /* Modificador de escala, para la accion menor dentro de una tarjeta. */
-        .btn-sm { height: 40px; padding: 0 20px; font-size: 12px; }
-
-        .btn-text { height: 40px; padding: 0; background: transparent; color: #C5B358; font-size: 12px; }
-        .btn-text:hover { color: #ffffff; }
-
-        /* El CTA de la barra de navegacion: la altura de la nav, el resto del sistema. */
-        .btn-nav { height: 48px; padding: 0 24px; background: transparent; color: #C5B358; border-color: rgba(197,179,88,0.5); }
-        .btn-nav:hover { background: #C5B358; color: #071828; }
-
-        .btn .material-symbols-outlined { font-size: 18px; transition: transform .4s ease; }
-        .btn:hover .material-symbols-outlined { transform: translateX(6px); }
-    </style>
-
-
-    <!-- Preconnect a los origenes de imagenes -->
-    <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossorigin>
-    <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com">
+    <!-- Lenis Smooth Scroll CDN (diferido para no bloquear el render inicial) -->
+    <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZF9EQG3LH"></script>
@@ -278,25 +38,17 @@
       // pagina por historial del navegador, asi que GA4 cuenta solo las rutas
       // que navega el router manual de App.tsx.
     </script>
-  <script type="importmap">
-{
-  "imports": {
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.4",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "vite": "https://esm.sh/vite@^7.3.1"
-  }
-}
-</script>
-  <script type="module" crossorigin src="./assets/index-DZEuN-Kr.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D-Ncpkvi.css">
-</head>
+    <script type="module" crossorigin src="./assets/index-CvFiEvCP.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vendor-react-DXKoHMNY.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-firebase-BaNoyfza.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-motion-10YthahN.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DmFWtV9x.css">
+  </head>
   <body class="bg-background-dark text-white font-display antialiased overflow-x-hidden">
     <div id="root"></div>
-    
+
     <!-- HUD Noise Overlay -->
-    <div className="fixed inset-0 z-[9997] pointer-events-none opacity-[0.03] mix-blend-overlay"
+    <div class="fixed inset-0 z-[9997] pointer-events-none opacity-[0.03] mix-blend-overlay"
          style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');">
     </div>
 
