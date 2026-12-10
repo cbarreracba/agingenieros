@@ -209,6 +209,20 @@
           margin: 0;
           padding: 0;
         }
+
+        /* ACCESIBILIDAD: respeta la preferencia de movimiento reducido del
+           sistema operativo. El sitio tiene preloader, smooth scroll, scroll
+           reveals y transiciones entre vistas; para alguien con sensibilidad
+           vestibular eso es mareo real. WCAG 2.3.3. */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            html { scroll-behavior: auto !important; }
+        }
     </style>
   <script type="importmap">
 {

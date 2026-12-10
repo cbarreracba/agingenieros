@@ -75,7 +75,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
                   {areas.map((area, idx) => (
                     <div key={idx} className="group p-4 rounded bg-white/[0.02] border border-white/5 hover:border-accent/30 transition-all">
                       <span aria-hidden="true" className="material-symbols-outlined text-accent text-2xl mb-2">{area.icon}</span>
-                      <h4 className="text-white font-bold text-[10px] uppercase tracking-widest leading-tight">{area.title}</h4>
+                      <h4 className="text-white font-bold text-[12px] uppercase tracking-widest leading-tight">{area.title}</h4>
                     </div>
                   ))}
                 </div>

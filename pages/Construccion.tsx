@@ -96,7 +96,7 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
           <div className="flex justify-center gap-6">
             <button 
               onClick={() => smoothScrollToId('contacto')}
-              className="px-8 py-4 bg-accent text-[#071828] font-bold text-[10px] uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
+              className="px-8 py-4 bg-accent text-[#071828] font-bold text-[12px] uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
             >
               Consultar con el equipo
             </button>
@@ -146,7 +146,7 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
           <div className="flex flex-col items-center">
             <button 
                 onClick={() => onNavigate('contact')}
-                className="px-8 py-4 bg-accent text-[#071828] font-bold text-[10px] md:text-xs uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
+                className="px-8 py-4 bg-accent text-[#071828] font-bold text-[12px] md:text-xs uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
             >
                 Ir al formulario de contacto
             </button>

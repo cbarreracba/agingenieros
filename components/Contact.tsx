@@ -127,7 +127,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
           backgroundSize: '40px 40px' 
         }}></div>
         {!isSection && (
-          <div className="absolute top-44 right-20 text-[10px] font-mono text-accent/20 leading-loose flex flex-col items-end">
+          <div className="absolute top-44 right-20 text-[12px] font-mono text-accent/20 leading-loose flex flex-col items-end">
             <span>REF_COORD: -31.4167 / -64.1833</span>
             <span>SYS_READY: OK</span>
             <span>COMMS_EXT: ACTIVE</span>
@@ -234,7 +234,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
 
             {!isSection && (
               <div className="p-8 border border-white/5 rounded-2xl bg-[#0a1929]/40 backdrop-blur-sm">
-                <h4 className="text-accent text-[10px] font-mono tracking-[0.4em] uppercase mb-4">Ubicación Estratégica</h4>
+                <h4 className="text-accent text-[12px] font-mono tracking-[0.4em] uppercase mb-4">Ubicación Estratégica</h4>
                 <p className="text-white font-light text-lg">
                   Nuestra base operativa centralizada nos permite coordinar proyectos en todo el territorio con despliegue técnico inmediato.
                 </p>
@@ -272,7 +272,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                   >
                     Nombre completo
                   </label>
-                  {errors.nombre && <span id="error-nombre" role="alert" className="text-red-500 text-[10px] mt-1 block font-mono uppercase">{errors.nombre}</span>}
+                  {errors.nombre && <span id="error-nombre" role="alert" className="text-red-500 text-[12px] mt-1 block font-mono uppercase">{errors.nombre}</span>}
                 </div>
                 
                 <div className="relative z-0 w-full group">
@@ -297,7 +297,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                   >
                     Email corporativo
                   </label>
-                  {errors.email && <span id="error-email" role="alert" className="text-red-500 text-[10px] mt-1 block font-mono uppercase">{errors.email}</span>}
+                  {errors.email && <span id="error-email" role="alert" className="text-red-500 text-[12px] mt-1 block font-mono uppercase">{errors.email}</span>}
                 </div>
 
                 <div className="relative z-0 w-full group">
@@ -321,7 +321,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                   >
                     Detalle técnico del proyecto
                   </label>
-                  {errors.mensaje && <span id="error-mensaje" role="alert" className="text-red-500 text-[10px] mt-1 block font-mono uppercase">{errors.mensaje}</span>}
+                  {errors.mensaje && <span id="error-mensaje" role="alert" className="text-red-500 text-[12px] mt-1 block font-mono uppercase">{errors.mensaje}</span>}
                 </div>
 
                 {serverError && (
@@ -353,7 +353,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                 </button>
 
                 {/* Aviso de tratamiento de datos - Ley 25.326 */}
-                <p className="text-gray-400 text-[10px] font-mono leading-relaxed text-center">
+                <p className="text-gray-400 text-[12px] font-mono leading-relaxed text-center">
                   Los datos que nos envíes se usan únicamente para responder tu
                   consulta técnica. No se comparten con terceros ni se utilizan
                   con fines publicitarios.

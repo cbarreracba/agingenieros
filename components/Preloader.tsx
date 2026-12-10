@@ -64,7 +64,7 @@ const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
         {/* Progress Bar Container */}
         <div className="w-64 md:w-80 space-y-4">
           <div className="flex justify-between items-end mb-1">
-            <span className="text-accent font-mono text-[10px] uppercase tracking-[0.3em] animate-pulse">
+            <span className="text-accent font-mono text-[12px] uppercase tracking-[0.3em] animate-pulse">
                {loadingText}
             </span>
           </div>
@@ -82,7 +82,7 @@ const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                  <div key={i} className={`w-1 h-3 rounded-full ${progress > (i+1)*20 ? 'bg-accent/40' : 'bg-white/5'}`}></div>
                ))}
             </div>
-            <span className="text-[8px] font-mono text-white/20 uppercase tracking-widest">Protocolo_Carga_v2.0</span>
+            <span className="text-[12px] font-mono text-white/20 uppercase tracking-widest">Protocolo_Carga_v2.0</span>
           </div>
         </div>
       </div>

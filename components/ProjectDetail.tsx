@@ -88,11 +88,11 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">
                  {project.category}
                </span>
-               <span className="px-4 py-1.5 text-[10px] font-bold tracking-wider text-white border border-white/20 rounded-full uppercase backdrop-blur-md bg-white/5">
+               <span className="px-4 py-1.5 text-[12px] font-bold tracking-wider text-white border border-white/20 rounded-full uppercase backdrop-blur-md bg-white/5">
                  {project.role}
                </span>
                {project.status === 'En curso' && (
-                  <span className="flex items-center gap-2 px-4 py-1.5 text-[10px] font-bold tracking-wider text-green-400 bg-green-900/20 border border-green-500/30 rounded-full uppercase backdrop-blur-md">
+                  <span className="flex items-center gap-2 px-4 py-1.5 text-[12px] font-bold tracking-wider text-green-400 bg-green-900/20 border border-green-500/30 rounded-full uppercase backdrop-blur-md">
                     <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
                     En curso
                   </span>
@@ -139,7 +139,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                   <span className="w-12 h-[1px] bg-accent"></span>
                   Galería de Proyecto
                 </h2>
-                <div className="text-[10px] text-gray-400 font-mono uppercase tracking-widest hidden md:block">
+                <div className="text-[12px] text-gray-400 font-mono uppercase tracking-widest hidden md:block">
                     {project.gallery.length} IMÁGENES
                 </div>
               </div>
@@ -180,7 +180,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                               </p>
                             )}
                             <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                                <span className="inline-flex items-center gap-2 text-white text-[10px] font-bold uppercase tracking-widest border border-white/30 rounded-full px-4 py-2 backdrop-blur-md hover:bg-white hover:text-primary transition-colors">
+                                <span className="inline-flex items-center gap-2 text-white text-[12px] font-bold uppercase tracking-widest border border-white/30 rounded-full px-4 py-2 backdrop-blur-md hover:bg-white hover:text-primary transition-colors">
                                     <span aria-hidden="true" className="material-symbols-outlined text-sm">zoom_in</span>
                                     Ampliar
                                 </span>
@@ -202,7 +202,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                            Galería Extendida
                        </h4>
                        
-                       <p className="text-gray-400 text-[10px] font-mono uppercase tracking-widest leading-relaxed group-hover:text-gray-400 transition-colors">
+                       <p className="text-gray-400 text-[12px] font-mono uppercase tracking-widest leading-relaxed group-hover:text-gray-400 transition-colors">
                              Solicitar más registros.
                        </p>
                     </div>
@@ -229,30 +229,30 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                 
                 <dl className="space-y-8 text-sm font-mono">
                     <div className={`transition-all duration-700 delay-100 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                      <dt className="text-gray-400 uppercase text-[10px] tracking-wider mb-2">Cliente</dt>
+                      <dt className="text-gray-400 uppercase text-[12px] tracking-wider mb-2">Cliente</dt>
                       <dd className="text-white text-base font-medium border-l-2 border-white/10 pl-4 py-1">
                           {project.specs.client || 'Privado'}
                       </dd>
                     </div>
                     
                     <div className={`transition-all duration-700 delay-200 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                      <dt className="text-gray-400 uppercase text-[10px] tracking-wider mb-2">Ubicación</dt>
+                      <dt className="text-gray-400 uppercase text-[12px] tracking-wider mb-2">Ubicación</dt>
                       <dd className="text-white text-base font-medium border-l-2 border-white/10 pl-4 py-1">{project.specs.location}</dd>
                     </div>
 
                     <div className={`transition-all duration-700 delay-300 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                      <dt className="text-gray-400 uppercase text-[10px] tracking-wider mb-2">Año</dt>
+                      <dt className="text-gray-400 uppercase text-[12px] tracking-wider mb-2">Año</dt>
                       <dd className="text-white text-base font-medium border-l-2 border-white/10 pl-4 py-1">{project.specs.year}</dd>
                     </div>
 
                     <div className={`transition-all duration-700 delay-400 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                      <dt className="text-gray-400 uppercase text-[10px] tracking-wider mb-2">Superficie</dt>
+                      <dt className="text-gray-400 uppercase text-[12px] tracking-wider mb-2">Superficie</dt>
                       <dd className="text-white text-base font-medium border-l-2 border-white/10 pl-4 py-1">{project.specs.surface || 'N/A'}</dd>
                     </div>
 
                     {/* Rol with Tooltip */}
                     <div className={`relative group/tooltip transition-all duration-700 delay-500 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                      <dt className="text-accent uppercase text-[10px] tracking-wider mb-2 flex items-center gap-2 cursor-help w-fit">
+                      <dt className="text-accent uppercase text-[12px] tracking-wider mb-2 flex items-center gap-2 cursor-help w-fit">
                           Rol AG+
                           <span aria-hidden="true" className="material-symbols-outlined text-[14px] opacity-70 group-hover/tooltip:opacity-100">info</span>
                       </dt>
@@ -261,7 +261,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                       {/* Styled Tooltip */}
                       <div className="absolute right-0 bottom-full mb-3 w-64 p-5 bg-[#0a1929] border border-accent/40 rounded-lg shadow-[0_10px_40px_rgba(0,0,0,0.5)] opacity-0 translate-y-4 group-hover/tooltip:opacity-100 group-hover/tooltip:translate-y-0 transition-all duration-300 pointer-events-none z-50">
                           <p className="text-xs text-gray-300 normal-case font-sans leading-relaxed">
-                          <strong className="text-accent block mb-2 uppercase tracking-wider text-[10px]">Definición del Servicio:</strong>
+                          <strong className="text-accent block mb-2 uppercase tracking-wider text-[12px]">Definición del Servicio:</strong>
                           Gerenciamiento integral, Dirección de Obra, Consultoría técnica y Ejecución. Adaptamos el rol según la complejidad y necesidades específicas del proyecto.
                           </p>
                           {/* CSS Arrow */}

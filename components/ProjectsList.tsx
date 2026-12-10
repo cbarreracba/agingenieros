@@ -79,12 +79,12 @@ const ProjectCard: React.FC<{ project: Project; index: number; onClick: () => vo
            
            {/* Tags */}
            <div className="flex gap-2 mb-3 transform transition-all duration-500 delay-100 opacity-80 group-hover:opacity-100">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-accent border border-accent/30 bg-accent/10 px-2 py-1 rounded-sm">
+              <span className="text-[12px] font-bold uppercase tracking-wider text-accent border border-accent/30 bg-accent/10 px-2 py-1 rounded-sm">
                 {project.category}
               </span>
               {project.highlighted && (
-                <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-white/20 px-2 py-1 rounded-sm flex items-center gap-1 backdrop-blur-sm">
-                  <span aria-hidden="true" className="material-symbols-outlined text-[10px]">star</span> Destacado
+                <span className="text-[12px] font-bold uppercase tracking-wider text-white bg-white/20 px-2 py-1 rounded-sm flex items-center gap-1 backdrop-blur-sm">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[12px]">star</span> Destacado
                 </span>
               )}
            </div>
@@ -188,19 +188,19 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
             <div className="flex bg-white/5 p-1 rounded-lg border border-white/10 animate-fade-in-up delay-150">
                <button 
                  onClick={() => { setViewTab('trayectoria'); setFilterCategory('TODOS'); setFilterRole('TODOS'); }}
-                 className={`px-4 md:px-6 py-2 rounded-md text-[10px] md:text-xs font-bold tracking-widest transition-all ${viewTab === 'trayectoria' ? 'bg-accent text-primary' : 'text-gray-400 hover:text-white'}`}
+                 className={`px-4 md:px-6 py-2 rounded-md text-[12px] md:text-xs font-bold tracking-widest transition-all ${viewTab === 'trayectoria' ? 'bg-accent text-primary' : 'text-gray-400 hover:text-white'}`}
                >
                  TRAYECTORIA
                </button>
                <button 
                  onClick={() => { setViewTab('actualidad'); setFilterCategory('TODOS'); setFilterRole('TODOS'); }}
-                 className={`px-4 md:px-6 py-2 rounded-md text-[10px] md:text-xs font-bold tracking-widest transition-all ${viewTab === 'actualidad' ? 'bg-accent text-primary' : 'text-gray-400 hover:text-white'}`}
+                 className={`px-4 md:px-6 py-2 rounded-md text-[12px] md:text-xs font-bold tracking-widest transition-all ${viewTab === 'actualidad' ? 'bg-accent text-primary' : 'text-gray-400 hover:text-white'}`}
                >
                  ACTUALIDAD
                </button>
                <button 
                  onClick={() => { setViewTab('todos'); setFilterCategory('TODOS'); setFilterRole('TODOS'); }}
-                 className={`px-4 md:px-6 py-2 rounded-md text-[10px] md:text-xs font-bold tracking-widest transition-all ${viewTab === 'todos' ? 'bg-accent text-primary' : 'text-gray-400 hover:text-white'}`}
+                 className={`px-4 md:px-6 py-2 rounded-md text-[12px] md:text-xs font-bold tracking-widest transition-all ${viewTab === 'todos' ? 'bg-accent text-primary' : 'text-gray-400 hover:text-white'}`}
                >
                  TODOS
                </button>

@@ -102,7 +102,7 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
                     <div className="absolute bottom-6 left-6 right-6 flex items-center justify-center">
                       <button 
                         onClick={() => onPartnerCVSelect?.(partner.cvId)}
-                        className="flex items-center gap-3 px-6 py-2.5 bg-accent text-primary text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-white transition-colors duration-300"
+                        className="flex items-center gap-3 px-6 py-2.5 bg-accent text-primary text-[12px] font-bold uppercase tracking-widest rounded-full hover:bg-white transition-colors duration-300"
                       >
                         <span aria-hidden="true" className="material-symbols-outlined text-base">description</span>
                         Ver CV Profesional
@@ -140,7 +140,7 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
                 
                 <div className="flex-1 flex flex-col items-center md:items-start">
                   <h3 className="text-xl md:text-2xl font-bold text-white mb-2 tracking-tight group-hover:text-accent transition-colors text-center md:text-left">{partner.name}</h3>
-                  <p className="text-accent font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-4 text-center md:text-left">{partner.role}</p>
+                  <p className="text-accent font-mono text-[12px] font-bold uppercase tracking-[0.2em] mb-4 text-center md:text-left">{partner.role}</p>
                   
                   <p className="text-gray-400 text-sm font-light leading-relaxed mb-6 line-clamp-3 text-center md:text-left">
                     {partner.desc}
@@ -152,7 +152,7 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
                       className="group relative px-8 py-4 bg-white/5 border border-white/10 text-white rounded-full overflow-hidden transition-all duration-500 hover:border-accent/50 hover:bg-accent/5 mx-auto md:mx-0"
                     >
                       <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
-                      <span className="relative z-10 text-[10px] font-bold tracking-[0.2em] uppercase flex items-center gap-2">
+                      <span className="relative z-10 text-[12px] font-bold tracking-[0.2em] uppercase flex items-center gap-2">
                         Ver perfil completo <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
                       </span>
                     </button>

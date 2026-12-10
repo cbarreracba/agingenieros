@@ -163,7 +163,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                     <span aria-hidden="true" className="material-symbols-outlined text-accent text-xl">
                       {item.icon}
                     </span>
-                    <span className="text-[0.6rem] font-bold tracking-widest text-white/70 group-hover:text-white whitespace-nowrap uppercase">
+                    <span className="text-[12px] font-bold tracking-widest text-white/70 group-hover:text-white whitespace-nowrap uppercase">
                       {item.text}
                     </span>
                   </div>
@@ -197,7 +197,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                           <span aria-hidden="true" className="material-symbols-outlined text-accent text-lg">
                             {item.icon}
                           </span>
-                          <span className="text-[10px] font-bold tracking-widest text-white/90 whitespace-nowrap uppercase">
+                          <span className="text-[12px] font-bold tracking-widest text-white/90 whitespace-nowrap uppercase">
                             {item.text}
                           </span>
                         </div>

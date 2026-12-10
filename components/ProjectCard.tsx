@@ -101,7 +101,7 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, ind
       {/* Status Badge */}
       {project.status === 'En ejecución' && (
         <div className="absolute top-6 right-6 z-20">
-          <span className="text-[8px] font-black tracking-[0.2em] text-accent bg-[#050e17]/80 backdrop-blur-md border border-accent/30 px-3 py-1.5 rounded-full uppercase shadow-lg">
+          <span className="text-[12px] font-black tracking-[0.2em] text-accent bg-[#050e17]/80 backdrop-blur-md border border-accent/30 px-3 py-1.5 rounded-full uppercase shadow-lg">
             EN EJECUCIÓN
           </span>
         </div>
@@ -119,7 +119,7 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, ind
               className="flex items-center gap-3"
             >
               <div className="w-8 h-[1px] bg-accent"></div>
-              <span className="text-accent text-[10px] uppercase tracking-[0.3em] font-bold">{project.category}</span>
+              <span className="text-accent text-[12px] uppercase tracking-[0.3em] font-bold">{project.category}</span>
             </motion.div>
           </div>
 

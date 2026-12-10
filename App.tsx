@@ -196,8 +196,14 @@ const App: React.FC = () => {
     let lenisInstance: any = null;
     let rafId = 0;
 
+    // Si el sistema pide movimiento reducido, no se engancha el smooth scroll:
+    // Lenis secuestra el scroll nativo y es justo lo que hay que evitar.
+    const prefiereMenosMovimiento =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     // @ts-ignore
-    if (window.Lenis) {
+    if (window.Lenis && !prefiereMenosMovimiento) {
       // @ts-ignore
       const lenis = new window.Lenis({
         duration: 1.2,

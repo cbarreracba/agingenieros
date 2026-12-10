@@ -41,7 +41,7 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
             <ScrollReveal direction="left">
               <div className="flex items-center gap-3 mb-4">
                 <div className="h-[2px] w-12 bg-accent shadow-[0_0_15px_rgba(197,179,88,0.6)]"></div>
-                <span className="text-accent text-[10px] font-black tracking-[0.3em] uppercase">Ecosistema AG+</span>
+                <span className="text-accent text-[12px] font-black tracking-[0.3em] uppercase">Ecosistema AG+</span>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
@@ -57,7 +57,7 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
           </div>
           
           <ScrollReveal delay={0.6} direction="right">
-             <div className="flex items-center gap-4 text-accent/60 text-[10px] font-bold tracking-widest uppercase mb-2">
+             <div className="flex items-center gap-4 text-accent/60 text-[12px] font-bold tracking-widest uppercase mb-2">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
@@ -90,13 +90,13 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
                   <div className="md:w-3/5 p-8 flex flex-col justify-between relative">
                     {/* Status Badge */}
                     <div className="absolute top-4 right-6 flex items-center gap-2">
-                       <span className="text-[9px] font-black tracking-tighter text-accent bg-accent/10 border border-accent/20 px-2 py-0.5 rounded-full uppercase">
+                       <span className="text-[12px] font-black tracking-tighter text-accent bg-accent/10 border border-accent/20 px-2 py-0.5 rounded-full uppercase">
                          {project.status}
                        </span>
                     </div>
 
                     <div>
-                      <p className="text-accent text-[9px] font-bold tracking-[0.2em] uppercase mb-2 opacity-70 group-hover:opacity-100 transition-opacity">
+                      <p className="text-accent text-[12px] font-bold tracking-[0.2em] uppercase mb-2 opacity-70 group-hover:opacity-100 transition-opacity">
                         {project.role}
                       </p>
                       <h3 className="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors">
@@ -109,16 +109,16 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
 
                     <div className="flex flex-wrap gap-4 pt-4 border-t border-white/5">
                       <div className="flex flex-col">
-                        <span className="text-[8px] text-gray-400 uppercase tracking-widest mb-1">Ubicación</span>
-                        <span className="text-[10px] text-gray-300 font-bold">{project.specs.location}</span>
+                        <span className="text-[12px] text-gray-400 uppercase tracking-widest mb-1">Ubicación</span>
+                        <span className="text-[12px] text-gray-300 font-bold">{project.specs.location}</span>
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-[8px] text-gray-400 uppercase tracking-widest mb-1">Cliente</span>
-                        <span className="text-[10px] text-gray-300 font-bold">{project.specs.client}</span>
+                        <span className="text-[12px] text-gray-400 uppercase tracking-widest mb-1">Cliente</span>
+                        <span className="text-[12px] text-gray-300 font-bold">{project.specs.client}</span>
                       </div>
                     </div>
 
-                    <div className="mt-6 flex items-center gap-2 text-white/40 text-[10px] font-bold tracking-widest uppercase group-hover:text-accent transition-colors cursor-pointer">
+                    <div className="mt-6 flex items-center gap-2 text-white/40 text-[12px] font-bold tracking-widest uppercase group-hover:text-accent transition-colors cursor-pointer">
                        VER SEGUIMIENTO <span aria-hidden="true" className="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">arrow_forward</span>
                     </div>
                   </div>

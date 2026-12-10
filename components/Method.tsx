@@ -186,7 +186,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
               {/* Vertical Dot/Icon */}
               <div className="relative z-10 flex-shrink-0">
                 <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[#0a1929] border border-white/10 flex items-center justify-center group relative overflow-hidden">
-                  <span className="absolute -top-2 -right-2 text-[10px] font-mono text-accent/40">{step.id}</span>
+                  <span className="absolute -top-2 -right-2 text-[12px] font-mono text-accent/40">{step.id}</span>
                   <span aria-hidden="true" className="material-symbols-outlined text-3xl md:text-4xl text-accent relative z-10">{step.icon}</span>
                   <motion.div 
                     animate={{ scale: [1, 1.2, 1] }}
@@ -208,7 +208,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
                 {/* Tech Details Decor */}
                 <div className="mt-8 flex items-center gap-4">
                   <div className="h-px w-12 bg-accent/20"></div>
-                  <span className="text-[10px] font-mono text-accent/40 uppercase tracking-[0.3em]">Hito_Operativo_{step.id}</span>
+                  <span className="text-[12px] font-mono text-accent/40 uppercase tracking-[0.3em]">Hito_Operativo_{step.id}</span>
                 </div>
               </div>
             </motion.div>

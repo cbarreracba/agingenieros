@@ -35,11 +35,11 @@ const PartnerCVBox: React.FC<PartnerCVBoxProps> = ({ partner, index, onNavigate,
         </div>
         <div>
           <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight group-hover:text-accent transition-colors">{partner.name}</h3>
-          <p className="text-accent font-mono text-[10px] font-bold uppercase tracking-[0.2em] mb-2">{partner.role}</p>
-          <p className="text-gray-400 text-[10px] uppercase tracking-tighter mb-4">{partner.title}</p>
+          <p className="text-accent font-mono text-[12px] font-bold uppercase tracking-[0.2em] mb-2">{partner.role}</p>
+          <p className="text-gray-400 text-[12px] uppercase tracking-tighter mb-4">{partner.title}</p>
           
           <div className="flex flex-wrap gap-2">
-            <button onClick={() => onNavigate('contact')} className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded text-[10px] font-bold text-white hover:bg-accent hover:text-[#071828] transition-all group/btn">
+            <button onClick={() => onNavigate('contact')} className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded text-[12px] font-bold text-white hover:bg-accent hover:text-[#071828] transition-all group/btn">
                 <span aria-hidden="true" className="material-symbols-outlined text-sm">mail</span>
                 Contactar
             </button>
@@ -48,7 +48,7 @@ const PartnerCVBox: React.FC<PartnerCVBoxProps> = ({ partner, index, onNavigate,
                 const id = partner.name.toLowerCase().includes('ariel') ? 'ariel' : 'gabriel';
                 onPartnerCVSelect?.(id);
               }} 
-              className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 border border-accent/20 rounded text-[10px] font-bold text-accent hover:bg-accent hover:text-[#071828] transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 border border-accent/20 rounded text-[12px] font-bold text-accent hover:bg-accent hover:text-[#071828] transition-all"
             >
                 <span aria-hidden="true" className="material-symbols-outlined text-sm">description</span>
                 Ver CV Profesional
@@ -63,8 +63,8 @@ const PartnerCVBox: React.FC<PartnerCVBoxProps> = ({ partner, index, onNavigate,
         </p>
         
         <div>
-          <h4 className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
-              <span aria-hidden="true" className="material-symbols-outlined text-[10px]">school</span> Formación Clave
+          <h4 className="text-[12px] font-bold text-white/40 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+              <span aria-hidden="true" className="material-symbols-outlined text-[12px]">school</span> Formación Clave
           </h4>
           <ul className="space-y-3 border-l-2 border-accent/20 pl-4">
              {partner.education.map((edu, j) => (

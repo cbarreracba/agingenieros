@@ -50,7 +50,7 @@ const Trust: React.FC = () => {
               <p className="text-accent font-mono text-xs uppercase tracking-[0.3em] font-bold">{stat.label}</p>
               <div className="flex items-baseline justify-center gap-1">
                 <span className="text-4xl md:text-6xl font-bold text-white tracking-tighter">{stat.value}</span>
-                <span className="text-[10px] text-gray-400 font-mono tracking-widest">{stat.suffix}</span>
+                <span className="text-[12px] text-gray-400 font-mono tracking-widest">{stat.suffix}</span>
               </div>
               <div className="h-[1px] w-8 bg-accent/20 mx-auto mt-4"></div>
             </div>

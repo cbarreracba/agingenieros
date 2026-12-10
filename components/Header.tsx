@@ -81,7 +81,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
         <nav className="hidden lg:flex items-center gap-8">
           <button
             onClick={() => handleNavClick('home')}
-            className={`text-xs font-bold uppercase tracking-[0.2em] transition-colors py-2 ${
+            className={`text-xs font-bold uppercase tracking-[0.2em] transition-colors py-3 ${
               currentView === 'home' ? 'text-accent' : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -95,7 +95,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             onMouseLeave={handleMouseLeave}
           >
             <button
-              className={`flex items-center gap-1 text-xs font-bold uppercase tracking-[0.2em] transition-colors py-2 ${
+              className={`flex items-center gap-1 text-xs font-bold uppercase tracking-[0.2em] transition-colors py-3 ${
                 isViewInBusiness ? 'text-accent' : 'text-gray-300 hover:text-white'
               }`}
             >
@@ -122,7 +122,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                   <span aria-hidden="true" className={`material-symbols-outlined text-xl group-hover/item:scale-110 transition-transform ${currentView === unit.view ? 'text-accent' : 'text-gray-400'}`}>
                     {unit.icon}
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-widest">{unit.name}</span>
+                  <span className="text-[12px] font-bold uppercase tracking-widest">{unit.name}</span>
                 </button>
               ))}
             </div>
@@ -135,7 +135,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             onMouseLeave={handleMouseLeave}
           >
             <button
-              className={`flex items-center gap-1 text-xs font-bold uppercase tracking-[0.2em] transition-colors py-2 ${
+              className={`flex items-center gap-1 text-xs font-bold uppercase tracking-[0.2em] transition-colors py-3 ${
                 isViewInCompany ? 'text-accent' : 'text-gray-300 hover:text-white'
               }`}
             >
@@ -158,7 +158,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                     currentView === link.view ? 'text-accent' : 'text-gray-300'
                   }`}
                 >
-                  <span className="text-[10px] font-bold uppercase tracking-widest">{link.name}</span>
+                  <span className="text-[12px] font-bold uppercase tracking-widest">{link.name}</span>
                 </button>
               ))}
             </div>
@@ -166,7 +166,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
 
           <button
             onClick={() => handleNavClick('projects-list')}
-            className={`text-xs font-bold uppercase tracking-[0.2em] transition-colors py-2 ${
+            className={`text-xs font-bold uppercase tracking-[0.2em] transition-colors py-3 ${
               currentView === 'projects-list' ? 'text-accent' : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -175,7 +175,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
 
           <button
             onClick={() => handleNavClick('contact')}
-            className={`text-xs font-bold uppercase tracking-[0.2em] transition-colors py-2 ${
+            className={`text-xs font-bold uppercase tracking-[0.2em] transition-colors py-3 ${
               currentView === 'contact' ? 'text-accent' : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -187,7 +187,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
         <div className="hidden md:flex items-center">
           <button 
             onClick={() => handleNavClick('contact')}
-            className="group flex items-center gap-3 px-6 py-3 rounded border border-accent/40 text-accent text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-accent hover:text-primary transition-all duration-500 shadow-xl"
+            className="group flex items-center gap-3 px-6 py-3.5 rounded border border-accent/40 text-accent text-sm font-bold uppercase tracking-[0.2em] hover:bg-accent hover:text-primary transition-all duration-500 shadow-xl"
           >
             <span>Consultar Proyecto</span>
             <span aria-hidden="true" className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform duration-500">
@@ -214,7 +214,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
           <button onClick={() => handleNavClick('home')} className="text-2xl font-bold uppercase tracking-widest text-accent text-left">Inicio</button>
           
           <div className="space-y-4">
-            <p className="text-accent text-[10px] font-bold uppercase tracking-widest opacity-60">Áreas de Negocio</p>
+            <p className="text-accent text-[12px] font-bold uppercase tracking-widest opacity-60">Áreas de Negocio</p>
             {businessUnits.map((unit) => (
               <button 
                 key={unit.view} 
@@ -228,7 +228,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
           </div>
 
           <div className="space-y-4">
-            <p className="text-accent text-[10px] font-bold uppercase tracking-widest opacity-60">La Empresa</p>
+            <p className="text-accent text-[12px] font-bold uppercase tracking-widest opacity-60">La Empresa</p>
             {companyLinks.map((link) => (
               <button 
                 key={link.view} 
