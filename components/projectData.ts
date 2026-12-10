@@ -53,19 +53,62 @@ export const getBasePath = () => {
 };
 
 // Image Optimization Utilities
+const PALACIO_LOCAL_WEBP = '/assets/images/palacio-libertad-1200.webp';
+
+export const sanitizeProjectImages = (project: Project): Project => {
+  const isPalacio = /palacio|cck/i.test(`${project.id} ${project.slug} ${project.title}`);
+  if (!isPalacio) return project;
+
+  const replaceIfBase64 = (url?: string) =>
+    url && url.startsWith('data:image/') ? PALACIO_LOCAL_WEBP : url || '';
+
+  return {
+    ...project,
+    image: replaceIfBase64(project.image),
+    gallery: Array.isArray(project.gallery)
+      ? project.gallery.map(item => ({
+          ...item,
+          url: replaceIfBase64(item.url),
+        }))
+      : [],
+  };
+};
+
 export const getOptimizedImage = (url: string, width: number = 1200) => {
   if (!url) return '';
+  if (url.includes('palacio-libertad-')) {
+    const targetW = width <= 640 ? 640 : width <= 960 ? 960 : 1200;
+    return `/assets/images/palacio-libertad-${targetW}.webp`;
+  }
   if (url.includes('googleusercontent.com') && !url.includes('=')) {
-     return `${url}=w${width}-q85-rw`; 
+    return `${url}=w${width}-q85-rw`;
+  }
+  if (url.includes('images.unsplash.com')) {
+    if (/[?&]w=\d+/.test(url)) {
+      return url.replace(/([?&]w=)\d+/, `$1${width}`);
+    }
+    return `${url}${url.includes('?') ? '&' : '?'}w=${width}`;
   }
   return url;
 };
 
 export const generateSrcSet = (url: string) => {
-   if (!url || !url.includes('googleusercontent.com') || url.includes('=')) return undefined;
-   const widths = [640, 750, 828, 1080, 1200, 1920]; 
-   const isWebP = true; // We want to force webp on srcset as well
-   return widths.map(w => `${url}=w${w}-q85-rw ${w}w`).join(', ');
+  if (!url) return undefined;
+  if (url.includes('palacio-libertad-')) {
+    return [640, 960, 1200]
+      .map(w => `/assets/images/palacio-libertad-${w}.webp ${w}w`)
+      .join(', ');
+  }
+  if (url.includes('googleusercontent.com') && !url.includes('=')) {
+    const widths = [640, 750, 828, 1080, 1200, 1920];
+    return widths.map(w => `${url}=w${w}-q85-rw ${w}w`).join(', ');
+  }
+  if (url.includes('images.unsplash.com')) {
+    return [480, 800, 1200]
+      .map(w => `${getOptimizedImage(url, w)} ${w}w`)
+      .join(', ');
+  }
+  return undefined;
 };
 
 // Datos iniciales de respaldo (Fallback)
@@ -80,8 +123,8 @@ export const initialProjects: Project[] = [
     status: "Finalizado",
     description: "La obra de arquitectura más importante de la República Argentina.",
     fullDescription: "Obra de arquitectura más importante de la república Argentina, catalogada por la revista National Geographics entre los cinco mejores centro de convenciones del mundo. La obra consta de 116000 m2. El proyecto proponía la restauración, reciclaje y puesta en valor de un edificio histórico, por un lado; y la incorporación de nuevos elementos arquitectónicos, por otro. Así, la intervención sobre el edificio se dividió en dos partes: el Área Histórica o Ceremonial, sobre la calle Sarmiento, que recibió los procesos de restauración al igual que la fachada; y el Área Industrial, sobre Avenida Corrientes, que es objeto de múltiples transformaciones en su interior con el propósito de albergar amplias salas de música y exposiciones dotadas de la más alta tecnología. Siendo junto al teatro Colón dos iconos de la arquitectura argentina y mundial.",
-    image: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&q=80&w=1200",
-    gallery: [{ url: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&q=80&w=1200", caption: "Vista exterior - Palacio Libertad" }],
+    image: PALACIO_LOCAL_WEBP,
+    gallery: [{ url: PALACIO_LOCAL_WEBP, caption: "Vista exterior - Palacio Libertad" }],
     challenge: "",
     approach: "",
     specs: {
@@ -358,7 +401,7 @@ export const getLocalProjects = (): Project[] => {
     if (stored) {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed)) {
-        return parsed.filter(p => !p.deleted).sort((a, b) => (a.order || 0) - (b.order || 0));
+        return parsed.filter(p => !p.deleted).map(sanitizeProjectImages).sort((a, b) => (a.order || 0) - (b.order || 0));
       }
     }
   } catch (e) {
@@ -385,7 +428,7 @@ export const getProjects = async (forceRefresh = false): Promise<Project[]> => {
     dbProjects.forEach(p => projectMap.set(p.id, p));
     
     // 3. Convert back to array and filter out deleted ones
-    const allProjects = Array.from(projectMap.values()).filter(p => !p.deleted);
+    const allProjects = Array.from(projectMap.values()).filter(p => !p.deleted).map(sanitizeProjectImages);
     
     return allProjects.sort((a, b) => {
         // Actualidad projects first, then by order
