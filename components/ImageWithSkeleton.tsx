@@ -18,7 +18,7 @@ const ImageWithSkeleton: React.FC<ImageWithSkeletonProps> = ({
       {/* Skeleton Pulse Animation - Visible until loaded */}
       {!isLoaded && (
         <div className="absolute inset-0 z-0 animate-pulse bg-white/5 flex items-center justify-center">
-            <span className="material-symbols-outlined text-white/20 text-4xl animate-bounce-slow">image</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-white/20 text-4xl animate-bounce-slow">image</span>
         </div>
       )}
       

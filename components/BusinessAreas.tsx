@@ -51,7 +51,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
               </span>
               <div className="relative z-10">
                 <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-8 group-hover:scale-110 transition-transform duration-500 border border-accent/20">
-                  <span className="material-symbols-outlined text-4xl">engineering</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-4xl">engineering</span>
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-accent transition-colors duration-300 uppercase tracking-tight">
                   Gerenciamiento y Consultoría
@@ -61,7 +61,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
                 </p>
                 <div className="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-[0.2em] opacity-60 group-hover:opacity-100 transition-opacity">
                   <span>Ver Landing</span>
-                  <span className="material-symbols-outlined text-lg translate-x-0 group-hover:translate-x-2 transition-transform duration-500">
+                  <span aria-hidden="true" className="material-symbols-outlined text-lg translate-x-0 group-hover:translate-x-2 transition-transform duration-500">
                     arrow_forward
                   </span>
                 </div>
@@ -86,7 +86,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
               </span>
               <div className="relative z-10">
                 <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-8 group-hover:scale-110 transition-transform duration-500 border border-accent/20">
-                  <span className="material-symbols-outlined text-4xl">apartment</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-4xl">apartment</span>
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-accent transition-colors duration-300 uppercase tracking-tight">
                   Desarrollos Inmobiliarios
@@ -96,7 +96,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
                 </p>
                 <div className="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-[0.2em] opacity-60 group-hover:opacity-100 transition-opacity">
                   <span>Ver Landing</span>
-                  <span className="material-symbols-outlined text-lg translate-x-0 group-hover:translate-x-2 transition-transform duration-500">
+                  <span aria-hidden="true" className="material-symbols-outlined text-lg translate-x-0 group-hover:translate-x-2 transition-transform duration-500">
                     arrow_forward
                   </span>
                 </div>
@@ -121,7 +121,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
               </span>
               <div className="relative z-10">
                 <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-8 group-hover:scale-110 transition-transform duration-500 border border-accent/20">
-                  <span className="material-symbols-outlined text-4xl">construction</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-4xl">construction</span>
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-accent transition-colors duration-300 uppercase tracking-tight">
                   Obras y Construcción
@@ -131,7 +131,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
                 </p>
                 <div className="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-[0.2em] opacity-60 group-hover:opacity-100 transition-opacity">
                   <span>Ver Landing</span>
-                  <span className="material-symbols-outlined text-lg translate-x-0 group-hover:translate-x-2 transition-transform duration-500">
+                  <span aria-hidden="true" className="material-symbols-outlined text-lg translate-x-0 group-hover:translate-x-2 transition-transform duration-500">
                     arrow_forward
                   </span>
                 </div>

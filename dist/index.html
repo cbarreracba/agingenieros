@@ -1,33 +1,17 @@
 <!DOCTYPE html>
-<html lang="es" class="dark scroll-smooth">
+<html lang="es-AR" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AG+ Ingenieros Asociados | Consultoría y Gerenciamiento de Obras</title>
+    <title>AG+ Ingenieros Asociados | Gerenciamiento y consultoría de obras</title>
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="AG+ Ingenieros Asociados. Consultoría integral, ingeniería de detalle y gerenciamiento de obras para infraestructura de alto impacto. Transformamos visión en infraestructura.">
-    <meta name="keywords" content="ingeniería, construcción, gerenciamiento de obras, consultoría, infraestructura, Argentina, Córdoba, ingeniería de detalle, auditoría de obras, LEED">
+    <!-- SEO: title, description, canonical y Open Graph los gobierna
+         components/SEO.tsx por ruta (react-helmet-async). No agregar metas
+         de SEO acá: quedarían duplicadas y pisarían el canonical por ruta. -->
     <meta name="author" content="Agencia 360">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://agmas.com.ar/">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://agplus.com.ar/">
-    <meta property="og:title" content="AG+ Ingenieros Asociados | Consultoría y Gerenciamiento de Obras">
-    <meta property="og:description" content="Consultoría integral, ingeniería de detalle y gerenciamiento de obras para infraestructura de alto impacto.">
-    <meta property="og:image" content="https://lh3.googleusercontent.com/aida-public/AB6AXuBLFoTNKfMT6jGQgN91wPMz8T_fNvjJd_NoClIfW02qQiJl2JB4en-d3dUc0LV4x8i8Lw3GVY3dlxLvGFzoe7B4zS_D3Pmwf1M4DJFiupz2WxzOYCgOrB6VQG72jH5ioCHY1rX7w2auim3WugPa8RtJxkI_rATGjOP_Jjr_M1_jdbstOtokCRR3oqHCTffHOh_EjYt3r8cFaybjq5dWDYVY32ny3i2NguHFExPr7QlaeCpq0nvUzKsEebndaOVoSbe9Nzgg_KNNl14">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://agplus.com.ar/">
-    <meta name="twitter:title" content="AG+ Ingenieros Asociados | Consultoría y Gerenciamiento de Obras">
-    <meta name="twitter:description" content="Consultoría integral, ingeniería de detalle y gerenciamiento de obras para infraestructura de alto impacto.">
-    <meta name="twitter:image" content="https://lh3.googleusercontent.com/aida-public/AB6AXuBLFoTNKfMT6jGQgN91wPMz8T_fNvjJd_NoClIfW02qQiJl2JB4en-d3dUc0LV4x8i8Lw3GVY3dlxLvGFzoe7B4zS_D3Pmwf1M4DJFiupz2WxzOYCgOrB6VQG72jH5ioCHY1rX7w2auim3WugPa8RtJxkI_rATGjOP_Jjr_M1_jdbstOtokCRR3oqHCTffHOh_EjYt3r8cFaybjq5dWDYVY32ny3i2NguHFExPr7QlaeCpq0nvUzKsEebndaOVoSbe9Nzgg_KNNl14">
 
     <meta name="theme-color" content="#0a1929">
 
@@ -72,7 +56,7 @@
               'progress-expand': 'expandWidth 1.5s ease-out forwards',
               'zoom-slow': 'zoomSlow 20s linear infinite alternate',
               'reveal': 'reveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards',
-              'luxury-enter': 'luxuryEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'luxury-enter': 'luxuryEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
               'luxury-exit': 'luxuryExit 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards',
               'spin-slow': 'spin 8s linear infinite',
             },
@@ -227,6 +211,22 @@
         }
     </style>
 
+
+    <!-- Preconnect a los origenes de imagenes -->
+    <link rel="preconnect" href="https://firebasestorage.googleapis.com" crossorigin>
+    <link rel="dns-prefetch" href="https://firebasestorage.googleapis.com">
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZF9EQG3LH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-NZF9EQG3LH');
+      // La medicion mejorada del flujo esta activada e incluye los cambios de
+      // pagina por historial del navegador, asi que GA4 cuenta solo las rutas
+      // que navega el router manual de App.tsx.
+    </script>
   <script type="importmap">
 {
   "imports": {
@@ -238,7 +238,7 @@
   }
 }
 </script>
-  <script type="module" crossorigin src="./assets/index-CE6Kfp3a.js"></script>
+  <script type="module" crossorigin src="./assets/index-DwA2i1lV.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-D-Ncpkvi.css">
 </head>
   <body class="bg-background-dark text-white font-display antialiased overflow-x-hidden">
@@ -248,6 +248,6 @@
     <div className="fixed inset-0 z-[9997] pointer-events-none opacity-[0.03] mix-blend-overlay"
          style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');">
     </div>
-
+
   </body>
 </html>

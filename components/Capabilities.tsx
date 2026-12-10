@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import SEO from './SEO';
 
 interface CapabilitiesProps {
   isSection?: boolean;
@@ -63,7 +62,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
       id: '06',
       title: 'Trayectoria en proyectos de gran escala',
       icon: 'domain',
-      desc: 'Expertice consolidado en grandes obras de Ingeniería y Arquitectura.'
+      desc: 'Experiencia consolidada en grandes obras de Ingeniería y Arquitectura.'
     }
   ];
 
@@ -102,7 +101,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
       id: '06',
       title: 'Trayectoria en proyectos de gran escala',
       icon: 'domain',
-      desc: 'Expertice consolidado en grandes obras de Ingeniería y Arquitectura.'
+      desc: 'Experiencia consolidada en grandes obras de Ingeniería y Arquitectura.'
     }
   ];
 
@@ -114,12 +113,6 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
       ref={sectionRef} 
       className={`relative z-30 transition-colors duration-1000 ${isSection ? 'py-24' : 'pt-44 pb-32 min-h-screen'} bg-[#050e17] overflow-hidden`}
     >
-      {!isSection && (
-        <SEO 
-          title="Nuestras Capacidades" 
-          description="Gerenciamiento de obra, Consultoría técnica y Gestión económica financiera de proyectos de arquitectura e ingeniería."
-        />
-      )}
       {/* Background Decor */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
         <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_20%_30%,_rgba(197,179,88,0.08)_0%,_transparent_50%)]"></div>
@@ -168,7 +161,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
 
               <div className={`relative z-10 ${isSection ? 'space-y-4' : 'space-y-6'}`}>
                 <div className={`${isSection ? 'w-12 h-12' : 'w-14 h-14'} flex items-center justify-center rounded-xl bg-accent/5 border border-accent/20 group-hover:bg-accent group-hover:text-primary transition-all duration-500`}>
-                  <span className={`${isSection ? 'text-xl' : 'text-2xl'} material-symbols-outlined group-hover:rotate-[360deg] transition-transform duration-1000`} aria-label={service.title}>
+                  <span aria-hidden="true" className={`${isSection ? 'text-xl' : 'text-2xl'} material-symbols-outlined group-hover:rotate-[360deg] transition-transform duration-1000`} aria-label={service.title}>
                     {service.icon}
                   </span>
                 </div>
@@ -196,13 +189,13 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
               >
                 <span className="text-accent text-[10px] uppercase tracking-[0.5em] group-hover:text-white transition-colors">Explorar propuesta profesional completa</span>
                 <div className="w-12 h-12 rounded-full border border-accent/30 flex items-center justify-center group-hover:bg-accent group-hover:text-primary transition-all duration-700">
-                  <span className="material-symbols-outlined">arrow_forward</span>
+                  <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>
                 </div>
               </button>
             </div>
           )}
           <div className="inline-block p-1 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent w-full max-w-lg mb-12"></div>
-          <p className="text-gray-500 font-light italic text-xl max-w-2xl mx-auto uppercase tracking-tighter">
+          <p className="text-gray-400 font-light italic text-xl max-w-2xl mx-auto uppercase tracking-tighter">
             AG+ // Estructura, método y capacidad de control técnico integral.
           </p>
         </div>

@@ -95,7 +95,7 @@ const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll, filterC
             >
               <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
               <span className="relative z-10 text-[11px] font-bold tracking-[0.3em] uppercase flex items-center gap-3">
-                Ver toda la trayectoria <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                Ver toda la trayectoria <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
               </span>
             </button>
           </div>

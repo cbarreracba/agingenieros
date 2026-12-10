@@ -1,0 +1,9 @@
+# agmas.com.ar - AG+ Ingenieros Asociados
+User-agent: *
+Allow: /
+
+Disallow: /admin
+Disallow: /cv/
+Disallow: /brochure
+
+Sitemap: https://agmas.com.ar/sitemap.xml

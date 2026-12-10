@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://agmas.com.ar/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://agmas.com.ar/gerenciamiento</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://agmas.com.ar/desarrollos</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://agmas.com.ar/construccion</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://agmas.com.ar/capacidades</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/nosotros</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/metodo</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/socios</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/contacto</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+</urlset>

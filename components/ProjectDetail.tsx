@@ -1,7 +1,6 @@
 import { resetScroll } from '../utils/scroll';
 import React, { useEffect, useState, useRef } from 'react';
 import { Project, getOptimizedImage, generateSrcSet } from './projectData';
-import SEO from './SEO';
 import ImageWithSkeleton from './ImageWithSkeleton';
 import FsLightbox from 'fslightbox-react';
 
@@ -51,13 +50,6 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
 
   return (
     <article className="min-h-screen bg-primary relative z-40 animate-fade-in">
-      <SEO 
-        title={project.title}
-        description={project.description}
-        image={project.image}
-        url={`https://agingenieros.com.ar/proyecto/${project.slug}`}
-        type="article"
-      />
       <FsLightbox
         toggler={lightboxToggler}
         sources={project.gallery.map(img => getOptimizedImage(img.url, 1600))}
@@ -74,7 +66,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
             onClick={onBack}
             className="group flex items-center gap-3 px-5 py-2.5 rounded-full bg-black/40 backdrop-blur-xl border border-white/10 text-white hover:bg-accent hover:text-primary hover:border-accent transition-all duration-500 ease-luxury shadow-2xl"
           >
-            <span className="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform duration-300">arrow_back</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform duration-300">arrow_back</span>
             <span className="text-xs font-bold tracking-[0.2em] uppercase">Volver</span>
           </button>
         </div>
@@ -147,7 +139,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                   <span className="w-12 h-[1px] bg-accent"></span>
                   Galería de Proyecto
                 </h2>
-                <div className="text-[10px] text-gray-500 font-mono uppercase tracking-widest hidden md:block">
+                <div className="text-[10px] text-gray-400 font-mono uppercase tracking-widest hidden md:block">
                     {project.gallery.length} IMÁGENES
                 </div>
               </div>
@@ -189,7 +181,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                             )}
                             <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
                                 <span className="inline-flex items-center gap-2 text-white text-[10px] font-bold uppercase tracking-widest border border-white/30 rounded-full px-4 py-2 backdrop-blur-md hover:bg-white hover:text-primary transition-colors">
-                                    <span className="material-symbols-outlined text-sm">zoom_in</span>
+                                    <span aria-hidden="true" className="material-symbols-outlined text-sm">zoom_in</span>
                                     Ampliar
                                 </span>
                             </div>
@@ -201,7 +193,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                  {project.gallery.length === 1 && (
                     <div className="md:col-span-1 relative aspect-video bg-surface-dark/40 border border-white/5 rounded-xl flex flex-col items-center justify-center p-6 text-center group hover:border-accent/30 hover:bg-surface-dark/60 transition-all duration-500 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
                        <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4 transition-all duration-500 group-hover:scale-110 shadow-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-primary">
-                          <span className="material-symbols-outlined text-xl">
+                          <span aria-hidden="true" className="material-symbols-outlined text-xl">
                             add_photo_alternate
                           </span>
                        </div>
@@ -210,7 +202,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                            Galería Extendida
                        </h4>
                        
-                       <p className="text-gray-500 text-[10px] font-mono uppercase tracking-widest leading-relaxed group-hover:text-gray-400 transition-colors">
+                       <p className="text-gray-400 text-[10px] font-mono uppercase tracking-widest leading-relaxed group-hover:text-gray-400 transition-colors">
                              Solicitar más registros.
                        </p>
                     </div>
@@ -231,30 +223,30 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
             >
                 <div className="bg-[#050e17]/60 backdrop-blur-xl border border-white/10 rounded-xl p-8 shadow-2xl hover:border-white/20 transition-colors duration-500">
                 <div className="flex items-center gap-3 mb-8 pb-6 border-b border-white/10">
-                    <span className="material-symbols-outlined text-accent text-xl">description</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-accent text-xl">description</span>
                     <h3 className="text-sm font-bold text-white uppercase tracking-widest">Ficha Técnica</h3>
                 </div>
                 
                 <dl className="space-y-8 text-sm font-mono">
                     <div className={`transition-all duration-700 delay-100 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                      <dt className="text-gray-500 uppercase text-[10px] tracking-wider mb-2">Cliente</dt>
+                      <dt className="text-gray-400 uppercase text-[10px] tracking-wider mb-2">Cliente</dt>
                       <dd className="text-white text-base font-medium border-l-2 border-white/10 pl-4 py-1">
                           {project.specs.client || 'Privado'}
                       </dd>
                     </div>
                     
                     <div className={`transition-all duration-700 delay-200 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                      <dt className="text-gray-500 uppercase text-[10px] tracking-wider mb-2">Ubicación</dt>
+                      <dt className="text-gray-400 uppercase text-[10px] tracking-wider mb-2">Ubicación</dt>
                       <dd className="text-white text-base font-medium border-l-2 border-white/10 pl-4 py-1">{project.specs.location}</dd>
                     </div>
 
                     <div className={`transition-all duration-700 delay-300 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                      <dt className="text-gray-500 uppercase text-[10px] tracking-wider mb-2">Año</dt>
+                      <dt className="text-gray-400 uppercase text-[10px] tracking-wider mb-2">Año</dt>
                       <dd className="text-white text-base font-medium border-l-2 border-white/10 pl-4 py-1">{project.specs.year}</dd>
                     </div>
 
                     <div className={`transition-all duration-700 delay-400 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
-                      <dt className="text-gray-500 uppercase text-[10px] tracking-wider mb-2">Superficie</dt>
+                      <dt className="text-gray-400 uppercase text-[10px] tracking-wider mb-2">Superficie</dt>
                       <dd className="text-white text-base font-medium border-l-2 border-white/10 pl-4 py-1">{project.specs.surface || 'N/A'}</dd>
                     </div>
 
@@ -262,7 +254,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                     <div className={`relative group/tooltip transition-all duration-700 delay-500 ${specsVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`}>
                       <dt className="text-accent uppercase text-[10px] tracking-wider mb-2 flex items-center gap-2 cursor-help w-fit">
                           Rol AG+
-                          <span className="material-symbols-outlined text-[14px] opacity-70 group-hover/tooltip:opacity-100">info</span>
+                          <span aria-hidden="true" className="material-symbols-outlined text-[14px] opacity-70 group-hover/tooltip:opacity-100">info</span>
                       </dt>
                       <dd className="text-white text-base font-bold border-l-2 border-accent pl-4 py-1">{project.role}</dd>
                       
@@ -291,7 +283,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
              <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-500/5 rounded-full blur-[80px] -ml-20 -mb-20"></div>
              
              <div className="relative z-10">
-                <span className="material-symbols-outlined text-5xl text-white/20 mb-6 group-hover:text-accent transition-colors duration-500">handshake</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-5xl text-white/20 mb-6 group-hover:text-accent transition-colors duration-500">handshake</span>
                 <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight uppercase">¿Proyectos de alta complejidad?</h2>
                 <p className="text-gray-400 max-w-2xl mx-auto mb-12 text-lg font-light leading-relaxed">
                   Podemos acompañarte desde la gestión, la dirección técnica o la consultoría, aplicando nuestro método probado para asegurar resultados predecibles.
@@ -302,7 +294,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                     className="group inline-flex items-center gap-4 px-10 py-5 rounded bg-accent text-primary font-bold tracking-[0.15em] hover:bg-white transition-all duration-500 ease-luxury shadow-[0_0_30px_rgba(197,179,88,0.3)] hover:shadow-[0_0_50px_rgba(197,179,88,0.5)] transform hover:-translate-y-1"
                 >
                     COORDINAR REUNIÓN
-                    <span className="material-symbols-outlined text-xl group-hover:translate-x-2 transition-transform duration-500 ease-luxury">arrow_forward</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-xl group-hover:translate-x-2 transition-transform duration-500 ease-luxury">arrow_forward</span>
                 </button>
                 
              </div>

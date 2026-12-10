@@ -7,7 +7,6 @@ import Method from './Method';
 import Trust from './Trust';
 import Partners from './Partners';
 import Contact from './Contact';
-import SEO from './SEO';
 import BusinessAreas from './BusinessAreas';
 import Actualidad from './Actualidad';
 
@@ -19,7 +18,6 @@ interface HomeProps {
 const Home: React.FC<HomeProps> = ({ onNavigate, onProjectSelect }) => {
   return (
     <>
-      <SEO />
       {/* 1. Hero (Gestión profesional en obras y proyectos) */}
       <Hero onNavigate={onNavigate} />
 

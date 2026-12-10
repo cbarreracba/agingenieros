@@ -1,7 +1,6 @@
 import { smoothScrollToId } from '../utils/scroll';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import SEO from '../components/SEO';
 import Method from '../components/Method';
 import Contact from '../components/Contact';
 import Projects, { Project } from '../components/Projects';
@@ -70,10 +69,6 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
 
   return (
     <div className="bg-[#071828] text-white overflow-hidden">
-      <SEO 
-        title="Gerenciamiento y Consultoría | AG+" 
-        description="Liderazgo técnico y control total en obras de infraestructura de alta complejidad."
-      />
 
       {/* HERO SECTION - ESTILO COMPANY */}
       <section className="relative z-30 pt-44 pb-32 bg-[#071828] overflow-hidden" ref={sectionRef}>
@@ -103,7 +98,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
               className="group relative px-10 py-5 bg-accent text-[#071828] rounded-full overflow-hidden transition-all duration-500 hover:bg-white shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
             >
               <span className="relative z-10 text-[11px] font-bold tracking-[0.3em] uppercase flex items-center gap-3">
-                Consultar con el equipo <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                Consultar con el equipo <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
               </span>
             </button>
           </div>
@@ -161,7 +156,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
                 className="group relative px-10 py-5 bg-accent text-[#071828] rounded-full overflow-hidden transition-all duration-500 hover:bg-white shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
             >
                 <span className="relative z-10 text-[11px] font-bold tracking-[0.3em] uppercase flex items-center gap-3">
-                  Ir al formulario de contacto <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                  Ir al formulario de contacto <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
                 </span>
             </button>
           </div>

@@ -109,17 +109,17 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
 
                     <div className="flex flex-wrap gap-4 pt-4 border-t border-white/5">
                       <div className="flex flex-col">
-                        <span className="text-[8px] text-gray-500 uppercase tracking-widest mb-1">Ubicación</span>
+                        <span className="text-[8px] text-gray-400 uppercase tracking-widest mb-1">Ubicación</span>
                         <span className="text-[10px] text-gray-300 font-bold">{project.specs.location}</span>
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-[8px] text-gray-500 uppercase tracking-widest mb-1">Cliente</span>
+                        <span className="text-[8px] text-gray-400 uppercase tracking-widest mb-1">Cliente</span>
                         <span className="text-[10px] text-gray-300 font-bold">{project.specs.client}</span>
                       </div>
                     </div>
 
                     <div className="mt-6 flex items-center gap-2 text-white/40 text-[10px] font-bold tracking-widest uppercase group-hover:text-accent transition-colors cursor-pointer">
-                       VER SEGUIMIENTO <span className="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                       VER SEGUIMIENTO <span aria-hidden="true" className="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">arrow_forward</span>
                     </div>
                   </div>
                 </div>
@@ -139,7 +139,7 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
             >
               <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
               <span className="relative z-10 text-[11px] font-bold tracking-[0.3em] uppercase flex items-center gap-3">
-                Ver todos los proyectos <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                Ver todos los proyectos <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
               </span>
             </button>
           </div>

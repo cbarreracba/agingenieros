@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import SEO from './SEO';
+import { track } from '../utils/analytics';
 import { getBasePath } from './projectData';
 
 interface ContactProps {
@@ -90,6 +90,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
       if (response.ok && data && data.success) {
         setIsSubmitting(false);
         setShowSuccess(true);
+        track('generate_lead', { form: 'relevamiento_tecnico', metodo: 'formulario_web' });
         setFormData({ nombre: '', email: '', mensaje: '' });
         
         setTimeout(() => setShowSuccess(false), 5000);
@@ -118,12 +119,6 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
       ref={sectionRef} 
       className={`relative z-30 transition-colors duration-1000 ${isSection ? 'py-32' : 'pt-44 pb-32 min-h-screen'} bg-[#050e17] overflow-hidden`}
     >
-      {!isSection && (
-        <SEO 
-          title="Contacto" 
-          description="Coordinemos una reunión. Estamos listos para aportar estructura y método a tu próximo proyecto."
-        />
-      )}
       {/* HUD Background Decor */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
         <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_80%_20%,_rgba(197,179,88,0.08)_0%,_transparent_50%)]"></div>
@@ -141,16 +136,16 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
       </div>
       
       {/* Success Toast */}
-      <div className={`fixed bottom-8 right-8 z-[60] bg-[#0a1929] border border-accent/50 text-white p-6 rounded-lg shadow-2xl flex items-start gap-4 max-w-sm transform transition-all duration-500 ${showSuccess ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0 pointer-events-none'}`}>
+      <div role="status" aria-live="polite" className={`fixed bottom-8 right-8 z-[60] bg-[#0a1929] border border-accent/50 text-white p-6 rounded-lg shadow-2xl flex items-start gap-4 max-w-sm transform transition-all duration-500 ${showSuccess ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0 pointer-events-none'}`}>
         <div className="w-8 h-8 rounded-full bg-accent text-primary flex items-center justify-center flex-shrink-0">
-          <span className="material-symbols-outlined text-xl">check</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-xl">check</span>
         </div>
         <div>
           <h4 className="font-bold text-accent mb-1">¡Mensaje Enviado!</h4>
           <p className="text-sm text-gray-200">Hemos recibido su consulta técnica. Nos pondremos en contacto a la brevedad.</p>
         </div>
-        <button onClick={() => setShowSuccess(false)} className="text-gray-500 hover:text-white transition-colors">
-          <span className="material-symbols-outlined">close</span>
+        <button onClick={() => setShowSuccess(false)} className="text-gray-400 hover:text-white transition-colors">
+          <span aria-hidden="true" className="material-symbols-outlined">close</span>
         </button>
       </div>
 
@@ -203,11 +198,10 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
             )}
 
             <div className="space-y-8 bg-white/[0.02] p-8 md:p-10 rounded-2xl border border-white/5 relative group">
-              <div className="absolute top-0 right-0 p-4 opacity-10 font-mono text-[10px] text-accent">DATA_SEC_01</div>
               
               <div className="flex items-start gap-6 group/item">
                 <div className="w-12 h-12 rounded-xl bg-accent/5 border border-accent/20 flex items-center justify-center text-accent group-hover/item:bg-accent group-hover/item:text-primary transition-all duration-500">
-                    <span className="material-symbols-outlined text-2xl">call</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-2xl">call</span>
                 </div>
                 <div>
                   <h5 className="text-white font-bold mb-1 tracking-tight">Ing. Ariel Bevilacqua</h5>
@@ -218,7 +212,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
 
               <div className="flex items-start gap-6 group/item">
                 <div className="w-12 h-12 rounded-xl bg-accent/5 border border-accent/20 flex items-center justify-center text-accent group-hover/item:bg-accent group-hover/item:text-primary transition-all duration-500">
-                    <span className="material-symbols-outlined text-2xl">call</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-2xl">call</span>
                 </div>
                 <div>
                   <h5 className="text-white font-bold mb-1 tracking-tight">Ing. Gabriel Velasquez</h5>
@@ -263,6 +257,11 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                     placeholder=" "
                     type="text"
                     name="nombre"
+                    autoComplete="name"
+                    required
+                    aria-required="true"
+                    aria-invalid={!!errors.nombre}
+                    aria-describedby={errors.nombre ? 'error-nombre' : undefined}
                     value={formData.nombre}
                     onChange={handleChange}
                   />
@@ -273,7 +272,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                   >
                     Nombre completo
                   </label>
-                  {errors.nombre && <span className="text-red-500 text-[10px] mt-1 block font-mono uppercase">{errors.nombre}</span>}
+                  {errors.nombre && <span id="error-nombre" role="alert" className="text-red-500 text-[10px] mt-1 block font-mono uppercase">{errors.nombre}</span>}
                 </div>
                 
                 <div className="relative z-0 w-full group">
@@ -283,6 +282,11 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                     placeholder=" "
                     type="email"
                     name="email"
+                    autoComplete="email"
+                    required
+                    aria-required="true"
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? 'error-email' : undefined}
                     value={formData.email}
                     onChange={handleChange}
                   />
@@ -293,7 +297,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                   >
                     Email corporativo
                   </label>
-                  {errors.email && <span className="text-red-500 text-[10px] mt-1 block font-mono uppercase">{errors.email}</span>}
+                  {errors.email && <span id="error-email" role="alert" className="text-red-500 text-[10px] mt-1 block font-mono uppercase">{errors.email}</span>}
                 </div>
 
                 <div className="relative z-0 w-full group">
@@ -301,6 +305,10 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                     name="mensaje"
                     id="mensaje"
                     rows={4}
+                    required
+                    aria-required="true"
+                    aria-invalid={!!errors.mensaje}
+                    aria-describedby={errors.mensaje ? 'error-mensaje' : undefined}
                     className={`block py-4 px-0 w-full text-lg text-white bg-transparent border-0 border-b ${errors.mensaje ? 'border-red-500' : 'border-white/20'} appearance-none focus:outline-none focus:ring-0 focus:border-accent peer resize-none transition-colors`}
                     placeholder=" "
                     value={formData.mensaje}
@@ -313,7 +321,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                   >
                     Detalle técnico del proyecto
                   </label>
-                  {errors.mensaje && <span className="text-red-500 text-[10px] mt-1 block font-mono uppercase">{errors.mensaje}</span>}
+                  {errors.mensaje && <span id="error-mensaje" role="alert" className="text-red-500 text-[10px] mt-1 block font-mono uppercase">{errors.mensaje}</span>}
                 </div>
 
                 {serverError && (
@@ -336,13 +344,20 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                     ) : (
                       <>
                         Enviar solicitud técnica
-                        <span className="material-symbols-outlined text-lg transition-transform duration-700 ease-luxury group-hover:translate-x-2">
+                        <span aria-hidden="true" className="material-symbols-outlined text-lg transition-transform duration-700 ease-luxury group-hover:translate-x-2">
                           arrow_forward
                         </span>
                       </>
                     )}
                   </span>
                 </button>
+
+                {/* Aviso de tratamiento de datos - Ley 25.326 */}
+                <p className="text-gray-400 text-[10px] font-mono leading-relaxed text-center">
+                  Los datos que nos envíes se usan únicamente para responder tu
+                  consulta técnica. No se comparten con terceros ni se utilizan
+                  con fines publicitarios.
+                </p>
               </form>
             </div>
           </div>

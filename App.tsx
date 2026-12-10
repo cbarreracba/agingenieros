@@ -20,6 +20,8 @@ import Construccion from './pages/Construccion';
 import CVPrint from './components/CVPrint';
 import Brochure from './components/Brochure';
 import { resetScroll } from './utils/scroll';
+import SEO from './components/SEO';
+import { OrganizationJsonLd, ServiceJsonLd } from './components/JsonLd';
 
 // --- OLD PRELOADER REMOVED ---
 
@@ -34,29 +36,80 @@ const App: React.FC = () => {
   const [isTransitioning, setIsTransitioning] = useState(false); // Controls overlay
   const [isExiting, setIsExiting] = useState(false); // Controls content animation
 
-  // --- DYNAMIC TITLE UPDATE ---
-  useEffect(() => {
-    let title = "AG+ Ingenieros Asociados";
-    if (selectedProject) {
-        title = `${selectedProject.title} | AG+ Proyectos`;
-    } else {
-        switch (currentView) {
-            case 'home': title = "AG+ Ingenieros Asociados | Consultoría y Gerenciamiento"; break;
-            case 'company': title = "Quiénes Somos | AG+"; break;
-            case 'projects-list': title = "Portfolio de Proyectos | AG+"; break;
-            case 'capabilities': title = "Capacidades y Servicios | AG+"; break;
-            case 'method': title = "Método de Trabajo | AG+"; break;
-            case 'partners': title = "Socios Fundadores | AG+"; break;
-            case 'contact': title = "Contacto | AG+"; break;
-            case 'gerenciamiento': title = "Gerenciamiento y Consultoría | AG+"; break;
-            case 'desarrollos': title = "Desarrollos Inmobiliarios | AG+"; break;
-            case 'construccion': title = "Obras y Construcción | AG+"; break;
-            case 'brochure': title = "Brochure Corporativo | AG+"; break;
-            case 'cv': title = `CV ${selectedPartnerCV === 'ariel' ? 'Ariel Bevilacqua' : 'Gabriel Velásquez'} | AG+`; break;
+  // --- METADATOS POR VISTA ---
+  // Una sola fuente de verdad para title, description y canonical.
+  // Antes esto era un useEffect que pisaba document.title y dejaba el canonical
+  // fijo en la home, por lo que ninguna ruta interna se indexaba.
+  const SEO_BY_VIEW: Record<string, { title?: string; description?: string; image?: string; path: string; noindex?: boolean }> = {
+    home: {
+      path: '/',
+    },
+    company: {
+      title: 'Quiénes Somos | AG+',
+      description: 'AG+ acompaña obras y proyectos desde una lógica de gestión orientada al control, la trazabilidad y la toma de decisiones.',
+      path: '/nosotros',
+    },
+    'projects-list': {
+      title: 'Portfolio de Proyectos | AG+',
+      description: 'Teatro Colón, Centro Cultural Kirchner, City Center Rosario, Hospital Pasteur y más obras de gran escala gestionadas por nuestros socios.',
+      path: '/proyectos',
+    },
+    capabilities: {
+      title: 'Capacidades y Servicios | AG+',
+      description: 'Gerenciamiento de obras, consultoría técnica, dirección de obra, auditoría y gestión económica de proyectos de alta complejidad.',
+      path: '/capacidades',
+    },
+    method: {
+      title: 'Método de Trabajo | AG+',
+      description: 'Evaluación inicial, planificación técnica y económica, seguimiento y control, cierre y evaluación. Procedimientos claros y trazabilidad total.',
+      path: '/metodo',
+    },
+    partners: {
+      title: 'Socios Fundadores | AG+',
+      description: 'Ariel Bevilacqua y Gabriel Velásquez: más de 30 años de trayectoria en ingeniería civil, infraestructura y desarrollos de alta complejidad.',
+      path: '/socios',
+    },
+    contact: {
+      title: 'Contacto | AG+',
+      description: 'Si necesitás evaluar una obra o proyecto, AG+ puede analizar el caso y proponer una forma de intervención. La primera instancia es sin cargo.',
+      path: '/contacto',
+    },
+    gerenciamiento: {
+      title: 'Gerenciamiento y Consultoría | AG+',
+      description: 'Gerenciamos, auditamos y dirigimos obras de alta complejidad con trazabilidad en cada etapa. La primera instancia es sin cargo.',
+      path: '/gerenciamiento',
+    },
+    desarrollos: {
+      title: 'Desarrollos Inmobiliarios | AG+',
+      description: 'Evaluamos, proyectamos, financiamos y ejecutamos desarrollos inmobiliarios con criterio técnico y ecuación económica comprobable.',
+      path: '/desarrollos',
+    },
+    construccion: {
+      title: 'Obras y Construcción | AG+',
+      description: 'Ejecución integral bajo modelo EPC: logística, ingeniería y administración de obra aplicadas a proyectos de magnitud.',
+      path: '/construccion',
+    },
+    brochure: { title: 'Brochure Corporativo | AG+', path: '/brochure', noindex: true },
+    admin:    { title: 'Admin | AG+', path: '/admin', noindex: true },
+    notfound: { title: 'Página no encontrada | AG+', description: 'La página que buscás no existe o cambió de dirección.', path: '/404', noindex: true },
+  };
+
+  const currentSeo = selectedProject
+    ? {
+        title: `${selectedProject.title} | AG+ Proyectos`,
+        description: (selectedProject as any).description || undefined,
+        image: (selectedProject as any).image || undefined,
+        path: `/proyectos/${selectedProject.slug}`,
+        noindex: false,
+      }
+    : currentView === 'cv'
+      ? {
+          title: `CV ${selectedPartnerCV === 'ariel' ? 'Ariel Bevilacqua' : 'Gabriel Velásquez'} | AG+`,
+          description: undefined,
+          path: `/cv/${selectedPartnerCV}`,
+          noindex: true,
         }
-    }
-    document.title = title;
-  }, [currentView, selectedProject]);
+      : SEO_BY_VIEW[currentView] ?? SEO_BY_VIEW.home;
 
   // --- NAVIGATION LOGIC ---
 
@@ -101,7 +154,12 @@ const App: React.FC = () => {
         setCurrentView('cv'); 
         setSelectedPartnerCV('gabriel');
         break;
-      default: setCurrentView('home'); break;
+      case '/':
+      case '':
+        setCurrentView('home');
+        break;
+      // Cualquier otra URL es un 404 real, no la home disfrazada.
+      default: setCurrentView('notfound'); break;
     }
   }, []);
 
@@ -266,6 +324,21 @@ const App: React.FC = () => {
   return (
     <HelmetProvider>
       <div className="relative min-h-screen bg-background-dark overflow-x-hidden selection:bg-accent selection:text-primary">
+        <SEO
+          title={currentSeo.title}
+          description={currentSeo.description}
+          image={(currentSeo as any).image}
+          path={currentSeo.path}
+          noindex={currentSeo.noindex}
+        />
+        <OrganizationJsonLd />
+        {['gerenciamiento', 'desarrollos', 'construccion'].includes(currentView) && (
+          <ServiceJsonLd
+            name={(currentSeo.title || '').replace(' | AG+', '')}
+            description={currentSeo.description || ''}
+            path={currentSeo.path}
+          />
+        )}
         <ScrollProgress />
         {loading && <Preloader onComplete={() => setLoading(false)} />}
         
@@ -310,6 +383,23 @@ const App: React.FC = () => {
                   <Brochure onBack={() => handleNavigate('home')} />
                 )}
                 {currentView === 'admin' && <Admin />}
+                {currentView === 'notfound' && (
+                  <section className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6">
+                    <p className="font-mono text-accent text-xs uppercase tracking-[0.3em] mb-6">Error 404</p>
+                    <h1 className="text-4xl md:text-6xl font-display font-light text-white mb-6">
+                      Esta página no existe
+                    </h1>
+                    <p className="text-gray-400 max-w-xl mb-10">
+                      Puede que la dirección haya cambiado. Desde el inicio podés llegar a las áreas de negocio, al portfolio de proyectos y al contacto.
+                    </p>
+                    <button
+                      onClick={() => handleNavigate('home')}
+                      className="px-10 py-4 rounded-full border border-accent/40 text-accent text-xs font-bold uppercase tracking-[0.2em] hover:bg-accent hover:text-primary transition-colors"
+                    >
+                      Volver al inicio
+                    </button>
+                  </section>
+                )}
               </div>
             )}
           </main>

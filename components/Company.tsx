@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import SEO from './SEO';
 
 interface CompanyProps {
   isSection?: boolean;
@@ -75,7 +74,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
                 <div className="grid grid-cols-2 gap-4">
                   {areas.map((area, idx) => (
                     <div key={idx} className="group p-4 rounded bg-white/[0.02] border border-white/5 hover:border-accent/30 transition-all">
-                      <span className="material-symbols-outlined text-accent text-2xl mb-2">{area.icon}</span>
+                      <span aria-hidden="true" className="material-symbols-outlined text-accent text-2xl mb-2">{area.icon}</span>
                       <h4 className="text-white font-bold text-[10px] uppercase tracking-widest leading-tight">{area.title}</h4>
                     </div>
                   ))}
@@ -89,7 +88,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
                   >
                     <span>Conocé nuestra propuesta</span>
                     <div className="w-12 h-12 rounded-full border border-accent/30 flex items-center justify-center group-hover:bg-accent group-hover:text-primary transition-all duration-500">
-                       <span className="material-symbols-outlined text-lg">arrow_forward</span>
+                       <span aria-hidden="true" className="material-symbols-outlined text-lg">arrow_forward</span>
                     </div>
                   </button>
                 </div>
@@ -106,10 +105,6 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
   // ==========================
   return (
     <section id="nosotros-full" ref={sectionRef} className="relative z-30 pt-44 pb-32 bg-[#050e17] overflow-hidden">
-      <SEO 
-        title="Quiénes Somos" 
-        description="Conoce la trayectoria de AG+ Ingenieros, nuestra filosofía de trabajo y nuestro enfoque en la excelencia técnica."
-      />
       {/* Tech Background */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
         <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_70%_20%,_rgba(197,179,88,0.1)_0%,_transparent_50%)]"></div>
@@ -172,7 +167,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
             {areas.map((area, idx) => (
               <div key={idx} className="group p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-accent/40 transition-all duration-700 hover:-translate-y-2">
                 <div className="w-14 h-14 bg-accent/5 border border-accent/20 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-primary transition-all duration-500">
-                  <span className="material-symbols-outlined text-2xl group-hover:rotate-[360deg] transition-transform duration-1000" aria-label={area.title}>{area.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-2xl group-hover:rotate-[360deg] transition-transform duration-1000" aria-label={area.title}>{area.icon}</span>
                 </div>
                 <h3 className="text-white font-bold text-xl mb-3 tracking-tight group-hover:text-accent transition-colors">{area.title}</h3>
                 <p className="text-gray-400 text-sm font-light leading-relaxed group-hover:text-gray-200">

@@ -1,7 +1,6 @@
 import { smoothScrollToId } from '../utils/scroll';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import SEO from '../components/SEO';
 import Projects, { Project } from '../components/Projects';
 import PartnerCVBox from '../components/PartnerCVBox';
 
@@ -128,10 +127,6 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect, 
 
   return (
     <div className="bg-[#071828] text-white overflow-hidden">
-      <SEO 
-        title="Desarrollos Inmobiliarios | AG+" 
-        description="Evaluamos, proyectamos, financiamos y ejecutamos desarrollos inmobiliarios con criterio técnico y ecuación económica comprobable."
-      />
 
       {/* HERO SECTION - ESTILO COMPANY */}
       <section className="relative z-30 pt-44 pb-32 bg-[#071828] overflow-hidden" ref={sectionRef}>
@@ -200,7 +195,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect, 
                 {/* Number & Icon */}
                 <div className="flex flex-col items-center justify-center relative">
                    <div className="w-20 h-20 rounded-2xl bg-white/[0.02] border border-white/10 flex items-center justify-center text-accent group-hover:bg-accent/10 transition-colors duration-500 relative z-10">
-                      <span className="material-symbols-outlined text-3xl">{step.icon}</span>
+                      <span aria-hidden="true" className="material-symbols-outlined text-3xl">{step.icon}</span>
                    </div>
                    <span className="absolute text-8xl font-bold text-white/[0.02] -z-0 select-none pointer-events-none translate-x-4">
                      {step.id}

@@ -160,7 +160,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                     key={`desktop-${idx}`}
                     className="group glass-chip px-5 py-2.5 rounded-full flex items-center gap-3 border border-white/10 hover:border-accent/40 hover:bg-white/5 transition-all duration-300"
                   >
-                    <span className="material-symbols-outlined text-accent text-xl">
+                    <span aria-hidden="true" className="material-symbols-outlined text-accent text-xl">
                       {item.icon}
                     </span>
                     <span className="text-[0.6rem] font-bold tracking-widest text-white/70 group-hover:text-white whitespace-nowrap uppercase">
@@ -194,7 +194,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                           key={`mobile-${i}-${idx}`}
                           className="group glass-chip px-4 py-2 rounded-full flex items-center gap-3 flex-shrink-0 border border-white/10 bg-white/5 transition-all"
                         >
-                          <span className="material-symbols-outlined text-accent text-lg">
+                          <span aria-hidden="true" className="material-symbols-outlined text-accent text-lg">
                             {item.icon}
                           </span>
                           <span className="text-[10px] font-bold tracking-widest text-white/90 whitespace-nowrap uppercase">
@@ -245,7 +245,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                     className="h-14 w-full flex items-center justify-center px-10 rounded border-2 border-white/10 text-white font-bold text-sm tracking-[0.2em] transition-all gap-4 uppercase hover:bg-white hover:text-primary hover:border-white"
                   >
                     <span>Ver Portafolio</span>
-                    <span className="material-symbols-outlined text-base">arrow_forward</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
                   </motion.button>
                 </div>
               )}
@@ -261,7 +261,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         whileHover={{ opacity: 1 }}
         className="absolute bottom-10 left-0 right-0 flex justify-center z-20 animate-bounce-slow"
       >
-        <span className="material-symbols-outlined text-accent text-4xl">keyboard_arrow_down</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-accent text-4xl">keyboard_arrow_down</span>
       </motion.div>
     </section>
   );

@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import SEO from './SEO';
 import ScrollReveal from './ScrollReveal';
 
 interface MethodProps {
@@ -87,7 +86,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
                   transition={{ duration: 0.8 }}
                   className="w-14 h-14 flex items-center justify-center rounded-xl bg-accent/5 border border-accent/20 transition-all mb-6 text-accent relative z-10"
                 >
-                  <span className="material-symbols-outlined text-2xl" aria-label={step.title}>{step.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-2xl" aria-label={step.title}>{step.icon}</span>
                 </motion.div>
                 <h3 className="text-white font-bold text-lg mb-0 tracking-tight group-hover:text-accent transition-colors relative z-10">{step.title}</h3>
               </motion.div>
@@ -102,7 +101,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
             >
               <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
               <span className="relative z-10 text-[11px] font-bold tracking-[0.3em] uppercase flex items-center gap-3">
-                Ver proceso completo <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                Ver proceso completo <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
               </span>
             </button>
             </div>
@@ -117,10 +116,6 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
   // ==========================
   return (
     <section id="metodo-full" className="relative z-30 pt-44 pb-32 bg-[#050e17] overflow-hidden">
-      <SEO 
-        title="Nuestro Método" 
-        description="Descubre nuestro proceso de trabajo en 4 etapas: Evaluación, Planificación, Ejecución y Entrega Final."
-      />
       {/* Background HUD Layer */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
         <div className="absolute inset-0" style={{ 
@@ -192,7 +187,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
               <div className="relative z-10 flex-shrink-0">
                 <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-[#0a1929] border border-white/10 flex items-center justify-center group relative overflow-hidden">
                   <span className="absolute -top-2 -right-2 text-[10px] font-mono text-accent/40">{step.id}</span>
-                  <span className="material-symbols-outlined text-3xl md:text-4xl text-accent relative z-10" aria-label={step.title}>{step.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-3xl md:text-4xl text-accent relative z-10" aria-label={step.title}>{step.icon}</span>
                   <motion.div 
                     animate={{ scale: [1, 1.2, 1] }}
                     transition={{ repeat: Infinity, duration: 4 }}

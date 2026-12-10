@@ -1,7 +1,6 @@
 import { smoothScrollToId } from '../utils/scroll';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import SEO from '../components/SEO';
 import Projects, { Project } from '../components/Projects';
 import PartnerCVBox from '../components/PartnerCVBox';
 import Method from '../components/Method';
@@ -71,10 +70,6 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
 
   return (
     <div className="bg-[#071828] text-white overflow-hidden">
-      <SEO 
-        title="Obras y Construcción | AG+" 
-        description="Ejecución integral, logística y capacidad operativa aplicada a obras de magnitud."
-      />
 
       {/* HERO SECTION - ESTILO COMPANY */}
       <section className="relative z-30 pt-44 pb-32 bg-[#071828] overflow-hidden" ref={sectionRef}>

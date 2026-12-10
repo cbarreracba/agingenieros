@@ -1,6 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Project, getProjects, getOptimizedImage, generateSrcSet, getLocalProjects, initialProjects } from './projectData';
-import SEO from './SEO';
 import ImageWithSkeleton from './ImageWithSkeleton';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -85,7 +84,7 @@ const ProjectCard: React.FC<{ project: Project; index: number; onClick: () => vo
               </span>
               {project.highlighted && (
                 <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-white/20 px-2 py-1 rounded-sm flex items-center gap-1 backdrop-blur-sm">
-                  <span className="material-symbols-outlined text-[10px]">star</span> Destacado
+                  <span aria-hidden="true" className="material-symbols-outlined text-[10px]">star</span> Destacado
                 </span>
               )}
            </div>
@@ -107,7 +106,7 @@ const ProjectCard: React.FC<{ project: Project; index: number; onClick: () => vo
 
            {/* CTA */}
            <div className="flex items-center gap-2 text-white/50 text-xs font-bold uppercase tracking-widest group-hover:text-accent transition-colors duration-300 pt-2 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0">
-              Ver Proyecto <span className="material-symbols-outlined text-sm transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
+              Ver Proyecto <span aria-hidden="true" className="material-symbols-outlined text-sm transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
            </div>
         </div>
       </article>
@@ -168,10 +167,6 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
 
   return (
     <section className="min-h-screen bg-primary pt-32 pb-24 relative z-30">
-      <SEO 
-        title={viewTab === 'todos' ? "Portfolio Completo" : viewTab === 'actualidad' ? "Nuestra Actualidad" : "Trayectoria Histórica"} 
-        description={viewTab === 'todos' ? "Explora todos los proyectos y obras de AG+ Ingenieros Asociados." : viewTab === 'actualidad' ? "Proyectos actuales en ejecución por AG+ Ingenieros Asociados." : "Portfolio histórico de participaciones destacadas en grandes obras."}
-      />
       <div className="absolute top-0 left-0 w-full h-[50vh] bg-gradient-to-b from-[#0D2136] to-transparent pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -215,8 +210,8 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
           {/* Filters */}
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 border-b border-white/10 pb-12 animate-fade-in-up delay-200">
              <div className="flex flex-col gap-4">
-                <label className="text-xs uppercase text-gray-500 font-bold tracking-[0.15em] flex items-center gap-2">
-                   <span className="material-symbols-outlined text-sm">category</span> Categoría
+                <label className="text-xs uppercase text-gray-400 font-bold tracking-[0.15em] flex items-center gap-2">
+                   <span aria-hidden="true" className="material-symbols-outlined text-sm">category</span> Categoría
                 </label>
                 <div className="flex flex-wrap gap-3">
                    {categories.map(cat => (
@@ -238,8 +233,8 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
              <div className="hidden lg:block w-[1px] bg-white/10"></div>
 
              <div className="flex flex-col gap-4">
-                <label className="text-xs uppercase text-gray-500 font-bold tracking-[0.15em] flex items-center gap-2">
-                   <span className="material-symbols-outlined text-sm">engineering</span> Rol AG+
+                <label className="text-xs uppercase text-gray-400 font-bold tracking-[0.15em] flex items-center gap-2">
+                   <span aria-hidden="true" className="material-symbols-outlined text-sm">engineering</span> Rol AG+
                 </label>
                 <div className="flex flex-wrap gap-3">
                    {roles.map(role => (
@@ -296,7 +291,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
                         className="col-span-full py-20 text-center"
                     >
                         <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6">
-                            <span className="material-symbols-outlined text-4xl text-gray-600">search_off</span>
+                            <span aria-hidden="true" className="material-symbols-outlined text-4xl text-gray-600">search_off</span>
                         </div>
                         <h3 className="text-xl text-white font-bold mb-2">Sin resultados</h3>
                         <p className="text-gray-400">No se encontraron proyectos con los filtros seleccionados.</p>

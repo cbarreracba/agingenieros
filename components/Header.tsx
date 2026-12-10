@@ -100,7 +100,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               }`}
             >
               Áreas de Negocio
-              <span className={`material-symbols-outlined text-lg transition-transform duration-300 ${activeDropdown === 'business' ? 'rotate-180' : ''}`}>
+              <span aria-hidden="true" className={`material-symbols-outlined text-lg transition-transform duration-300 ${activeDropdown === 'business' ? 'rotate-180' : ''}`}>
                 expand_more
               </span>
             </button>
@@ -119,7 +119,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                     currentView === unit.view ? 'text-accent' : 'text-gray-300'
                   }`}
                 >
-                  <span className={`material-symbols-outlined text-xl group-hover/item:scale-110 transition-transform ${currentView === unit.view ? 'text-accent' : 'text-gray-400'}`}>
+                  <span aria-hidden="true" className={`material-symbols-outlined text-xl group-hover/item:scale-110 transition-transform ${currentView === unit.view ? 'text-accent' : 'text-gray-400'}`}>
                     {unit.icon}
                   </span>
                   <span className="text-[10px] font-bold uppercase tracking-widest">{unit.name}</span>
@@ -140,7 +140,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               }`}
             >
               La Empresa
-              <span className={`material-symbols-outlined text-lg transition-transform duration-300 ${activeDropdown === 'company' ? 'rotate-180' : ''}`}>
+              <span aria-hidden="true" className={`material-symbols-outlined text-lg transition-transform duration-300 ${activeDropdown === 'company' ? 'rotate-180' : ''}`}>
                 expand_more
               </span>
             </button>
@@ -190,7 +190,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             className="group flex items-center gap-3 px-6 py-3 rounded border border-accent/40 text-accent text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-accent hover:text-primary transition-all duration-500 shadow-xl"
           >
             <span>Consultar Proyecto</span>
-            <span className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform duration-500">
+            <span aria-hidden="true" className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform duration-500">
               arrow_forward
             </span>
           </button>
@@ -198,7 +198,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
 
         {/* Mobile Menu Button */}
         <button className="lg:hidden text-white p-2" onClick={toggleMenu}>
-          <span className="material-symbols-outlined text-3xl">
+          <span aria-hidden="true" className="material-symbols-outlined text-3xl">
             {isMenuOpen ? 'close' : 'menu'}
           </span>
         </button>
@@ -222,7 +222,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                 className={`w-full text-left text-xl font-light tracking-tight pb-2 border-b border-white/5 flex justify-between items-center ${currentView === unit.view ? 'text-accent' : 'text-gray-300'}`}
               >
                 {unit.name}
-                <span className="material-symbols-outlined text-accent/40">{unit.icon}</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-accent/40">{unit.icon}</span>
               </button>
             ))}
           </div>
@@ -249,7 +249,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               className="flex items-center justify-center gap-2 px-5 py-5 rounded bg-accent text-primary font-bold uppercase tracking-[0.2em] text-sm w-full"
             >
               <span>Consultar Proyecto</span>
-              <span className="material-symbols-outlined">arrow_forward</span>
+              <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>
             </button>
           </div>
         </nav>

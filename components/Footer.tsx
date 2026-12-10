@@ -24,7 +24,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="h-[32px] w-auto object-contain opacity-80"
               />
             </div>
-            <p className="text-gray-500 text-sm leading-relaxed max-w-xs mb-8">
+            <p className="text-gray-400 text-sm leading-relaxed max-w-xs mb-8">
               Ingeniería de detalle, gerenciamiento de obras y consultoría estratégica para el desarrollo de infraestructura de alto impacto.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
@@ -73,15 +73,15 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h3 className="text-white font-bold uppercase tracking-widest text-xs mb-6">Contacto Directo</h3>
             <ul className="space-y-4 font-mono text-sm text-gray-400">
               <li className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-accent/50 text-base">call</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-accent/50 text-base">call</span>
                 +54 11 3235-3357
               </li>
               <li className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-accent/50 text-base">mail</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-accent/50 text-base">mail</span>
                 info@agmas.com.ar
               </li>
               <li className="flex items-center gap-3">
-                <span className="material-symbols-outlined text-accent/50 text-base">calendar_month</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-accent/50 text-base">calendar_month</span>
                 Lun - Vie / 09:00 - 18:00
               </li>
             </ul>
@@ -109,14 +109,6 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <a href="http://agencia360.com.ar/" target="_blank" rel="noopener noreferrer" className="text-gray-700 text-[10px] font-mono hover:text-accent transition-colors">
                 Hecho en Córdoba por Agencia 360
             </a>
-            {/* Hidden Admin Access for Testing */}
-            <button 
-                onClick={() => handleLinkClick('admin')}
-                className="text-gray-800 hover:text-red-500 transition-colors opacity-50 hover:opacity-100"
-                title="Acceso Admin"
-            >
-                <span className="material-symbols-outlined text-[14px]">lock</span>
-            </button>
           </div>
         </div>
       </div>

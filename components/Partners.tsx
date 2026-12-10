@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import SEO from './SEO';
 
 interface PartnersProps {
   isSection?: boolean;
@@ -58,12 +57,6 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
       ref={sectionRef} 
       className={`relative z-30 transition-colors duration-1000 ${isSection ? 'py-32' : 'pt-44 pb-32 min-h-screen'} bg-[#050e17] overflow-hidden`}
     >
-      {!isSection && (
-        <SEO 
-          title="Socios Fundadores" 
-          description="Estructura de liderazgo de AG+ Ingenieros Asociados. Conoce a Ariel Bevilacqua y Gabriel Velásquez."
-        />
-      )}
       {/* Background Decor */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_rgba(197,179,88,0.05)_0%,_transparent_70%)]"></div>
@@ -111,7 +104,7 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
                         onClick={() => onPartnerCVSelect?.(partner.cvId)}
                         className="flex items-center gap-3 px-6 py-2.5 bg-accent text-primary text-[10px] font-bold uppercase tracking-widest rounded-full hover:bg-white transition-colors duration-300"
                       >
-                        <span className="material-symbols-outlined text-base">description</span>
+                        <span aria-hidden="true" className="material-symbols-outlined text-base">description</span>
                         Ver CV Profesional
                       </button>
                     </div>
@@ -160,7 +153,7 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
                     >
                       <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
                       <span className="relative z-10 text-[10px] font-bold tracking-[0.2em] uppercase flex items-center gap-2">
-                        Ver perfil completo <span className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                        Ver perfil completo <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
                       </span>
                     </button>
                   </div>
