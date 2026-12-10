@@ -82,7 +82,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
                 </div>
 
                 {/* Call to Action for Full Page */}
-                <div className="pt-8">
+                <div className="pt-8 flex flex-col sm:flex-row gap-6">
                   <button 
                     onClick={() => onNavigate?.('company')}
                     className="group flex items-center gap-3 text-accent text-sm font-bold uppercase tracking-widest hover:text-white transition-all active:scale-95 duration-300"

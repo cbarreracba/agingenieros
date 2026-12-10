@@ -1,3 +1,4 @@
+import { smoothScrollToId } from '../utils/scroll';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
@@ -98,7 +99,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
           </p>
           <div className="flex justify-center gap-6">
             <button 
-              onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => smoothScrollToId('contacto')}
               className="group relative px-10 py-5 bg-accent text-[#071828] rounded-full overflow-hidden transition-all duration-500 hover:bg-white shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
             >
               <span className="relative z-10 text-[11px] font-bold tracking-[0.3em] uppercase flex items-center gap-3">

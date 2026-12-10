@@ -18,6 +18,8 @@ import Gerenciamiento from './pages/Gerenciamiento';
 import Desarrollos from './pages/Desarrollos';
 import Construccion from './pages/Construccion';
 import CVPrint from './components/CVPrint';
+import Brochure from './components/Brochure';
+import { resetScroll } from './utils/scroll';
 
 // --- OLD PRELOADER REMOVED ---
 
@@ -49,6 +51,7 @@ const App: React.FC = () => {
             case 'gerenciamiento': title = "Gerenciamiento y Consultoría | AG+"; break;
             case 'desarrollos': title = "Desarrollos Inmobiliarios | AG+"; break;
             case 'construccion': title = "Obras y Construcción | AG+"; break;
+            case 'brochure': title = "Brochure Corporativo | AG+"; break;
             case 'cv': title = `CV ${selectedPartnerCV === 'ariel' ? 'Ariel Bevilacqua' : 'Gabriel Velásquez'} | AG+`; break;
         }
     }
@@ -88,6 +91,7 @@ const App: React.FC = () => {
       case '/gerenciamiento': setCurrentView('gerenciamiento'); break;
       case '/desarrollos': setCurrentView('desarrollos'); break;
       case '/construccion': setCurrentView('construccion'); break;
+      case '/brochure': setCurrentView('brochure'); break;
       case '/admin': setCurrentView('admin'); break;
       case '/cv/ariel': 
         setCurrentView('cv'); 
@@ -131,6 +135,9 @@ const App: React.FC = () => {
     window.addEventListener('popstate', handlePopState);
 
     // --- LENIS SMOOTH SCROLL INIT ---
+    let lenisInstance: any = null;
+    let rafId = 0;
+
     // @ts-ignore
     if (window.Lenis) {
       // @ts-ignore
@@ -149,16 +156,19 @@ const App: React.FC = () => {
       // @ts-ignore
       function raf(time) {
         lenis.raf(time);
-        requestAnimationFrame(raf);
+        rafId = requestAnimationFrame(raf);
       }
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
       
       // Update ScrollReveal or scroll hooks if needed
-      // window.lenis = lenis;
+      (window as any).lenis = lenis;
+      lenisInstance = lenis;
     }
 
     // Cleanup
     return () => {
+      if (lenisInstance) { lenisInstance.destroy(); (window as any).lenis = undefined; }
+      cancelAnimationFrame(rafId);
       window.removeEventListener('load', handleLoad);
       window.removeEventListener('popstate', handlePopState);
     };
@@ -178,7 +188,7 @@ const App: React.FC = () => {
     // 2. Wait for exit animation to almost finish (400ms matches CSS)
     setTimeout(() => {
       callback(); // Swap Data
-      window.scrollTo({ top: 0, behavior: 'auto' }); 
+      resetScroll(); 
       
       // 3. Reset states to trigger Enter Animation
       setIsExiting(false);
@@ -203,6 +213,7 @@ const App: React.FC = () => {
       case 'gerenciamiento': return '/gerenciamiento';
       case 'desarrollos': return '/desarrollos';
       case 'construccion': return '/construccion';
+      case 'brochure': return '/brochure';
       case 'admin': return '/admin';
       case 'cv': return `/cv/${selectedPartnerCV}`;
       default: return '/';
@@ -260,7 +271,7 @@ const App: React.FC = () => {
         
         <div className={`transition-opacity duration-1000 ease-out ${!loading ? 'opacity-100' : 'opacity-0'}`}>
           
-          {!selectedProject && currentView !== 'admin' && currentView !== 'cv' && (
+          {!selectedProject && currentView !== 'admin' && currentView !== 'cv' && currentView !== 'brochure' && (
              <Header currentView={currentView} onNavigate={handleNavigate} />
           )}
           
@@ -269,7 +280,7 @@ const App: React.FC = () => {
           */}
           <main 
               key={selectedProject ? `proj-${selectedProject.id}` : currentView}
-              className={`min-h-screen transform will-change-transform ${isExiting ? 'animate-luxury-exit' : 'animate-luxury-enter'}`}
+              className={`min-h-screen ${isExiting ? 'animate-luxury-exit' : 'animate-luxury-enter'}`}
           >
             {selectedProject ? (
               <ProjectDetail 
@@ -295,12 +306,15 @@ const App: React.FC = () => {
                     onBack={() => handleNavigate('partners')} 
                   />
                 )}
+                {currentView === 'brochure' && (
+                  <Brochure onBack={() => handleNavigate('home')} />
+                )}
                 {currentView === 'admin' && <Admin />}
               </div>
             )}
           </main>
           
-          {!selectedProject && currentView !== 'admin' && currentView !== 'cv' && <Footer onNavigate={handleNavigate} />}
+          {!selectedProject && currentView !== 'admin' && currentView !== 'cv' && currentView !== 'brochure' && <Footer onNavigate={handleNavigate} />}
         </div>
       </div>
     </HelmetProvider>

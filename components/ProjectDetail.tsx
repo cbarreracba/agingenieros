@@ -1,3 +1,4 @@
+import { resetScroll } from '../utils/scroll';
 import React, { useEffect, useState, useRef } from 'react';
 import { Project, getOptimizedImage, generateSrcSet } from './projectData';
 import SEO from './SEO';
@@ -19,7 +20,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
   const specsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    resetScroll();
   }, [project]);
 
   const openLightbox = (index: number) => {

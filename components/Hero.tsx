@@ -1,3 +1,4 @@
+import { smoothScrollTo } from '../utils/scroll';
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 import ScrollReveal from './ScrollReveal';
@@ -225,7 +226,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                   onClick={() => {
                     const element = document.getElementById('contacto');
                     if (element) {
-                      element.scrollIntoView({ behavior: 'smooth' });
+                      smoothScrollTo(element);
                     } else if (onNavigate) {
                       onNavigate('contact');
                     }

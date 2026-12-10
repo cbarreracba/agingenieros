@@ -1,3 +1,4 @@
+import { smoothScrollToId } from '../utils/scroll';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
@@ -156,7 +157,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect, 
           </p>
           <div className="flex justify-center gap-6">
             <button 
-              onClick={() => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => smoothScrollToId('contacto')}
               className="px-8 py-4 bg-accent text-[#071828] font-bold text-[10px] uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
             >
               Evaluar un desarrollo

@@ -1,3 +1,4 @@
+import { smoothScrollTo } from '../utils/scroll';
 import React, { useState, useRef } from 'react';
 
 interface HeaderProps {
@@ -23,7 +24,7 @@ const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
       if (sectionId) {
         const element = document.getElementById(sectionId);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+          smoothScrollTo(element);
           setIsMenuOpen(false);
           setActiveDropdown(null);
           return;
