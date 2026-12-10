@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 
 interface CompanyProps {
   isSection?: boolean;
@@ -75,20 +76,26 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
                   {areas.map((area, idx) => (
                     <div key={idx} className="group p-4 rounded bg-white/[0.02] border border-white/5 hover:border-accent/30 transition-all">
                       <span aria-hidden="true" className="material-symbols-outlined text-accent text-2xl mb-2">{area.icon}</span>
-                      <h4 className="text-white font-bold text-[12px] uppercase tracking-widest leading-tight">{area.title}</h4>
+                      <h3 className="text-white font-bold text-lg uppercase tracking-wider leading-tight">{area.title}</h3>
                     </div>
                   ))}
                 </div>
 
                 {/* Call to Action for Full Page */}
                 <div className="pt-8 flex flex-col sm:flex-row gap-6">
-                  <button 
-                    onClick={() => onNavigate?.('company')}
+                  <a
+                    href={getHrefForView('company')}
+                    onClick={(e) => {
+                      if (onNavigate && isPlainLeftClick(e)) {
+                        e.preventDefault();
+                        onNavigate('company');
+                      }
+                    }}
                     className="btn btn-text group"
                   >
                     <span>Conocé nuestra propuesta</span>
                     <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>
-                  </button>
+                  </a>
                 </div>
               </div>
             </div>

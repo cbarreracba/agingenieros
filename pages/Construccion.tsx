@@ -1,4 +1,5 @@
 import { smoothScrollToId } from '../utils/scroll';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Projects, { Project } from '../components/Projects';
@@ -94,12 +95,18 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
             Transformamos proyectos en edificios bajo estándares estrictos, aplicando nuestra metodología para el gerenciamiento de proyectos, asegurando calidad, plazos y resultado económico.
           </p>
           <div className="flex justify-center gap-6">
-            <button 
-              onClick={() => smoothScrollToId('contacto')}
-              className="px-8 py-4 bg-accent text-[#071828] font-bold text-[12px] uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
+            <a
+              href="#contacto"
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  smoothScrollToId('contacto');
+                }
+              }}
+              className="btn btn-primary group"
             >
               Consultar con el equipo
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -113,7 +120,7 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
           <div className="mb-20 text-center">
             <div className="flex items-center justify-center gap-6 mb-8">
                <div className="h-px w-12 bg-white/10"></div>
-               <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// Liderazgo Ejecutivo</h2>
+               <p className="text-accent font-mono text-sm tracking-widest uppercase">// Liderazgo Ejecutivo</p>
                <div className="h-px w-12 bg-white/10"></div>
             </div>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6 uppercase">Estructura <span className="text-accent">directiva</span></h2>
@@ -144,12 +151,18 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
           </p>
           
           <div className="flex flex-col items-center">
-            <button 
-                onClick={() => onNavigate('contact')}
-                className="px-8 py-4 bg-accent text-[#071828] font-bold text-[12px] md:text-xs uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
+            <a
+                href={getHrefForView('contact')}
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    onNavigate('contact');
+                  }
+                }}
+                className="btn btn-primary group"
             >
                 Ir al formulario de contacto
-            </button>
+            </a>
           </div>
         </div>
       </section>

@@ -1,8 +1,7 @@
 import { smoothScrollTo } from '../utils/scroll';
-import React, { useEffect, useState, useRef } from 'react';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
+import React, { useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
-import ScrollReveal from './ScrollReveal';
-import { useMagnetic } from '../hooks/useMagnetic';
 
 interface HeroProps {
   onNavigate?: (view: string) => void;
@@ -221,32 +220,42 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               className="flex flex-col sm:flex-row gap-6 w-full"
             >
               <div className="relative w-full sm:w-auto">
-                <motion.button 
+                <motion.a
+                  href="#contacto"
                   whileTap={{ scale: 0.95 }}
-                  onClick={() => {
+                  onClick={(e) => {
+                    if (!isPlainLeftClick(e)) return;
                     const element = document.getElementById('contacto');
                     if (element) {
+                      e.preventDefault();
                       smoothScrollTo(element);
                     } else if (onNavigate) {
+                      e.preventDefault();
                       onNavigate('contact');
                     }
-                  }} 
+                  }}
                   className="btn btn-primary btn-block group"
                 >
                   Consultar un proyecto
-                </motion.button>
+                </motion.a>
               </div>
 
               {onNavigate && (
                 <div className="relative w-full sm:w-auto">
-                  <motion.button 
+                  <motion.a
+                    href={getHrefForView('projects-list')}
                     whileTap={{ scale: 0.95 }}
-                    onClick={() => onNavigate('projects-list')} 
+                    onClick={(e) => {
+                      if (isPlainLeftClick(e)) {
+                        e.preventDefault();
+                        onNavigate('projects-list');
+                      }
+                    }}
                     className="btn btn-secondary btn-block group"
                   >
                     <span>Ver Portafolio</span>
                     <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_forward</span>
-                  </motion.button>
+                  </motion.a>
                 </div>
               )}
             </motion.div>

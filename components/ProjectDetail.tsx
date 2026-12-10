@@ -1,4 +1,5 @@
 import { resetScroll } from '../utils/scroll';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 import React, { useEffect, useState, useRef } from 'react';
 import { Project, getOptimizedImage, generateSrcSet } from './projectData';
 import ImageWithSkeleton from './ImageWithSkeleton';
@@ -62,13 +63,19 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
       {/* Navigation Override for Detail View */}
       <div className="fixed top-0 left-0 right-0 z-50 h-24 flex items-center px-6 pointer-events-none gradient-to-b from-black/80 to-transparent">
         <div className="max-w-7xl mx-auto w-full flex justify-between items-center pointer-events-auto">
-          <button 
-            onClick={onBack}
+          <a
+            href={getHrefForView('projects-list')}
+            onClick={(e) => {
+              if (isPlainLeftClick(e)) {
+                e.preventDefault();
+                onBack();
+              }
+            }}
             className="btn btn-tertiary group backdrop-blur-xl"
           >
             <span aria-hidden="true" className="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform duration-300">arrow_back</span>
             <span className="text-xs font-bold tracking-[0.2em] uppercase">Volver</span>
-          </button>
+          </a>
         </div>
       </div>
 
@@ -165,10 +172,12 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                      >
                         {/* Image with slow cinematic zoom */}
                         <ImageWithSkeleton
-                          src={getOptimizedImage(img.url, 800)} 
+                          src={getOptimizedImage(img.url, 800)}
                           srcSet={generateSrcSet(img.url)}
                           sizes={isLarge ? "100vw" : "(max-width: 768px) 100vw, 50vw"}
                           alt={img.caption || `Galería ${project.title} ${idx + 1}`}
+                          loading={idx === 0 ? "eager" : "lazy"}
+                          fetchPriority={idx === 0 ? "high" : "auto"}
                           className="w-full h-full object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-105 will-change-transform"
                         />
                         
@@ -198,9 +207,9 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                           </span>
                        </div>
                        
-                       <h4 className="text-white font-bold mb-1 text-sm tracking-wide">
+                       <h3 className="text-white font-bold mb-1 text-base tracking-wide">
                            Galería Extendida
-                       </h4>
+                       </h3>
                        
                        <p className="text-gray-400 text-[12px] font-mono uppercase tracking-widest leading-relaxed group-hover:text-gray-400 transition-colors">
                              Solicitar más registros.
@@ -224,7 +233,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                 <div className="bg-[#050e17]/60 backdrop-blur-xl border border-white/10 rounded-xl p-8 shadow-2xl hover:border-white/20 transition-colors duration-500">
                 <div className="flex items-center gap-3 mb-8 pb-6 border-b border-white/10">
                     <span aria-hidden="true" className="material-symbols-outlined text-accent text-xl">description</span>
-                    <h3 className="text-sm font-bold text-white uppercase tracking-widest">Ficha Técnica</h3>
+                    <h2 className="text-sm font-bold text-white uppercase tracking-widest">Ficha Técnica</h2>
                 </div>
                 
                 <dl className="space-y-8 text-sm font-mono">
@@ -289,13 +298,19 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, onNaviga
                   Podemos acompañarte desde la gestión, la dirección técnica o la consultoría, aplicando nuestro método probado para asegurar resultados predecibles.
                 </p>
                 
-                <button 
-                    onClick={() => onNavigate('contact')}
-                    className="group inline-flex items-center gap-4 px-10 py-5 rounded bg-accent text-primary font-bold tracking-[0.15em] hover:bg-white transition-all duration-500 ease-luxury shadow-[0_0_30px_rgba(197,179,88,0.3)] hover:shadow-[0_0_50px_rgba(197,179,88,0.5)] transform hover:-translate-y-1"
+                <a
+                    href={getHrefForView('contact')}
+                    onClick={(e) => {
+                      if (isPlainLeftClick(e)) {
+                        e.preventDefault();
+                        onNavigate('contact');
+                      }
+                    }}
+                    className="btn btn-primary group"
                 >
                     COORDINAR REUNIÓN
                     <span aria-hidden="true" className="material-symbols-outlined text-xl group-hover:translate-x-2 transition-transform duration-500 ease-luxury">arrow_forward</span>
-                </button>
+                </a>
                 
              </div>
           </div>

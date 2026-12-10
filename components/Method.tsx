@@ -1,5 +1,7 @@
+import React from 'react';
 import { motion } from 'framer-motion';
 import ScrollReveal from './ScrollReveal';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 
 interface MethodProps {
   isSection?: boolean;
@@ -77,7 +79,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
                 className="group relative p-8 bg-white/[0.03] border border-white/10 rounded-2xl transition-all duration-500 transform hover:bg-white/[0.05] hover:border-accent/40 hover:-translate-y-2 overflow-hidden"
               >
                 {/* Subtle Background Number */}
-                <span className="absolute -bottom-6 -right-4 text-9xl font-bold text-white/[0.03] select-none pointer-events-none group-hover:text-accent/[0.05] transition-colors duration-500">
+                <span aria-hidden="true" className="absolute -bottom-4 right-3 text-8xl font-bold font-mono text-white/[0.07] select-none pointer-events-none leading-none group-hover:text-accent/[0.12] transition-colors duration-500">
                   {step.id}
                 </span>
 
@@ -95,15 +97,21 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
 
           <ScrollReveal delay={0.6} width="100%">
             <div className="mt-16 text-center">
-            <button 
-              onClick={() => onNavigate?.('method')}
+            <a
+              href={getHrefForView('method')}
+              onClick={(e) => {
+                if (onNavigate && isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  onNavigate('method');
+                }
+              }}
               className="btn btn-tertiary group mx-auto"
             >
               <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
               <span className="relative z-10 flex items-center gap-3">
                 Ver proceso completo <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
               </span>
-            </button>
+            </a>
             </div>
           </ScrollReveal>
         </div>
@@ -180,7 +188,7 @@ const Method: React.FC<MethodProps> = ({ isSection = false, onNavigate }) => {
               className="relative flex items-start gap-8 md:gap-16 group overflow-hidden py-4"
             >
               {/* Massive Background Number */}
-              <span className="absolute -top-12 -right-8 text-[12rem] md:text-[20rem] font-bold text-white/[0.02] select-none pointer-events-none group-hover:text-accent/[0.04] transition-colors duration-1000">
+              <span aria-hidden="true" className="absolute -top-6 right-4 text-[10rem] md:text-[14rem] font-bold font-mono text-white/[0.06] select-none pointer-events-none leading-none group-hover:text-accent/[0.10] transition-colors duration-700">
                 {step.id}
               </span>
               {/* Vertical Dot/Icon */}

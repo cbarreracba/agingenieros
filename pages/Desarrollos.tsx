@@ -1,4 +1,5 @@
 import { smoothScrollToId } from '../utils/scroll';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Projects, { Project } from '../components/Projects';
@@ -151,12 +152,18 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect, 
             Estudiamos, evaluamos, planteamos y ejecutamos desarrollos inmobiliarios con criterio técnico y ecuación económica comprobable. Proyectos para terceros o en sociedad.
           </p>
           <div className="flex justify-center gap-6">
-            <button 
-              onClick={() => smoothScrollToId('contacto')}
-              className="px-8 py-4 bg-accent text-[#071828] font-bold text-[12px] uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
+            <a
+              href="#contacto"
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  smoothScrollToId('contacto');
+                }
+              }}
+              className="btn btn-primary group"
             >
               Evaluar un desarrollo
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -167,7 +174,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect, 
           <div className="mb-24 text-center">
              <div className="flex items-center justify-center gap-6 mb-8">
                <div className="h-px w-12 bg-white/10"></div>
-               <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// El Método</h2>
+               <p className="text-accent font-mono text-sm tracking-widest uppercase">// El Método</p>
                <div className="h-px w-12 bg-white/10"></div>
             </div>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6 uppercase">Proceso de <span className="text-accent">desarrollo</span></h2>
@@ -192,29 +199,30 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect, 
                   </div>
                 )}
                 
-                {/* Number & Icon */}
-                <div className="flex flex-col items-center justify-center relative">
-                   <div className="w-20 h-20 rounded-2xl bg-white/[0.02] border border-white/10 flex items-center justify-center text-accent group-hover:bg-accent/10 transition-colors duration-500 relative z-10">
+                <span aria-hidden="true" className="absolute -bottom-4 right-6 text-8xl font-bold font-mono text-white/[0.07] group-hover:text-accent/[0.12] select-none pointer-events-none leading-none transition-colors duration-500">
+                  {step.id}
+                </span>
+
+                {/* Icon */}
+                <div className="flex flex-col items-center justify-center relative z-10">
+                   <div className="w-20 h-20 rounded-2xl bg-white/[0.02] border border-white/10 flex items-center justify-center text-accent group-hover:bg-accent/10 transition-colors duration-500">
                       <span aria-hidden="true" className="material-symbols-outlined text-3xl">{step.icon}</span>
                    </div>
-                   <span className="absolute text-8xl font-bold text-white/[0.02] -z-0 select-none pointer-events-none translate-x-4">
-                     {step.id}
-                   </span>
                 </div>
 
                 {/* Title & Short */}
-                <div className="flex flex-col justify-center">
-                    <h3 className="text-[12px] font-bold text-accent uppercase tracking-[0.3em] mb-2">{step.subtitle}</h3>
-                    <h4 className="text-2xl md:text-3xl font-bold text-white uppercase tracking-tighter mb-4 group-hover:text-accent transition-colors duration-500">
+                <div className="flex flex-col justify-center relative z-10">
+                    <p className="text-[12px] font-bold text-accent uppercase tracking-[0.3em] mb-2">{step.subtitle}</p>
+                    <h3 className="text-2xl md:text-3xl font-bold text-white uppercase tracking-tighter mb-4 group-hover:text-accent transition-colors duration-500">
                       {step.title}
-                    </h4>
+                    </h3>
                     <p className="text-white font-light leading-relaxed">
                       {step.short}
                     </p>
                 </div>
 
                 {/* Expanded Text */}
-                <div className="flex flex-col justify-center border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-12">
+                <div className="flex flex-col justify-center border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-12 relative z-10">
                    <p className="text-sm text-gray-400 font-light leading-relaxed group-hover:text-gray-300 transition-colors duration-500">
                       {step.expanded}
                    </p>
@@ -231,7 +239,7 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect, 
           <div className="mb-20 text-center">
             <div className="flex items-center justify-center gap-6 mb-8">
                <div className="h-px w-12 bg-white/10"></div>
-               <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// Dirección Ejecutiva</h2>
+               <p className="text-accent font-mono text-sm tracking-widest uppercase">// Dirección Ejecutiva</p>
                <div className="h-px w-12 bg-white/10"></div>
             </div>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6 uppercase">Estructura <span className="text-accent">directiva</span></h2>
@@ -262,12 +270,18 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect, 
           </p>
           
           <div className="flex flex-col items-center">
-            <button 
-                onClick={() => onNavigate('contact')}
-                className="px-8 py-4 bg-accent text-[#071828] font-bold text-[12px] md:text-xs uppercase tracking-[0.2em] rounded hover:bg-white transition-all transform active:scale-95 shadow-[0_10px_30px_rgba(197,179,88,0.2)]"
+            <a
+                href={getHrefForView('contact')}
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    onNavigate('contact');
+                  }
+                }}
+                className="btn btn-primary group"
             >
                 Ir al formulario de contacto
-            </button>
+            </a>
           </div>
         </div>
       </section>

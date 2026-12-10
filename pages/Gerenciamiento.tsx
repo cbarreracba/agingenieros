@@ -1,4 +1,5 @@
 import { smoothScrollToId } from '../utils/scroll';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Method from '../components/Method';
@@ -93,14 +94,20 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
             Asumimos la responsabilidad conducir integralmente, o simplemente auditar o asesorar para llevar adelante tu proyecto de construcción. Planificamos, gestionamos y conducimos el mismo para cumplir los objetivos propuestos, técnicos, económicos y de plazo. Para ello contamos con las herramientas necesarias para visualizar la trazabilidad en cada etapa de obra y tomar decisiones a partir de información objetiva como respaldo.
           </p>
           <div className="flex justify-center gap-6">
-            <button 
-              onClick={() => smoothScrollToId('contacto')}
+            <a
+              href="#contacto"
+              onClick={(e) => {
+                if (isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  smoothScrollToId('contacto');
+                }
+              }}
               className="btn btn-primary group"
             >
               <span className="relative z-10 flex items-center gap-3">
                 Consultar con el equipo <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -116,7 +123,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
           <div className="mb-20 text-center">
             <div className="flex items-center justify-center gap-6 mb-8">
                <div className="h-px w-12 bg-white/10"></div>
-               <h2 className="text-accent font-mono text-sm tracking-widest uppercase">// Liderazgo Técnico</h2>
+               <p className="text-accent font-mono text-sm tracking-widest uppercase">// Liderazgo Técnico</p>
                <div className="h-px w-12 bg-white/10"></div>
             </div>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6 uppercase">Estructura <span className="text-accent">directiva</span></h2>
@@ -151,14 +158,20 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
           </p>
           
           <div className="flex flex-col items-center">
-            <button 
-                onClick={() => onNavigate('contact')}
+            <a
+                href={getHrefForView('contact')}
+                onClick={(e) => {
+                  if (isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    onNavigate('contact');
+                  }
+                }}
                 className="btn btn-primary group"
             >
                 <span className="relative z-10 flex items-center gap-3">
                   Ir al formulario de contacto <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
                 </span>
-            </button>
+            </a>
           </div>
         </div>
       </section>

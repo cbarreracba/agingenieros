@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Project, getProjects, getOptimizedImage, getLocalProjects, initialProjects } from './projectData';
+import { Project, getProjects, getOptimizedImage, generateSrcSet, getLocalProjects, initialProjects } from './projectData';
 import ProjectCard from './ProjectCard';
 import ScrollReveal from './ScrollReveal';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
+
+const BG_URL = "https://lh3.googleusercontent.com/aida-public/AB6AXuDxjyGeHQLWx1NB5Z4ALpn9JvI56b4ctXVcS_eA_DFUCFN0N-CeUXKZO0eji4AveE8LGkusHezJiTi7OGYdh4on5I6wKHwF4i971xEwVn27yYrdHbxstWwlsgDJar6KbKBg1QQoK0HS5EIR3Qv9PKyNLtqa8wuYgFAowufWNCZZN951Q705k3KTx-Zg-u3vEcTqQciofvKlMARGxZlcAHMjiWZICUdOt2fhjKKvo5jNCPMFuTWm2_q6Bvdv7NfbqwTxvQ70hvmLryc";
 
 export type { Project }; // Export type for compatibility
 
@@ -44,9 +47,12 @@ const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll, filterC
       <div className="absolute inset-0 z-0 opacity-10 pointer-events-none">
         <div className="absolute inset-0 bg-primary/40 z-10 mix-blend-multiply"></div>
         <img
-          alt="Architectural background"
+          alt=""
+          aria-hidden="true"
           className="w-full h-[150%] -top-[25%] object-cover grayscale will-change-transform"
-          src={getOptimizedImage("https://lh3.googleusercontent.com/aida-public/AB6AXuDxjyGeHQLWx1NB5Z4ALpn9JvI56b4ctXVcS_eA_DFUCFN0N-CeUXKZO0eji4AveE8LGkusHezJiTi7OGYdh4on5I6wKHwF4i971xEwVn27yYrdHbxstWwlsgDJar6KbKBg1QQoK0HS5EIR3Qv9PKyNLtqa8wuYgFAowufWNCZZN951Q705k3KTx-Zg-u3vEcTqQciofvKlMARGxZlcAHMjiWZICUdOt2fhjKKvo5jNCPMFuTWm2_q6Bvdv7NfbqwTxvQ70hvmLryc", 1920)}
+          src={getOptimizedImage(BG_URL, 1200)}
+          srcSet={generateSrcSet(BG_URL)}
+          sizes="100vw"
           loading="lazy"
           decoding="async"
         />
@@ -89,15 +95,21 @@ const Projects: React.FC<ProjectsProps> = ({ onProjectSelect, onViewAll, filterC
 
         <ScrollReveal delay={0.6} direction="up" width="100%">
           <div className="mt-20 text-center">
-            <button 
-              onClick={onViewAll}
+            <a
+              href={getHrefForView('projects-list')}
+              onClick={(e) => {
+                if (onViewAll && isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  onViewAll();
+                }
+              }}
               className="btn btn-tertiary group mx-auto"
             >
               <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
               <span className="relative z-10 flex items-center gap-3">
                 Ver toda la trayectoria <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
               </span>
-            </button>
+            </a>
           </div>
         </ScrollReveal>
       </div>

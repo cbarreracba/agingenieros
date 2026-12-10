@@ -1,8 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
-import { Project, getProjects, getOptimizedImage, getLocalProjects, initialProjects } from './projectData';
+import { Project, getProjects, getOptimizedImage, generateSrcSet, getLocalProjects, initialProjects } from './projectData';
 import ScrollReveal from './ScrollReveal';
 import { motion } from 'framer-motion';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 
 interface ActualidadProps {
   onProjectSelect?: (project: Project) => void;
@@ -70,17 +71,27 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
           {currentProjects.map((project, index) => (
             <ScrollReveal key={project.id} delay={index * 0.1} direction="up">
-              <motion.div 
+              <motion.a
+                href={getHrefForView('project', project.slug)}
                 whileHover={{ y: -10 }}
-                className="group relative bg-[#0a1929]/40 border border-white/5 rounded-xl overflow-hidden hover:border-accent/40 transition-all duration-700 cursor-pointer"
-                onClick={() => onProjectSelect?.(project)}
+                className="block group relative bg-[#0a1929]/40 border border-white/5 rounded-xl overflow-hidden hover:border-accent/40 transition-all duration-700 cursor-pointer"
+                onClick={(e) => {
+                  if (onProjectSelect && isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    onProjectSelect(project);
+                  }
+                }}
               >
                 <div className="flex flex-col md:flex-row h-full">
                   {/* Image Section */}
                   <div className="md:w-2/5 relative h-48 md:h-auto overflow-hidden">
-                    <img 
-                      src={getOptimizedImage(project.image, 600)} 
+                    <img
+                      src={getOptimizedImage(project.image, 600)}
+                      srcSet={generateSrcSet(project.image)}
+                      sizes="(max-width: 768px) 100vw, 40vw"
                       alt={project.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0"
                     />
                     <div className="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors duration-700"></div>
@@ -99,7 +110,7 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
                       <p className="text-accent text-[12px] font-bold tracking-[0.2em] uppercase mb-2 opacity-70 group-hover:opacity-100 transition-opacity">
                         {project.role}
                       </p>
-                      <h3 className="text-xl font-bold text-white mb-3 group-hover:text-accent transition-colors">
+                      <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-accent transition-colors">
                         {project.title}
                       </h3>
                       <p className="text-gray-400 text-sm font-light leading-relaxed mb-6 line-clamp-3">
@@ -123,17 +134,21 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </motion.a>
             </ScrollReveal>
           ))}
         </div>
 
         <ScrollReveal delay={0.6} direction="up" width="100%">
           <div className="mt-16 text-center">
-            <button 
-              onClick={() => {
+            <a
+              href={getHrefForView('projects-list')}
+              onClick={(e) => {
                 sessionStorage.setItem('projects_list_tab', 'actualidad');
-                onNavigate?.('projects-list');
+                if (onNavigate && isPlainLeftClick(e)) {
+                  e.preventDefault();
+                  onNavigate('projects-list');
+                }
               }}
               className="btn btn-tertiary group mx-auto"
             >
@@ -141,7 +156,7 @@ const Actualidad: React.FC<ActualidadProps> = ({ onProjectSelect, onNavigate }) 
               <span className="relative z-10 flex items-center gap-3">
                 Ver todos los proyectos <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
               </span>
-            </button>
+            </a>
           </div>
         </ScrollReveal>
       </div>

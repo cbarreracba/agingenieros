@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 
 interface CapabilitiesProps {
   isSection?: boolean;
@@ -158,7 +159,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
             >
               {/* Giant Background Number - Only for Internal */}
               {!isSection && (
-                <div className="absolute -bottom-2 -right-2 text-8xl font-bold text-white/[0.01] pointer-events-none select-none leading-none">
+                <div aria-hidden="true" className="absolute -bottom-2 right-4 text-8xl font-bold font-mono text-white/[0.07] group-hover:text-accent/[0.12] pointer-events-none select-none leading-none transition-colors duration-500">
                   {service.id}
                 </div>
               )}
@@ -187,13 +188,19 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
         <div className={`mt-24 text-center transition-all duration-1000 delay-[800ms] ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
           {isSection && (
             <div className="mb-16">
-              <button 
-                onClick={() => onNavigate?.('capabilities')}
+              <a
+                href={getHrefForView('capabilities')}
+                onClick={(e) => {
+                  if (onNavigate && isPlainLeftClick(e)) {
+                    e.preventDefault();
+                    onNavigate('capabilities');
+                  }
+                }}
                 className="btn btn-text group mx-auto"
               >
                 <span>Explorar propuesta profesional completa</span>
                 <span aria-hidden="true" className="material-symbols-outlined">arrow_forward</span>
-              </button>
+              </a>
             </div>
           )}
           <div className="inline-block p-1 h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent w-full max-w-lg mb-12"></div>

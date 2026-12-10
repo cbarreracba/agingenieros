@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 
 interface BusinessAreasProps {
   onNavigate?: (view: string) => void;
@@ -7,7 +8,7 @@ interface BusinessAreasProps {
 
 const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
   const handleUnitClick = (e: React.MouseEvent, view: string) => {
-    if (onNavigate) {
+    if (onNavigate && isPlainLeftClick(e)) {
       e.preventDefault();
       onNavigate(view);
     }
@@ -43,10 +44,10 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
           >
             <a 
               className="group relative block h-full p-10 rounded-2xl bg-white/[0.03] border border-white/10 transition-all duration-500 hover:border-accent/40 hover:-translate-y-2 overflow-hidden shadow-2xl" 
-              href="/gerenciamiento"
+              href={getHrefForView('gerenciamiento')}
               onClick={(e) => handleUnitClick(e, 'gerenciamiento')}
             >
-              <span className="absolute -bottom-4 -right-2 text-8xl font-bold text-white/[0.02] pointer-events-none select-none group-hover:text-accent/[0.05] transition-colors">
+              <span aria-hidden="true" className="absolute -bottom-3 right-4 text-8xl font-bold font-mono text-white/[0.07] pointer-events-none select-none leading-none group-hover:text-accent/[0.12] transition-colors duration-500">
                 01
               </span>
               <div className="relative z-10">
@@ -78,10 +79,10 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
           >
             <a 
               className="group relative block h-full p-10 rounded-2xl bg-white/[0.03] border border-white/10 transition-all duration-500 hover:border-accent/40 hover:-translate-y-2 overflow-hidden shadow-2xl" 
-              href="/desarrollos"
+              href={getHrefForView('desarrollos')}
               onClick={(e) => handleUnitClick(e, 'desarrollos')}
             >
-              <span className="absolute -bottom-4 -right-2 text-8xl font-bold text-white/[0.02] pointer-events-none select-none group-hover:text-accent/[0.05] transition-colors">
+              <span aria-hidden="true" className="absolute -bottom-3 right-4 text-8xl font-bold font-mono text-white/[0.07] pointer-events-none select-none leading-none group-hover:text-accent/[0.12] transition-colors duration-500">
                 02
               </span>
               <div className="relative z-10">
@@ -113,10 +114,10 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
           >
             <a 
               className="group relative block h-full p-10 rounded-2xl bg-white/[0.03] border border-white/10 transition-all duration-500 hover:border-accent/40 hover:-translate-y-2 overflow-hidden shadow-2xl" 
-              href="/construccion"
+              href={getHrefForView('construccion')}
               onClick={(e) => handleUnitClick(e, 'construccion')}
             >
-              <span className="absolute -bottom-4 -right-2 text-8xl font-bold text-white/[0.02] pointer-events-none select-none group-hover:text-accent/[0.05] transition-colors">
+              <span aria-hidden="true" className="absolute -bottom-3 right-4 text-8xl font-bold font-mono text-white/[0.07] pointer-events-none select-none leading-none group-hover:text-accent/[0.12] transition-colors duration-500">
                 03
               </span>
               <div className="relative z-10">

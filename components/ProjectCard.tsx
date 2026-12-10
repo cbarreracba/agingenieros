@@ -3,6 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { useMagnetic } from '../hooks/useMagnetic';
 import { Project, getOptimizedImage, generateSrcSet } from './projectData';
 import ImageWithSkeleton from './ImageWithSkeleton';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 
 interface ProjectCardProps {
   project: Project;
@@ -11,7 +12,7 @@ interface ProjectCardProps {
   onProjectSelect?: (project: Project) => void;
 }
 
-const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, index, isVisible, onProjectSelect }, ref) => {
+const ProjectCard = forwardRef<HTMLAnchorElement, ProjectCardProps>(({ project, index, isVisible, onProjectSelect }, ref) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const magneticEffect = useMagnetic(0.2);
 
@@ -50,14 +51,21 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, ind
   };
 
   return (
-    <motion.div
-      onClick={() => onProjectSelect && onProjectSelect(project)}
+    <motion.a
+      ref={ref}
+      href={getHrefForView('project', project.slug)}
+      onClick={(e) => {
+        if (onProjectSelect && isPlainLeftClick(e)) {
+          e.preventDefault();
+          onProjectSelect(project);
+        }
+      }}
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       whileHover="hover"
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, delay: index * 0.05, ease: [0.33, 1, 0.68, 1] as any }}
-      className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/5 cursor-pointer bg-[#050e17] shadow-2xl"
+      className="block group relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/5 cursor-pointer bg-[#050e17] shadow-2xl"
     >
       {/* Background Glow on Hover - Static but fades in */}
       <motion.div 
@@ -132,7 +140,7 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, ind
                 hover: { color: "#C5B358" }
               }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-white text-2xl md:text-3xl font-bold tracking-tight leading-tight transition-colors duration-400"
+              className="text-white text-2xl font-bold tracking-tight leading-tight transition-colors duration-400"
             >
               {project.title}
             </motion.h3>
@@ -179,7 +187,7 @@ const ProjectCard = forwardRef<HTMLDivElement, ProjectCardProps>(({ project, ind
               >arrow_forward</motion.span>
           </motion.div>
       </div>
-    </motion.div>
+    </motion.a>
   );
 });
 

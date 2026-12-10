@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Project, getProjects, getOptimizedImage, generateSrcSet, getLocalProjects, initialProjects } from './projectData';
 import ImageWithSkeleton from './ImageWithSkeleton';
 import { motion, AnimatePresence } from 'framer-motion';
+import { getHrefForView, isPlainLeftClick } from '../utils/navigation';
 
 interface ProjectsListProps {
   onProjectSelect: (project: Project) => void;
@@ -49,11 +50,20 @@ const ProjectCard: React.FC<{ project: Project; index: number; onClick: () => vo
     >
       <article
         ref={cardRef}
-        onClick={onClick}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className="group relative aspect-square bg-surface-dark cursor-pointer overflow-hidden rounded-xl border border-white/10 hover:border-accent/50 hover:shadow-[0_15px_30px_-10px_rgba(197,179,88,0.15)] transition-all duration-500 ease-luxury"
       >
+        <a
+          href={getHrefForView('project', project.slug)}
+          onClick={(e) => {
+            if (isPlainLeftClick(e)) {
+              e.preventDefault();
+              onClick();
+            }
+          }}
+          className="block w-full h-full"
+        >
         {/* Background Image with Parallax */}
         <div 
             className="absolute inset-0 overflow-hidden transition-transform duration-300 ease-out"
@@ -90,9 +100,9 @@ const ProjectCard: React.FC<{ project: Project; index: number; onClick: () => vo
            </div>
 
            {/* Title */}
-           <h3 className="text-xl md:text-2xl font-bold text-white mb-2 leading-tight group-hover:text-accent transition-colors duration-300">
+           <h2 className="text-xl md:text-2xl font-bold text-white mb-2 leading-tight group-hover:text-accent transition-colors duration-300">
              {project.title}
-           </h3>
+           </h2>
            
            {/* Separator Line */}
            <div className="h-[1px] w-12 bg-accent/50 mb-3 group-hover:w-full transition-all duration-500 ease-out"></div>
@@ -109,6 +119,7 @@ const ProjectCard: React.FC<{ project: Project; index: number; onClick: () => vo
               Ver Proyecto <span aria-hidden="true" className="material-symbols-outlined text-sm transition-transform duration-300 group-hover:translate-x-1">arrow_forward</span>
            </div>
         </div>
+        </a>
       </article>
     </motion.div>
   );
@@ -293,7 +304,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({ onProjectSelect }) => {
                         <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6">
                             <span aria-hidden="true" className="material-symbols-outlined text-4xl text-gray-600">search_off</span>
                         </div>
-                        <h3 className="text-xl text-white font-bold mb-2">Sin resultados</h3>
+                        <h2 className="text-xl text-white font-bold mb-2">Sin resultados</h2>
                         <p className="text-gray-400">No se encontraron proyectos con los filtros seleccionados.</p>
                         <button 
                             onClick={() => { setFilterCategory('TODOS'); setFilterRole('TODOS'); }}

@@ -39,7 +39,9 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
       observer.observe(sectionRef.current);
     }
 
-    return () => observer.disconnect();
+    const SubHeading = isSection ? 'h3' : 'h2';
+
+  return () => observer.disconnect();
   }, []);
 
   const validate = () => {
@@ -113,6 +115,8 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
     }
   };
 
+  const SubHeading = isSection ? 'h3' : 'h2';
+
   return (
     <section 
       id="contacto" 
@@ -141,10 +145,10 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
           <span aria-hidden="true" className="material-symbols-outlined text-xl">check</span>
         </div>
         <div>
-          <h4 className="font-bold text-accent mb-1">¡Mensaje Enviado!</h4>
+          <p className="font-bold text-accent mb-1">¡Mensaje Enviado!</p>
           <p className="text-sm text-gray-200">Hemos recibido su consulta técnica. Nos pondremos en contacto a la brevedad.</p>
         </div>
-        <button onClick={() => setShowSuccess(false)} className="text-gray-400 hover:text-white transition-colors">
+        <button type="button" aria-label="Cerrar notificación" onClick={() => setShowSuccess(false)} className="text-gray-400 hover:text-white transition-colors">
           <span aria-hidden="true" className="material-symbols-outlined">close</span>
         </button>
       </div>
@@ -204,7 +208,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                     <span aria-hidden="true" className="material-symbols-outlined text-2xl">call</span>
                 </div>
                 <div>
-                  <h5 className="text-white font-bold mb-1 tracking-tight">Ing. Ariel Bevilacqua</h5>
+                  <SubHeading className="text-white font-bold text-lg mb-1 tracking-tight">Ing. Ariel Bevilacqua</SubHeading>
                   <p className="text-accent text-sm font-mono opacity-80 mb-1">Gerenciamiento / Dirección</p>
                   <p className="text-gray-400 font-mono text-lg tracking-wider">11 2286-6129</p>
                 </div>
@@ -215,7 +219,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                     <span aria-hidden="true" className="material-symbols-outlined text-2xl">call</span>
                 </div>
                 <div>
-                  <h5 className="text-white font-bold mb-1 tracking-tight">Ing. Gabriel Velasquez</h5>
+                  <SubHeading className="text-white font-bold text-lg mb-1 tracking-tight">Ing. Gabriel Velasquez</SubHeading>
                   <p className="text-accent text-sm font-mono opacity-80 mb-1">Consultoría / Gestión Económica</p>
                   <p className="text-gray-400 font-mono text-lg tracking-wider">11 3235-3357</p>
                 </div>
@@ -226,7 +230,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                     <span className="material-symbols-outlined text-2xl" aria-hidden="true">mail</span>
                 </div>
                 <div>
-                  <h5 className="text-white font-bold mb-1 tracking-tight">Canal Directo</h5>
+                  <SubHeading className="text-white font-bold text-lg mb-1 tracking-tight">Canal Directo</SubHeading>
                   <p className="text-gray-300 font-light leading-relaxed text-lg max-w-md group-hover/item:text-accent transition-colors">info@agmas.com.ar</p>
                 </div>
               </div>
@@ -234,7 +238,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
 
             {!isSection && (
               <div className="p-8 border border-white/5 rounded-2xl bg-[#0a1929]/40 backdrop-blur-sm">
-                <h4 className="text-accent text-[12px] font-mono tracking-[0.4em] uppercase mb-4">Ubicación Estratégica</h4>
+                <p className="text-accent text-[12px] font-mono tracking-[0.3em] uppercase font-bold mb-4">Ubicación Estratégica</p>
                 <p className="text-white font-light text-lg">
                   Nuestra base operativa centralizada nos permite coordinar proyectos en todo el territorio con despliegue técnico inmediato.
                 </p>
@@ -247,7 +251,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
             <div className="relative glass-form rounded-2xl p-8 md:p-12 border border-white/5 shadow-2xl">
               <div className="absolute -top-4 -right-4 w-24 h-24 bg-accent/10 rounded-full blur-2xl -z-10 group-hover:bg-accent/20 transition-all"></div>
               
-              <h3 className="text-white font-bold uppercase tracking-[0.3em] text-xs mb-12 border-b border-white/5 pb-4">Formulario de Relevamiento Técnico</h3>
+              <SubHeading className="text-white font-bold uppercase tracking-[0.15em] text-lg mb-12 border-b border-white/10 pb-4">Formulario de Relevamiento Técnico</SubHeading>
               
               <form className="space-y-12" onSubmit={handleSubmit} noValidate>
                 <div className="relative z-0 w-full group">
