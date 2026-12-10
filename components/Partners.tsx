@@ -149,10 +149,10 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
                   <div className="mt-auto flex items-center justify-center md:justify-start w-full">
                     <button 
                       onClick={() => onNavigate?.('partners')}
-                      className="group relative px-8 py-4 bg-white/5 border border-white/10 text-white rounded-full overflow-hidden transition-all duration-500 hover:border-accent/50 hover:bg-accent/5 mx-auto md:mx-0"
+                      className="group relative w-full px-8 py-4 bg-white/5 border border-white/10 text-white rounded overflow-hidden transition-all duration-500 hover:border-accent/50 hover:bg-accent/5"
                     >
                       <div className="absolute inset-0 bg-accent translate-y-[101%] group-hover:translate-y-0 transition-transform duration-700 opacity-10"></div>
-                      <span className="relative z-10 text-[12px] font-bold tracking-[0.2em] uppercase flex items-center gap-2">
+                      <span className="relative z-10 text-[12px] font-bold tracking-[0.2em] uppercase flex items-center justify-center gap-2 whitespace-nowrap">
                         Ver perfil completo <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-2 transition-transform">arrow_forward</span>
                       </span>
                     </button>
