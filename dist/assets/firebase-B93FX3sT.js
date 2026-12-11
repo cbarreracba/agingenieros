@@ -1,0 +1,1 @@
+import{c as o,d as r}from"./vendor-firebase-admin-B4nP5Kn0.js";import"./vendor-firebase-db-DWYguiIp.js";import{app as t}from"./firebase-db-CezKzh2g.js";import{db as f}from"./firebase-db-CezKzh2g.js";const m=o(t),s=r(t);export{t as app,m as auth,f as db,s as storage};
