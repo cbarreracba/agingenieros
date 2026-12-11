@@ -1,7 +1,4 @@
 
-import { db, storage } from '../firebase';
-import { collection, getDocs, doc, setDoc, deleteDoc, query, orderBy } from 'firebase/firestore';
-import { ref, deleteObject } from 'firebase/storage';
 import { handleFirestoreError, OperationType } from '../utils/firestoreError';
 
 export interface GalleryImage {
@@ -54,21 +51,45 @@ export const getBasePath = () => {
 
 // Image Optimization Utilities
 const PALACIO_LOCAL_WEBP = '/assets/images/palacio-libertad-1200.webp';
+const PROJECT_LOCAL_FALLBACKS: Array<{ match: RegExp; path: string }> = [
+  { match: /palacio|cck/i, path: PALACIO_LOCAL_WEBP },
+  { match: /colon|colón/i, path: '/assets/images/projects/teatro-colon.webp' },
+  { match: /city/i, path: '/assets/images/projects/city-center.webp' },
+  { match: /pasteur/i, path: '/assets/images/projects/hospital-pasteur.webp' },
+  { match: /viviendas|ypf|barrio/i, path: '/assets/images/projects/viviendas-ypf.webp' },
+  { match: /aeropuerto/i, path: '/assets/images/projects/aeropuerto-cordoba.webp' },
+  { match: /sidersa/i, path: '/assets/images/projects/sidersa.webp' },
+  { match: /epet/i, path: '/assets/images/projects/epet-23.webp' },
+];
+
+function getLocalFallbackForProject(project: Project): string {
+  const key = `${project.id} ${project.slug} ${project.title}`;
+  const found = PROJECT_LOCAL_FALLBACKS.find(entry => entry.match.test(key));
+  return found ? found.path : '/assets/images/projects/obra-infraestructura.webp';
+}
 
 export const sanitizeProjectImages = (project: Project): Project => {
   const isPalacio = /palacio|cck/i.test(`${project.id} ${project.slug} ${project.title}`);
-  if (!isPalacio) return project;
+  const localFallback = getLocalFallbackForProject(project);
 
-  const replaceIfBase64 = (url?: string) =>
-    url && url.startsWith('data:image/') ? PALACIO_LOCAL_WEBP : url || '';
+  const sanitizeUrl = (url?: string): string => {
+    if (!url) return '';
+    if (url.startsWith('data:image/')) {
+      return isPalacio ? PALACIO_LOCAL_WEBP : url;
+    }
+    if (url.includes('images.unsplash.com')) {
+      return localFallback;
+    }
+    return url;
+  };
 
   return {
     ...project,
-    image: replaceIfBase64(project.image),
+    image: sanitizeUrl(project.image),
     gallery: Array.isArray(project.gallery)
       ? project.gallery.map(item => ({
           ...item,
-          url: replaceIfBase64(item.url),
+          url: sanitizeUrl(item.url),
         }))
       : [],
   };
@@ -152,8 +173,8 @@ export const initialProjects: Project[] = [
     status: "Finalizado",
     description: "Considerado uno de los cinco mejores teatros de ópera del mundo.",
     fullDescription: "Adecuaciones estructurales, puesta en valor e instalaciones de Areas laterales y subsuelos y Restauración del Foyer Principal y Salón Dorado del Teatro Colon. El Teatro Colón es un teatro de ópera de la ciudad de Buenos Aires. Por su tamaño, acústica y trayectoria, está considerado uno de los cinco mejores del mundo. Según una encuesta realizada por el experto en acústica Leo Beranek a destacados directores internacionales de ópera y de orquesta, el Teatro Colón posee la sala con la mejor acústica para ópera y la tercera mejor para conciertos del mundo. Su intervención se dividió en dos partes, una llamada Industrial, donde se hicieron refuerzos estructurales, construcciones de alta complejidad como sala de ensayos moderna y la instalación de tecnología de punta. La otra es la restauración del edificio histórico en manos de los profesionales más destacados de Sudamérica",
-    image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=1200",
-    gallery: [{ url: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=1200", caption: "Interior del Teatro Colón" }],
+    image: "/assets/images/projects/teatro-colon.webp",
+    gallery: [{ url: "/assets/images/projects/teatro-colon.webp", caption: "Interior del Teatro Colón" }],
     challenge: "",
     approach: "",
     specs: {
@@ -181,8 +202,8 @@ export const initialProjects: Project[] = [
     status: "Finalizado",
     description: "Complejo edilicio constituido por Hotel 5 estrellas, casino y convenciones.",
     fullDescription: "Construcción integral de complejo edilicio constituido por Hotel 5 estrellas, edificio comercial, gastronómico y salón de convenciones, edificio casino, estacionamiento subterráneo capac. 2000 cocheras, accesos vehiculares y peatonales. Sup. Cubierta: 132.000 m2",
-    image: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&q=80&w=1200",
-    gallery: [{ url: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&q=80&w=1200", caption: "Vista del complejo" }],
+    image: "/assets/images/projects/city-center.webp",
+    gallery: [{ url: "/assets/images/projects/city-center.webp", caption: "Vista del complejo" }],
     challenge: "",
     approach: "",
     specs: {
@@ -210,8 +231,8 @@ export const initialProjects: Project[] = [
     status: "Finalizado",
     description: "Hospital de alta complejidad de 25.000 m2 de superficie.",
     fullDescription: "Construcción integral del Hospital de alta complejidad de 25000 m2 de superficie en Villa María, Córdoba.",
-    image: "https://images.unsplash.com/photo-1586773860418-d3b9797d163a?auto=format&fit=crop&q=80&w=1200",
-    gallery: [{ url: "https://images.unsplash.com/photo-1586773860418-d3b9797d163a?auto=format&fit=crop&q=80&w=1200", caption: "Fachada del Hospital" }],
+    image: "/assets/images/projects/hospital-pasteur.webp",
+    gallery: [{ url: "/assets/images/projects/hospital-pasteur.webp", caption: "Fachada del Hospital" }],
     challenge: "",
     approach: "",
     specs: {
@@ -239,8 +260,8 @@ export const initialProjects: Project[] = [
     status: "Finalizado",
     description: "Ejecución de 26 edificios y obras de infraestructura integral.",
     fullDescription: "Ejecución de 26 edificios de PB + 3 niveles con una totalidad de 1038 Unidades Funcionales de 2 y 3 dormitorios. Superficie Cubierta 92.000 m2. A partir del 01-feb-2020, también la coordinación de las obras de Infraestructura del Barrio (Red de agua, cloacas Media y Baja Tensión, ejecución de calles pavimentadas y veredas, A. Publico y parquización)",
-    image: "https://images.unsplash.com/photo-1590059132213-f91590b121bc?auto=format&fit=crop&q=80&w=1200",
-    gallery: [{ url: "https://images.unsplash.com/photo-1590059132213-f91590b121bc?auto=format&fit=crop&q=80&w=1200", caption: "Complejo habitacional" }],
+    image: "/assets/images/projects/viviendas-ypf.webp",
+    gallery: [{ url: "/assets/images/projects/viviendas-ypf.webp", caption: "Complejo habitacional" }],
     challenge: "",
     approach: "",
     specs: {
@@ -268,8 +289,8 @@ export const initialProjects: Project[] = [
     status: "Finalizado",
     description: "Expansión de terminal y ampliación de plataforma de aviones.",
     fullDescription: "La obra del Aeropuerto de Córdoba, posee un total de 34000 m2, distribuidos en 2 niveles principales, el de embarque en el nivel superior y el del área de llegadas en planta baja. Viaducto sobre elevado y ampliación plataforma de aviones.",
-    image: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&q=80&w=1200",
-    gallery: [{ url: "https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&q=80&w=1200", caption: "Pista y terminal" }],
+    image: "/assets/images/projects/aeropuerto-cordoba.webp",
+    gallery: [{ url: "/assets/images/projects/aeropuerto-cordoba.webp", caption: "Pista y terminal" }],
     challenge: "",
     approach: "",
     specs: {
@@ -297,7 +318,7 @@ export const initialProjects: Project[] = [
     status: "En ejecución",
     description: "Gerenciamiento para la Empresa DINALE SA de la Unidad De Detención N° 11 Etapa 1.",
     fullDescription: "El proyecto consistió en la incorporación a los hechos existentes de un pabellón de máxima seguridad, 4 garitas de vigilancia, muralla y cercos perimetrales de seguridad. El nuevo pabellón se sumó al sector de máxima seguridad de la unidad ampliando con sus murallas y sus cercos. Se amplió el anillo de circulación perimetral, que será utilizada por vehículos de traslado de detenidos, visitas, y vehículos de servicios, incorporando el nuevo pabellón.",
-    image: "https://images.unsplash.com/photo-1541888946425-d81bb1930060?auto=format&fit=crop&q=80&w=1200",
+    image: "/assets/images/projects/obra-infraestructura.webp",
     gallery: [],
     challenge: "",
     approach: "",
@@ -323,7 +344,7 @@ export const initialProjects: Project[] = [
     status: "En ejecución",
     description: "Gerenciamiento para la Empresa DINALE SA de la Unidad De Detención N° 11 Etapa 2.",
     fullDescription: "El proyecto consiste en la incorporación a los hechos existentes de un pabellón de máxima seguridad, 2 garitas de vigilancia, muralla y cercos perimetrales de seguridad. El nuevo pabellón se sumará al sector de máxima seguridad de la unidad ampliando con sus murallas y sus cercos, pero el ingreso al mismo será a través del actual ingreso a la U11. Se ampliará el anillo de circulación perimetral, que será utilizada por vehículos de traslado de detenidos, visitas, y vehículos de servicios, incorporando el nuevo pabellón.",
-    image: "https://images.unsplash.com/photo-1590674852885-ce81b1772a0b?auto=format&fit=crop&q=80&w=1200",
+    image: "/assets/images/projects/obra-infraestructura.webp",
     gallery: [],
     challenge: "",
     approach: "",
@@ -349,7 +370,7 @@ export const initialProjects: Project[] = [
     status: "En ejecución",
     description: "Servicio de Consultoría y Control de Gestión de Obra para la empresa CINTER.",
     fullDescription: "Servicio de Consultoría y Control de Gestión de Obra en la Obra que Cinter construye para SIDERSA en San Nicolás en lo que será la primera acería integral nueva en Argentina en 50 años, con una capacidad de 360,000 toneladas, enfocada en la producción sustentable de acero. Se proyecta como una de las plantas más modernas del mundo para la producción de \"acero verde\".",
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=1200",
+    image: "/assets/images/projects/sidersa.webp",
     gallery: [],
     challenge: "",
     approach: "",
@@ -375,7 +396,7 @@ export const initialProjects: Project[] = [
     status: "En ejecución",
     description: "Gerenciamiento para la empresa DINALE SA del nuevo edificio escolar.",
     fullDescription: "El edificio contará para el área pedagógica con 10 aulas, 1 aula de representación gráfica, 1 multipropósito, 19 talleres, biblioteca, y 1 laboratorio de física, química y biología; también SUM, áreas de gestión, apoyo y extensión, de servicios, y otros sectores de circulación y accesos, eventuales y exterior, en aproximadamente 4000 m2 de superficie.",
-    image: "https://images.unsplash.com/photo-1541339907198-e08759dfc3ef?auto=format&fit=crop&q=80&w=1200",
+    image: "/assets/images/projects/epet-23.webp",
     gallery: [],
     challenge: "",
     approach: "",
@@ -412,6 +433,10 @@ export const getLocalProjects = (): Project[] => {
 
 export const getProjects = async (forceRefresh = false): Promise<Project[]> => {
   try {
+    const [{ db }, { collection, getDocs }] = await Promise.all([
+      import('../firebase-db'),
+      import('firebase/firestore'),
+    ]);
     const projectsCol = collection(db, 'projects');
     const snapshot = await getDocs(projectsCol);
     
@@ -444,6 +469,10 @@ export const getProjects = async (forceRefresh = false): Promise<Project[]> => {
 
 export const saveProjectToDB = async (project: Project): Promise<boolean> => {
   try {
+    const [{ db }, { doc, setDoc }] = await Promise.all([
+      import('../firebase-db'),
+      import('firebase/firestore'),
+    ]);
     const projectRef = doc(db, 'projects', project.id);
     await setDoc(projectRef, project, { merge: true });
     return true;
@@ -455,6 +484,11 @@ export const saveProjectToDB = async (project: Project): Promise<boolean> => {
 
 export const deleteProjectFromDB = async (project: Project): Promise<boolean> => {
   try {
+    const [{ db, storage }, { doc, setDoc, deleteDoc }, { ref, deleteObject }] = await Promise.all([
+      import('../firebase'),
+      import('firebase/firestore'),
+      import('firebase/storage'),
+    ]);
     // 1. If it's a demo project (in initialProjects), we must mark it as deleted in DB
     // so it doesn't "respawn" from the hardcoded array.
     const isDemo = initialProjects.some(p => p.id === project.id);

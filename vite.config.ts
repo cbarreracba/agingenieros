@@ -11,7 +11,10 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) return;
-          if (id.includes('firebase')) return 'vendor-firebase';
+          if (id.includes('firebase/auth') || id.includes('firebase/storage') || id.includes('@firebase/auth') || id.includes('@firebase/storage')) {
+            return 'vendor-firebase-admin';
+          }
+          if (id.includes('firebase')) return 'vendor-firebase-db';
           if (id.includes('framer-motion')) return 'vendor-motion';
           if (id.includes('quill') || id.includes('react-quill')) return 'vendor-editor';
           if (id.includes('react-dom') || id.includes('/react/') || id.includes('react-helmet-async')) {
