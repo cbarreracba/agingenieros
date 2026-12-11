@@ -8,10 +8,11 @@ interface PartnersProps {
 }
 
 const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPartnerCVSelect }) => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(!isSection);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!isSection) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -19,7 +20,7 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.02 }
     );
 
     if (sectionRef.current) {
@@ -73,7 +74,7 @@ const Partners: React.FC<PartnersProps> = ({ isSection = false, onNavigate, onPa
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
         {/* HEADER SECTION */}
-        <div className={`mb-20 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className={`mb-20 text-center transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <Heading className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6 uppercase">
             Socios <span className="text-accent">fundadores</span>
           </Heading>

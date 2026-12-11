@@ -7,9 +7,9 @@ interface ContactProps {
 }
 
 const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(!isSection);
   const sectionRef = useRef<HTMLDivElement>(null);
-  
+
   const [formData, setFormData] = useState({
     nombre: '',
     email: '',
@@ -25,6 +25,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
   const [serverError, setServerError] = useState('');
 
   useEffect(() => {
+    if (!isSection) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -32,7 +33,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.02 }
     );
 
     if (sectionRef.current) {
@@ -188,7 +189,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                   <span className="text-accent text-xs font-bold tracking-[0.2em] uppercase">Contacto</span>
                 </div>
                 <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-none uppercase">
-                  Hablemos de su <span className="text-accent">Proyecto</span>
+                  Hablemos de tu <span className="text-accent">Proyecto</span>
                 </h2>
                 <div className="space-y-4 text-gray-400 text-lg font-light leading-relaxed max-w-xl">
                   <p>
@@ -219,7 +220,7 @@ const Contact: React.FC<ContactProps> = ({ isSection = false }) => {
                     <span aria-hidden="true" className="material-symbols-outlined text-2xl">call</span>
                 </div>
                 <div>
-                  <SubHeading className="text-white font-bold text-lg mb-1 tracking-tight">Ing. Gabriel Velasquez</SubHeading>
+                  <SubHeading className="text-white font-bold text-lg mb-1 tracking-tight">Ing. Gabriel Velásquez</SubHeading>
                   <p className="text-accent text-sm font-mono opacity-80 mb-1">Consultoría / Gestión Económica</p>
                   <p className="text-gray-400 font-mono text-lg tracking-wider">11 3235-3357</p>
                 </div>

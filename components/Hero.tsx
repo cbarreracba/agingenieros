@@ -84,19 +84,19 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
           </div>
       </motion.div>
 
-      <div className="relative z-20 max-w-7xl mx-auto px-6 w-full py-8 md:py-12 lg:py-16">
+      <div className="relative z-20 max-w-7xl mx-auto px-6 w-full py-6 md:py-12 lg:py-16">
         <motion.div 
           className="flex flex-col max-w-5xl"
           initial="hidden"
           animate="visible"
         >
           
-          {/* Tagline - First in sequence (0.2s) */}
-          <div className="overflow-hidden mb-6">
+          {/* Tagline */}
+          <div className="overflow-hidden mb-4 md:mb-6">
             <motion.div 
               initial={{ y: "110%" }}
               animate={{ y: "0%" }}
-              transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1], delay: 0.2 } as any}
+              transition={{ duration: 0.45, ease: [0.33, 1, 0.68, 1], delay: 0.05 } as any}
               className="flex items-center gap-3"
             >
               <div className="h-[2px] w-12 bg-accent shadow-[0_0_10px_rgba(197,179,88,0.5)]"></div>
@@ -106,45 +106,45 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             </motion.div>
           </div>
 
-          {/* H1 Title - Second in sequence (0.4s and 0.5s) */}
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-8 tracking-tight max-w-4xl uppercase">
+          {/* H1 Title */}
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] mb-5 md:mb-8 tracking-tight max-w-4xl uppercase">
             <div className="overflow-hidden">
               <motion.div 
                 initial={{ y: "110%" }}
                 animate={{ y: "0%" }}
-                transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1], delay: 0.4 } as any}
+                transition={{ duration: 0.45, ease: [0.33, 1, 0.68, 1], delay: 0.12 } as any}
               >
                 Gestión profesional en obras y proyectos
               </motion.div>
             </div>
-            <div className="relative inline-block h-[3px] w-24 bg-accent mt-4">
+            <div className="relative inline-block h-[3px] w-24 bg-accent mt-3 md:mt-4">
               <motion.span 
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 1.2, delay: 1.4, ease: [0.22, 1, 0.36, 1] } as any}
+                transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] } as any}
                 className="absolute inset-0 bg-accent shadow-[0_0_20px_rgba(197,179,88,0.6)] origin-left"
               ></motion.span>
             </div>
           </h1>
 
-          {/* Description - Third in sequence (0.7s) */}
-          <div className="overflow-hidden mb-12">
+          {/* Description */}
+          <div className="overflow-hidden mb-6 md:mb-12">
               <motion.p 
                 initial={{ y: "110%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.9, ease: [0.33, 1, 0.68, 1], delay: 0.7 } as any}
-                className="text-gray-300 text-base md:text-xl font-light leading-relaxed max-w-4xl border-l-[3px] border-accent/40 pl-8"
+                transition={{ duration: 0.45, ease: [0.33, 1, 0.68, 1], delay: 0.2 } as any}
+                className="text-gray-300 text-base md:text-xl font-light leading-relaxed max-w-4xl border-l-[3px] border-accent/40 pl-6 md:pl-8"
               >
                 Respaldamos cada decisión con más de 30 años de experiencia en obras de gran escala. Aportamos estructura, método y trazabilidad técnica para asegurar la excelencia en proyectos de alta complejidad.
               </motion.p>
           </div>
 
-          {/* Interactive Marquee (Mobile) / Static Grid (Desktop) - Fourth in sequence (1.0s) */}
-          <div className="overflow-hidden mb-12 relative px-2">
+          {/* Interactive Marquee (Mobile) / Static Grid (Desktop) */}
+          <div className="overflow-hidden mb-6 md:mb-12 relative px-2">
             <motion.div
               initial={{ y: "110%", opacity: 0 }}
               animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1], delay: 1.0 } as any}
+              transition={{ duration: 0.45, ease: [0.33, 1, 0.68, 1], delay: 0.26 } as any}
             >
               {/* DESKTOP: Static Grid */}
               <div className="hidden md:flex flex-wrap gap-4">
@@ -211,13 +211,13 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             </motion.div>
           </div>
 
-          {/* Buttons - Final in sequence (1.3s) - Magnetic Trail Removed */}
+          {/* Buttons */}
           <div className="overflow-hidden">
             <motion.div 
               initial={{ y: "110%", opacity: 0 }}
               animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 0.8, ease: [0.33, 1, 0.68, 1], delay: 1.3 } as any}
-              className="flex flex-col sm:flex-row gap-6 w-full"
+              transition={{ duration: 0.45, ease: [0.33, 1, 0.68, 1], delay: 0.32 } as any}
+              className="flex flex-col sm:flex-row gap-3 sm:gap-6 w-full"
             >
               <div className="relative w-full sm:w-auto">
                 <motion.a
@@ -265,10 +265,10 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
 
       <motion.div 
         initial={{ opacity: 0 }}
-        animate={{ opacity: 0.3 }}
-        transition={{ delay: 2.5, duration: 1 }}
+        animate={{ opacity: 0.35 }}
+        transition={{ delay: 0.6, duration: 0.5 }}
         whileHover={{ opacity: 1 }}
-        className="absolute bottom-10 left-0 right-0 flex justify-center z-20 animate-bounce-slow"
+        className="hidden md:flex absolute bottom-10 left-0 right-0 justify-center z-20"
       >
         <span aria-hidden="true" className="material-symbols-outlined text-accent text-4xl">keyboard_arrow_down</span>
       </motion.div>

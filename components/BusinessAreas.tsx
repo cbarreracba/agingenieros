@@ -61,7 +61,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
                   Control, trazabilidad y toma de decisiones en obras de alta complejidad.
                 </p>
                 <div className="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-[0.2em] opacity-60 group-hover:opacity-100 transition-opacity">
-                  <span>Ver Landing</span>
+                  <span>Explorar Gerenciamiento</span>
                   <span aria-hidden="true" className="material-symbols-outlined text-lg translate-x-0 group-hover:translate-x-2 transition-transform duration-500">
                     arrow_forward
                   </span>
@@ -96,7 +96,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
                   Del análisis de locación a la comercialización. Proyectos propios y en sociedad.
                 </p>
                 <div className="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-[0.2em] opacity-60 group-hover:opacity-100 transition-opacity">
-                  <span>Ver Landing</span>
+                  <span>Explorar Desarrollos</span>
                   <span aria-hidden="true" className="material-symbols-outlined text-lg translate-x-0 group-hover:translate-x-2 transition-transform duration-500">
                     arrow_forward
                   </span>
@@ -131,7 +131,7 @@ const BusinessAreas: React.FC<BusinessAreasProps> = ({ onNavigate }) => {
                   Ejecución integral bajo modelo EPC, entre otras modalidades de construcción. Logística, ingeniería y administración de obra.
                 </p>
                 <div className="flex items-center gap-2 text-accent text-xs font-bold uppercase tracking-[0.2em] opacity-60 group-hover:opacity-100 transition-opacity">
-                  <span>Ver Landing</span>
+                  <span>Explorar Construcción</span>
                   <span aria-hidden="true" className="material-symbols-outlined text-lg translate-x-0 group-hover:translate-x-2 transition-transform duration-500">
                     arrow_forward
                   </span>

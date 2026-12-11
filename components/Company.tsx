@@ -7,10 +7,11 @@ interface CompanyProps {
 }
 
 const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(!isSection);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!isSection) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -18,7 +19,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.02 }
     );
 
     if (sectionRef.current) {
@@ -52,7 +53,7 @@ const Company: React.FC<CompanyProps> = ({ isSection = false, onNavigate }) => {
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
-            <div className={`lg:col-span-12 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            <div className={`lg:col-span-12 transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
               <div className="flex items-center gap-3 mb-8">
                 <div className="h-[2px] w-8 bg-accent"></div>
                 <span className="text-accent text-xs font-bold tracking-[0.2em] uppercase">Identidad Institucional</span>

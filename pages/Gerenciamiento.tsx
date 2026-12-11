@@ -14,26 +14,6 @@ interface GerenciamientoProps {
 }
 
 const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSelect, onPartnerCVSelect }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
 
   const partners = [
     {
@@ -72,7 +52,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
     <div className="bg-[#071828] text-white overflow-hidden">
 
       {/* HERO SECTION - ESTILO COMPANY */}
-      <section className="relative z-30 pt-44 pb-32 bg-[#071828] overflow-hidden" ref={sectionRef}>
+      <section className="relative z-30 pt-44 pb-32 bg-[#071828] overflow-hidden">
         <div className="absolute inset-0 z-0 opacity-10 pointer-events-none">
           <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_70%_20%,_rgba(197,179,88,0.1)_0%,_transparent_50%)]"></div>
           <div className="absolute inset-0" style={{ 
@@ -81,7 +61,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
           }}></div>
         </div>
 
-        <div className={`max-w-7xl mx-auto px-6 relative z-10 text-center mb-10 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center mb-10">
           <div className="flex items-center justify-center gap-3 mb-8">
             <div className="h-[2px] w-8 bg-accent"></div>
             <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Ecosistema AG+ // Unidad Técnica</span>
@@ -91,7 +71,7 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
             Gerenciamiento y <span className="text-accent">consultoría</span>
           </h1>
           <p className="text-gray-400 text-xl md:text-2xl font-light max-w-4xl leading-relaxed mx-auto mb-10">
-            Asumimos la responsabilidad conducir integralmente, o simplemente auditar o asesorar para llevar adelante tu proyecto de construcción. Planificamos, gestionamos y conducimos el mismo para cumplir los objetivos propuestos, técnicos, económicos y de plazo. Para ello contamos con las herramientas necesarias para visualizar la trazabilidad en cada etapa de obra y tomar decisiones a partir de información objetiva como respaldo.
+            Asumimos la responsabilidad de conducir integralmente, o simplemente auditar o asesorar para llevar adelante tu proyecto de construcción. Planificamos, gestionamos y conducimos el mismo para cumplir los objetivos propuestos, técnicos, económicos y de plazo. Para ello contamos con las herramientas necesarias para visualizar la trazabilidad en cada etapa de obra y tomar decisiones a partir de información objetiva como respaldo.
           </p>
           <div className="flex justify-center gap-6">
             <a

@@ -109,7 +109,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-600 text-xs text-center font-mono">
-            © 2024 AG+ Ingenieros Asociados. Todos los derechos reservados.
+            © 2026 AG+ Ingenieros Asociados. Todos los derechos reservados.
           </p>
 
           <div className="flex items-center gap-4">

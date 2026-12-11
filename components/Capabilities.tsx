@@ -7,10 +7,11 @@ interface CapabilitiesProps {
 }
 
 const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNavigate }) => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(!isSection);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!isSection) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -18,7 +19,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.02 }
     );
 
     if (sectionRef.current) {
@@ -128,7 +129,7 @@ const Capabilities: React.FC<CapabilitiesProps> = ({ isSection = false, onNaviga
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         
         {/* HEADER SECTION - CENTERED */}
-        <div className={`mb-24 text-center transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className={`mb-24 text-center transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="flex items-center justify-center gap-3 mb-8">
             <div className="h-[2px] w-8 bg-accent shadow-[0_0_10px_rgba(197,179,88,0.5)]"></div>
             <span className="text-accent text-xs font-bold tracking-[0.3em] uppercase">Especialización AG+</span>
