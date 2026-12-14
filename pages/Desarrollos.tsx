@@ -4,6 +4,30 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Projects, { Project } from '../components/Projects';
 import PartnerCVBox from '../components/PartnerCVBox';
+import LandingFAQ from '../components/LandingFAQ';
+
+const DESARROLLOS_FAQS = [
+  {
+    question: '¿Trabajan solo desarrollos propios o también para terceros y en sociedad?',
+    answer:
+      'Intervenimos bajo las tres modalidades: desarrollos integrales para comitentes privados, estructuración conjunta con propietarios de terrenos o inversores, y proyectos propios evaluados bajo la misma ecuación técnica y económica.',
+  },
+  {
+    question: '¿Qué define si un desarrollo inmobiliario es viable según la ecuación económica?',
+    answer:
+      'Cruzamos capacidad constructiva normativa, precio de venta real de la zona, costo base cero (CBC), cronograma de desembolsos y flujo de ingresos. Si la ecuación no alcanza el margen objetivo dentro del horizonte de riesgo, el proyecto se recalibra antes de ejecutar.',
+  },
+  {
+    question: '¿Por qué ejecutan bajo modelo EPC dentro del desarrollo?',
+    answer:
+      'Unificar ingeniería, compras y construcción (EPC) evita vacíos de responsabilidad entre estudio de arquitectura, contratistas y gerencia, permitiendo controlar presupuesto, plazos y calidad constructiva hasta la posventa.',
+  },
+  {
+    question: '¿Pueden evaluar un terreno antes de concretar la compra?',
+    answer:
+      'Sí. La primera etapa del método consiste justamente en relevar la locación, su potencial máximo vendible y las restricciones técnicas y normativas antes de comprometer capital.',
+  },
+];
 
 interface DesarrollosProps {
   onNavigate: (view: string) => void;
@@ -238,6 +262,8 @@ const Desarrollos: React.FC<DesarrollosProps> = ({ onNavigate, onProjectSelect, 
       <section className="bg-[#081e30]">
          <Projects onProjectSelect={onProjectSelect} onViewAll={() => onNavigate('projects-list')} filterCategory="desarrollos" />
       </section>
+
+      <LandingFAQ items={DESARROLLOS_FAQS} bgClass="bg-[#081e30]" />
 
       {/* FINAL CTA SECTION */}
       <section id="contacto" className="py-32 bg-[#071828] relative overflow-hidden border-t border-white/5">

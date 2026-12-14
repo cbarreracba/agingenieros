@@ -6,6 +6,30 @@ import Method from '../components/Method';
 import Contact from '../components/Contact';
 import Projects, { Project } from '../components/Projects';
 import PartnerCVBox from '../components/PartnerCVBox';
+import LandingFAQ from '../components/LandingFAQ';
+
+const GERENCIAMIENTO_FAQS = [
+  {
+    question: '¿Qué diferencia hay entre gerenciamiento de obra y dirección técnica tradicional?',
+    answer:
+      'La dirección técnica tradicional controla el cumplimiento de planos y especificaciones. El gerenciamiento integral suma planificación de hitos, coordinación entre contratistas, control económico-financiero, seguimiento de certificaciones y reportes ejecutivos de desvíos para decidir con información objetiva.',
+  },
+  {
+    question: '¿Pueden intervenir para auditar una obra ya iniciada que presenta desvíos?',
+    answer:
+      'Sí. Realizamos auditorías técnicas y económicas sobre obras en curso para relevar avance físico real, validar certificaciones, detectar brechas de plazo o costo y definir un plan de encauzamiento.',
+  },
+  {
+    question: '¿Qué incluye la primera instancia sin cargo?',
+    answer:
+      'Una revisión inicial del proyecto, documentación disponible o estado de obra junto a los socios fundadores para evaluar viabilidad, alcance de intervención necesario y modalidad de trabajo acorde al caso.',
+  },
+  {
+    question: '¿En qué zonas de Argentina operan?',
+    answer:
+      'Nuestra sede central está en Ciudad Autónoma de Buenos Aires, pero gerenciamos y auditamos proyectos en todo el país, con experiencia activa en Buenos Aires, Córdoba, Santa Fe y Neuquén.',
+  },
+];
 
 interface GerenciamientoProps {
   onNavigate: (view: string) => void;
@@ -122,6 +146,8 @@ const Gerenciamiento: React.FC<GerenciamientoProps> = ({ onNavigate, onProjectSe
       <section className="bg-[#071828]">
          <Projects onProjectSelect={onProjectSelect} onViewAll={() => onNavigate('projects-list')} filterCategory="gerenciamiento" />
       </section>
+
+      <LandingFAQ items={GERENCIAMIENTO_FAQS} bgClass="bg-[#071828]" />
 
       {/* FINAL CTA SECTION */}
       <section id="contacto" className="py-32 bg-[#081e30] relative overflow-hidden border-t border-white/5">

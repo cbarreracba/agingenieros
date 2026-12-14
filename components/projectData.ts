@@ -431,6 +431,14 @@ export const getLocalProjects = (): Project[] => {
   return [];
 };
 
+const sortProjects = (list: Project[]): Project[] =>
+  [...list].sort((a, b) => {
+    // Actualidad projects first, then by order
+    if (a.isActualidad && !b.isActualidad) return -1;
+    if (!a.isActualidad && b.isActualidad) return 1;
+    return (a.order || 0) - (b.order || 0);
+  });
+
 export const getProjects = async (forceRefresh = false): Promise<Project[]> => {
   try {
     const [{ db }, { collection, getDocs }] = await Promise.all([
@@ -455,15 +463,10 @@ export const getProjects = async (forceRefresh = false): Promise<Project[]> => {
     // 3. Convert back to array and filter out deleted ones
     const allProjects = Array.from(projectMap.values()).filter(p => !p.deleted).map(sanitizeProjectImages);
     
-    return allProjects.sort((a, b) => {
-        // Actualidad projects first, then by order
-        if (a.isActualidad && !b.isActualidad) return -1;
-        if (!a.isActualidad && b.isActualidad) return 1;
-        return (a.order || 0) - (b.order || 0);
-    });
+    return sortProjects(allProjects);
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, 'projects');
-    return [];
+    return sortProjects(initialProjects.filter(p => !p.deleted).map(sanitizeProjectImages));
   }
 };
 

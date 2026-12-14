@@ -4,11 +4,11 @@ import Header from './components/Header';
 import Home from './components/Home';
 import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
-import { Project, getProjects, getBasePath } from './components/projectData';
+import { Project, getProjects, getBasePath, initialProjects, sanitizeProjectImages } from './components/projectData';
 import { resetScroll } from './utils/scroll';
 import { getHrefForView, isPlainLeftClick, VIEW_PATHS } from './utils/navigation';
 import SEO from './components/SEO';
-import { OrganizationJsonLd, ServiceJsonLd } from './components/JsonLd';
+import { OrganizationJsonLd, WebSiteJsonLd, ServiceJsonLd, BreadcrumbJsonLd } from './components/JsonLd';
 
 import Company from './components/Company';
 import Capabilities from './components/Capabilities';
@@ -24,10 +24,73 @@ const Construccion = lazy(() => import('./pages/Construccion'));
 const CVPrint = lazy(() => import('./components/CVPrint'));
 const Brochure = lazy(() => import('./components/Brochure'));
 
+interface ResolvedRoute {
+  view: string;
+  project: Project | null;
+  partnerCV: string | null;
+  pendingSlug: string | null;
+}
+
+const normalizeRoutePath = (rawPathname: string): string => {
+  let path = rawPathname || '/';
+  const basePath = getBasePath();
+  if (basePath && path.startsWith(basePath)) {
+    path = path.slice(basePath.length) || '/';
+  }
+  return path.replace(/\/+$/, '') || '/';
+};
+
+const resolveRouteSync = (rawPathname: string): ResolvedRoute => {
+  const path = normalizeRoutePath(rawPathname);
+
+  if (path.startsWith('/proyectos/')) {
+    const slug = path.slice('/proyectos/'.length).split('/')[0];
+    if (slug) {
+      const fallback = initialProjects.find(p => p.slug === slug && !p.deleted);
+      if (fallback) {
+        return {
+          view: 'projects-list',
+          project: sanitizeProjectImages(fallback),
+          partnerCV: null,
+          pendingSlug: slug,
+        };
+      }
+      return {
+        view: 'project-loading',
+        project: null,
+        partnerCV: null,
+        pendingSlug: slug,
+      };
+    }
+  }
+
+  switch (path) {
+    case '/nosotros': return { view: 'company', project: null, partnerCV: null, pendingSlug: null };
+    case '/proyectos':
+    case '/projects-list': return { view: 'projects-list', project: null, partnerCV: null, pendingSlug: null };
+    case '/capacidades': return { view: 'capabilities', project: null, partnerCV: null, pendingSlug: null };
+    case '/metodo': return { view: 'method', project: null, partnerCV: null, pendingSlug: null };
+    case '/socios': return { view: 'partners', project: null, partnerCV: null, pendingSlug: null };
+    case '/contacto': return { view: 'contact', project: null, partnerCV: null, pendingSlug: null };
+    case '/gerenciamiento': return { view: 'gerenciamiento', project: null, partnerCV: null, pendingSlug: null };
+    case '/desarrollos': return { view: 'desarrollos', project: null, partnerCV: null, pendingSlug: null };
+    case '/construccion': return { view: 'construccion', project: null, partnerCV: null, pendingSlug: null };
+    case '/brochure': return { view: 'brochure', project: null, partnerCV: null, pendingSlug: null };
+    case '/admin': return { view: 'admin', project: null, partnerCV: null, pendingSlug: null };
+    case '/cv/ariel': return { view: 'cv', project: null, partnerCV: 'ariel', pendingSlug: null };
+    case '/cv/gabriel': return { view: 'cv', project: null, partnerCV: 'gabriel', pendingSlug: null };
+    case '/': return { view: 'home', project: null, partnerCV: null, pendingSlug: null };
+    default: return { view: 'notfound', project: null, partnerCV: null, pendingSlug: null };
+  }
+};
+
 const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState('home');
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [selectedPartnerCV, setSelectedPartnerCV] = useState<string | null>(null);
+  const [initialRoute] = useState<ResolvedRoute>(() =>
+    resolveRouteSync(typeof window !== 'undefined' ? window.location.pathname : '/')
+  );
+  const [currentView, setCurrentView] = useState(initialRoute.view);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(initialRoute.project);
+  const [selectedPartnerCV, setSelectedPartnerCV] = useState<string | null>(initialRoute.partnerCV);
 
   // Transition States
   const [isTransitioning, setIsTransitioning] = useState(false); // Controls overlay
@@ -40,48 +103,48 @@ const App: React.FC = () => {
       path: '/',
     },
     company: {
-      title: 'Quiénes Somos | AG+',
-      description: 'AG+ acompaña obras y proyectos desde una lógica de gestión orientada al control, la trazabilidad y la toma de decisiones.',
+      title: 'Quiénes Somos — Estudio de Ingeniería y Gestión | AG+',
+      description: 'AG+ acompaña obras y proyectos en Argentina con una lógica de gestión orientada al control técnico, la trazabilidad y el resultado económico.',
       path: '/nosotros',
     },
     'projects-list': {
-      title: 'Portfolio de Proyectos | AG+',
-      description: 'Teatro Colón, Centro Cultural Kirchner, City Center Rosario, Hospital Pasteur y más obras de gran escala gestionadas por nuestros socios.',
+      title: 'Portfolio de Obras e Infraestructura en Argentina | AG+',
+      description: 'Palacio Libertad (ex CCK), Teatro Colón, City Center Rosario, Hospital Pasteur, Acería SIDERSA y obras de gran escala dirigidas por AG+.',
       path: '/proyectos',
     },
     capabilities: {
-      title: 'Capacidades y Servicios | AG+',
+      title: 'Capacidades en Ingeniería, Dirección y Auditoría | AG+',
       description: 'Gerenciamiento de obras, consultoría técnica, dirección de obra, auditoría y gestión económica de proyectos de alta complejidad.',
       path: '/capacidades',
     },
     method: {
-      title: 'Método de Trabajo | AG+',
+      title: 'Método de Gestión y Trazabilidad de Obras | AG+',
       description: 'Evaluación inicial, planificación técnica y económica, seguimiento y control, cierre y evaluación. Procedimientos claros y trazabilidad total.',
       path: '/metodo',
     },
     partners: {
-      title: 'Socios Fundadores | AG+',
+      title: 'Socios Fundadores — Ing. Bevilacqua y Velásquez | AG+',
       description: 'Ariel Bevilacqua y Gabriel Velásquez: más de 30 años de trayectoria en ingeniería civil, infraestructura y desarrollos de alta complejidad.',
       path: '/socios',
     },
     contact: {
-      title: 'Contacto | AG+',
-      description: 'Si necesitás evaluar una obra o proyecto, AG+ puede analizar el caso y proponer una forma de intervención. La primera instancia es sin cargo.',
+      title: 'Contacto — Evaluación Técnica de Obras sin Cargo | AG+',
+      description: 'Si necesitás evaluar una obra o proyecto en Argentina, AG+ analiza el caso y propone una intervención respaldada. Primera instancia sin cargo.',
       path: '/contacto',
     },
     gerenciamiento: {
-      title: 'Gerenciamiento y Consultoría | AG+',
-      description: 'Gerenciamos, auditamos y dirigimos obras de alta complejidad con trazabilidad en cada etapa. La primera instancia es sin cargo.',
+      title: 'Gerenciamiento y Consultoría de Obras en Argentina | AG+',
+      description: 'Gerenciamos, auditamos y dirigimos obras de alta complejidad con trazabilidad técnica y económica en cada etapa. Primera instancia sin cargo.',
       path: '/gerenciamiento',
     },
     desarrollos: {
-      title: 'Desarrollos Inmobiliarios | AG+',
-      description: 'Evaluamos, proyectamos, financiamos y ejecutamos desarrollos inmobiliarios con criterio técnico y ecuación económica comprobable.',
+      title: 'Desarrollos Inmobiliarios y Factibilidad Técnica | AG+',
+      description: 'Evaluamos locación, estudio de mercado, ecuación económica y ejecución EPC para desarrollos inmobiliarios propios, de terceros o en sociedad.',
       path: '/desarrollos',
     },
     construccion: {
-      title: 'Obras y Construcción | AG+',
-      description: 'Ejecución integral bajo modelo EPC: logística, ingeniería y administración de obra aplicadas a proyectos de magnitud.',
+      title: 'Obras y Construcción bajo Modelo EPC en Argentina | AG+',
+      description: 'Ejecución integral de obras civiles e industriales bajo modelo EPC: ingeniería, logística y administración con control de plazos y presupuesto.',
       path: '/construccion',
     },
     brochure: { title: 'Brochure Corporativo | AG+', path: '/brochure', noindex: true },
@@ -109,52 +172,24 @@ const App: React.FC = () => {
   // --- NAVIGATION LOGIC ---
 
   const syncStateFromUrl = useCallback(async () => {
-    let path = window.location.pathname;
-    const basePath = getBasePath();
-    if (basePath && path.startsWith(basePath)) {
-      path = path.slice(basePath.length) || '/';
-    }
+    const resolved = resolveRouteSync(window.location.pathname);
+    setCurrentView(resolved.view);
+    setSelectedProject(resolved.project);
+    setSelectedPartnerCV(resolved.partnerCV);
 
-    if (path.startsWith('/proyectos/') && path.split('/').length > 2) {
-      const slug = path.split('/proyectos/')[1];
-      if (slug) {
-        const projects = await getProjects();
-        const found = projects.find(p => p.slug === slug);
-        if (found) {
-          setSelectedProject(found);
-          return;
-        }
+    if (resolved.pendingSlug) {
+      const projects = await getProjects();
+      if (normalizeRoutePath(window.location.pathname) !== `/proyectos/${resolved.pendingSlug}`) {
+        return;
       }
-    }
-
-    setSelectedProject(null);
-    switch (path) {
-      case '/nosotros': setCurrentView('company'); break;
-      case '/proyectos': setCurrentView('projects-list'); break;
-      case '/projects-list': setCurrentView('projects-list'); break;
-      case '/capacidades': setCurrentView('capabilities'); break;
-      case '/metodo': setCurrentView('method'); break;
-      case '/socios': setCurrentView('partners'); break;
-      case '/contacto': setCurrentView('contact'); break;
-      case '/gerenciamiento': setCurrentView('gerenciamiento'); break;
-      case '/desarrollos': setCurrentView('desarrollos'); break;
-      case '/construccion': setCurrentView('construccion'); break;
-      case '/brochure': setCurrentView('brochure'); break;
-      case '/admin': setCurrentView('admin'); break;
-      case '/cv/ariel':
-        setCurrentView('cv');
-        setSelectedPartnerCV('ariel');
-        break;
-      case '/cv/gabriel':
-        setCurrentView('cv');
-        setSelectedPartnerCV('gabriel');
-        break;
-      case '/':
-      case '':
-        setCurrentView('home');
-        break;
-      // Cualquier otra URL es un 404 real, no la home disfrazada.
-      default: setCurrentView('notfound'); break;
+      const found = projects.find(p => p.slug === resolved.pendingSlug);
+      if (found) {
+        setSelectedProject(found);
+        setCurrentView('projects-list');
+      } else if (!resolved.project) {
+        setSelectedProject(null);
+        setCurrentView('notfound');
+      }
     }
   }, []);
 
@@ -290,18 +325,37 @@ const App: React.FC = () => {
     });
   };
 
+  const isProjectLoading = currentView === 'project-loading' && !selectedProject;
+
+  const breadcrumbItems = selectedProject
+    ? [
+        { name: 'Inicio', path: '/' },
+        { name: 'Proyectos', path: '/proyectos' },
+        { name: selectedProject.title, path: `/proyectos/${selectedProject.slug}` },
+      ]
+    : !isProjectLoading && !currentSeo.noindex && currentView !== 'home'
+      ? [
+          { name: 'Inicio', path: '/' },
+          { name: (currentSeo.title || '').replace(/\s*[—|].*$/, '').trim(), path: currentSeo.path },
+        ]
+      : null;
+
   return (
     <HelmetProvider>
       <div className="relative min-h-screen bg-background-dark overflow-x-hidden selection:bg-accent selection:text-primary">
-        <SEO
-          title={currentSeo.title}
-          description={currentSeo.description}
-          image={currentSeo.image}
-          path={currentSeo.path}
-          noindex={currentSeo.noindex}
-        />
-        <OrganizationJsonLd />
-        {['gerenciamiento', 'desarrollos', 'construccion'].includes(currentView) && (
+        {!isProjectLoading && (
+          <SEO
+            title={currentSeo.title}
+            description={currentSeo.description}
+            image={currentSeo.image}
+            path={currentSeo.path}
+            noindex={currentSeo.noindex}
+          />
+        )}
+        {!isProjectLoading && !currentSeo.noindex && <OrganizationJsonLd />}
+        {!isProjectLoading && !selectedProject && currentView === 'home' && <WebSiteJsonLd />}
+        {!isProjectLoading && breadcrumbItems && <BreadcrumbJsonLd items={breadcrumbItems} />}
+        {!isProjectLoading && !selectedProject && ['gerenciamiento', 'desarrollos', 'construccion'].includes(currentView) && (
           <ServiceJsonLd
             name={(currentSeo.title || '').replace(' | AG+', '')}
             description={currentSeo.description || ''}
@@ -321,7 +375,9 @@ const App: React.FC = () => {
             className={`min-h-screen ${isExiting ? 'animate-luxury-exit' : 'animate-luxury-enter'}`}
           >
             <Suspense fallback={<div className="min-h-screen bg-background-dark" aria-busy="true" />}>
-              {selectedProject ? (
+              {isProjectLoading ? (
+                <div className="min-h-screen bg-background-dark" aria-busy="true" />
+              ) : selectedProject ? (
                 <ProjectDetail
                   project={selectedProject}
                   onBack={handleBackToProjects}

@@ -3,9 +3,15 @@ import { Helmet } from 'react-helmet-async';
 
 const SITE = 'https://agmas.com.ar';
 const DEFAULT_IMAGE = `${SITE}/assets/og/agmas-og.jpg`;
-const DEFAULT_TITLE = 'AG+ Ingenieros Asociados | Gerenciamiento y consultoría de obras';
+const DEFAULT_TITLE = 'AG+ Ingenieros | Gerenciamiento y Consultoría de Obras';
 const DEFAULT_DESC =
-  'Gerenciamos, auditamos y dirigimos obras de alta complejidad con trazabilidad en cada etapa. Más de 30 años en infraestructura y arquitectura de gran escala.';
+  'Gerenciamos, auditamos y dirigimos obras de alta complejidad en Argentina. Más de 30 años en infraestructura, arquitectura y desarrollos.';
+
+function toAbsoluteImageUrl(image?: string): string {
+  if (!image || image.startsWith('data:')) return DEFAULT_IMAGE;
+  if (image.startsWith('http://') || image.startsWith('https://')) return image;
+  return `${SITE}${image.startsWith('/') ? image : `/${image}`}`;
+}
 
 interface SEOProps {
   title?: string;
@@ -21,7 +27,7 @@ interface SEOProps {
 const SEO: React.FC<SEOProps> = ({
   title,
   description = DEFAULT_DESC,
-  image = DEFAULT_IMAGE,
+  image,
   path,
   type = 'website',
   noindex = false,
@@ -32,6 +38,7 @@ const SEO: React.FC<SEOProps> = ({
   const cleanPath =
     rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '') || '/';
   const canonical = `${SITE}${cleanPath}`;
+  const ogImage = toAbsoluteImageUrl(image);
 
   const siteTitle = !title
     ? DEFAULT_TITLE
@@ -56,7 +63,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:locale" content="es_AR" />
       <meta property="og:title" content={siteTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
+      <meta property="og:image" content={ogImage} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:url" content={canonical} />
@@ -65,7 +72,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={siteTitle} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image" content={ogImage} />
       <meta name="twitter:url" content={canonical} />
     </Helmet>
   );

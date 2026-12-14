@@ -53,6 +53,9 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="space-y-4">
               {[
                 { label: 'Inicio', view: 'home' },
+                { label: 'Gerenciamiento y Consultoría', view: 'gerenciamiento' },
+                { label: 'Desarrollos Inmobiliarios', view: 'desarrollos' },
+                { label: 'Obras y Construcción', view: 'construccion' },
                 { label: 'Quiénes Somos', view: 'company' },
                 { label: 'Proyectos', view: 'projects-list' },
                 { label: 'Capacidades', view: 'capabilities' },

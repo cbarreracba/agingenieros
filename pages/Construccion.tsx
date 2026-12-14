@@ -5,6 +5,30 @@ import { motion } from 'framer-motion';
 import Projects, { Project } from '../components/Projects';
 import PartnerCVBox from '../components/PartnerCVBox';
 import Method from '../components/Method';
+import LandingFAQ from '../components/LandingFAQ';
+
+const CONSTRUCCION_FAQS = [
+  {
+    question: '¿Qué incluye la ejecución de obra bajo modelo EPC?',
+    answer:
+      'Abarca ingeniería ejecutiva, gestión de compras y suministros, logística de obrador y ejecución integral en campo con un único interlocutor técnico-económico responsable del plazo, la calidad y el presupuesto acordado.',
+  },
+  {
+    question: '¿Qué tipologías de obras construyen y administran?',
+    answer:
+      'Obras civiles, arquitectura corporativa, complejos hoteleros y comerciales, naves y plantas industriales, infraestructura educativa, hospitalaria y desarrollos residenciales de mediana y gran escala.',
+  },
+  {
+    question: '¿Cómo controlan el avance físico y financiero durante la obra?',
+    answer:
+      'Aplicamos seguimiento por hitos operativos, certificaciones auditadas, control de compras críticas y lectura semanal de desvíos para anticipar interferencias de cronograma antes de que impacten en el costo final.',
+  },
+  {
+    question: '¿Pueden cotizar y ejecutar sobre un proyecto ejecutivo ya desarrollado?',
+    answer:
+      'Sí. Revisamos la documentación ejecutiva existente, verificamos interferencias constructivas y cómputos, y presentamos una propuesta técnica de ejecución con cronograma e hitos verificables.',
+  },
+];
 
 interface ConstruccionProps {
   onNavigate: (view: string) => void;
@@ -119,6 +143,8 @@ const Construccion: React.FC<ConstruccionProps> = ({ onNavigate, onProjectSelect
       <section className="bg-[#081e30]">
          <Projects onProjectSelect={onProjectSelect} onViewAll={() => onNavigate('projects-list')} filterCategory="construccion" />
       </section>
+
+      <LandingFAQ items={CONSTRUCCION_FAQS} bgClass="bg-[#081e30]" />
 
       {/* FINAL CTA SECTION */}
       <section id="contacto" className="py-32 bg-[#071828] relative overflow-hidden border-t border-white/5">
