@@ -21,23 +21,23 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onProjectSelect }) => {
       {/* 1. Hero (Gestión profesional en obras y proyectos) */}
       <Hero onNavigate={onNavigate} />
 
-      {/* 2. QUIÉNES SOMOS (quienes somos) */}
-      <Company isSection={true} onNavigate={onNavigate} />
-
-      {/* 3. CAPACIDADES (capacidades y servicios) */}
-      <Capabilities isSection={true} onNavigate={onNavigate} />
-
-      {/* 4. MÉTODO DE TRABAJO (nuestro método) */}
-      <Method isSection={true} onNavigate={onNavigate} />
-
-      {/* 5. ÁREAS DE NEGOCIO (áreas de negocio) */}
-      <BusinessAreas onNavigate={onNavigate} />
-
-      {/* 6. PROYECTOS DESTACADOS (proyectos destacados) */}
+      {/* 2. PORTFOLIO SELECCIONADO / PROYECTOS DESTACADOS */}
       <Projects 
         onProjectSelect={onProjectSelect} 
         onViewAll={() => onNavigate('projects-list')} 
       />
+
+      {/* 3. QUIÉNES SOMOS (quienes somos) */}
+      <Company isSection={true} onNavigate={onNavigate} />
+
+      {/* 4. CAPACIDADES (capacidades y servicios) */}
+      <Capabilities isSection={true} onNavigate={onNavigate} />
+
+      {/* 5. MÉTODO DE TRABAJO (nuestro método) */}
+      <Method isSection={true} onNavigate={onNavigate} />
+
+      {/* 6. ÁREAS DE NEGOCIO (áreas de negocio) */}
+      <BusinessAreas onNavigate={onNavigate} />
 
       {/* 7. NUESTRA ACTUALIDAD (nuestra actualidad) */}
       <Actualidad 
