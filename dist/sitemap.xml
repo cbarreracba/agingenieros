@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://agmas.com.ar/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://agmas.com.ar/gerenciamiento</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://agmas.com.ar/desarrollos</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://agmas.com.ar/construccion</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://agmas.com.ar/proyectos</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://agmas.com.ar/capacidades</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://agmas.com.ar/nosotros</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://agmas.com.ar/metodo</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://agmas.com.ar/socios</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://agmas.com.ar/contacto</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://agmas.com.ar/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://agmas.com.ar/gerenciamiento</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://agmas.com.ar/desarrollos</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://agmas.com.ar/construccion</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://agmas.com.ar/capacidades</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/nosotros</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/metodo</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/socios</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/contacto</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos/palacio-libertad-cck</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos/teatro-colon-restauracion</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos/city-center-rosario-complejo</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos/hospital-pasteur-villa-maria</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos/viviendas-ypf-barrio-31</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos/aeropuerto-internacional-cordoba</loc><lastmod>2026-12-14</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos/unidad-detencion-11-etapa-1</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos/unidad-detencion-11-etapa-2</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos/aceria-sidersa-sde</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agmas.com.ar/proyectos/escuela-epet-23-anelo</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
