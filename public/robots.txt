@@ -5,5 +5,6 @@ Allow: /
 Disallow: /admin
 Disallow: /cv/
 Disallow: /brochure
+Disallow: /seo_entry.php
 
 Sitemap: https://agmas.com.ar/sitemap.xml

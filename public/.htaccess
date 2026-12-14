@@ -1,9 +1,26 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
+
+  # En produccion (agmas.com.ar), consolidar HTTPS y sin www
+  RewriteCond %{HTTP_HOST} ^www\.agmas\.com\.ar$ [NC,OR]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^(www\.)?agmas\.com\.ar$ [NC]
+  RewriteRule ^(.*)$ https://agmas.com.ar/$1 [R=301,L]
+
+  RewriteRule ^$ /seo_entry.php [L]
+  RewriteRule ^index\.html$ /seo_entry.php [L]
+
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule . /index.html [L]
+  RewriteRule . /seo_entry.php [L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|webp|png|jpg|jpeg|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 </IfModule>

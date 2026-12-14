@@ -2,19 +2,40 @@
   RewriteEngine On
   RewriteBase /
 
-  # Serve existing files/folders from dist/ if they exist
+  # En produccion (agmas.com.ar), consolidar HTTPS y sin www
+  RewriteCond %{HTTP_HOST} ^www\.agmas\.com\.ar$ [NC,OR]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^(www\.)?agmas\.com\.ar$ [NC]
+  RewriteRule ^(.*)$ https://agmas.com.ar/$1 [R=301,L]
+
+  # Raiz -> punto de entrada PHP con SEO por ruta
+  RewriteCond %{REQUEST_URI} ^/$
+  RewriteRule ^$ /dist/seo_entry.php [L]
+
+  # Servir archivos reales dentro de dist/ si existen
   RewriteCond %{REQUEST_URI} !^/dist/
-  RewriteCond %{DOCUMENT_ROOT}/dist%{REQUEST_URI} -f [OR]
-  RewriteCond %{DOCUMENT_ROOT}/dist%{REQUEST_URI} -d
+  RewriteCond %{DOCUMENT_ROOT}/dist%{REQUEST_URI} -f
   RewriteRule ^(.*)$ /dist/$1 [L]
 
-  # For all other requests (like React Router pages), rewrite to dist/index.html
+  # Todas las rutas SPA/SSR pasan por dist/seo_entry.php
   RewriteCond %{REQUEST_URI} !^/dist/
-  RewriteRule ^(.*)$ /dist/index.html [L]
+  RewriteRule ^(.*)$ /dist/seo_entry.php [L]
 
-  # Inside dist, standard fallback for React Router
+  # Acceso directo dentro de dist/
+  RewriteCond %{REQUEST_URI} ^/dist/$
+  RewriteRule ^dist/$ /dist/seo_entry.php [L]
+
   RewriteCond %{REQUEST_URI} ^/dist/
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /dist/index.html [L]
+  RewriteRule . /dist/seo_entry.php [L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|webp|png|jpg|jpeg|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
 </IfModule>
